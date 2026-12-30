@@ -1,0 +1,41 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; connect-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+<title>产品页离线诊断 · V2.3</title><link rel="stylesheet" href="../css/common.css">
+<style>.grid>*{min-width:0}.card{overflow-wrap:anywhere}input[type=file]{max-width:100%}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:18px;align-items:start}
+.card{padding:21px;min-width:0}.card h2{font-size:20px;color:var(--primary)}h1{margin:0;font-size:26px}
+label,small{font-size:14px;color:#475569;display:block}input,textarea,select{width:100%;display:block;border:1px solid #ccddf2;border-radius:10px;padding:9px;background:#f7fbff;margin:5px 0 12px}
+textarea{font:13px/1.55 Consolas,monospace;height:208px;resize:vertical}
+button{background:#edf5ff;font-size:14px;margin:3px 3px 3px 0}button.primary{background:#0f766e;color:white}
+.line{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.line label{flex:1;min-width:78px}
+#cards a,.card a{color:#0f766e;font-weight:600}.unit{border-top:1px solid #dbeafe;padding:12px 0;font-size:14px}
+.unit b{color:#1e3a8a} .unit p{margin:4px 0}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:16px}
+.stats span{background:#eef6ff;border-radius:12px;text-align:center;color:#1e3a8a;padding:10px;font-weight:bold}
+.stats span:nth-child(2){color:#9a3412;background:#fff7ed}.stats span:last-child{color:#0f766e;background:#effafa}
+.flag{color:#9a3412}.ok{color:#0f766e}#message{color:#9a3412;font-size:14px}#listing{margin-top:12px}.chosen{background:#1e3a8a;color:#fff}
+summary{color:#1e3a8a;font-weight:bold}#cards{max-height:720px;overflow:auto}
+@media(max-width:850px){.grid{grid-template-columns:minmax(0,1fr)}.card{padding:14px}.stats span{font-size:13px}.line label{min-width:96px}h1{font-size:22px}}
+</style></head><body><main class="page"><header><a class="brand" href="../index.html"><b>WP</b> 返回知识库</a><button id="clear">清空本次诊断</button></header>
+<section class="start"><h1>国际产品页 · 离线诊断</h1><p>检查搜索标签、结构化数据、地区互链和加载风险。只读本地 HTML，不请求网址，不执行导入脚本。刷新后清空。</p></section>
+<div class="grid"><div><section class="card"><h2>01　添加产品页</h2>
+<div class="line"><button id="demo">载入双语样例</button><button id="new">新增页面</button></div>
+<small>用同一产品的不同地区版本做对照。每页需填写原网址，每次最多 20 页。</small>
+<label>原页面网址<input id="url" placeholder="https://example.org/us/vista" type="url"></label>
+<label>读取本地 HTML（单页 ≤ 2 MB）<input id="file" type="file" accept=".htm,.html,text/html"></label>
+<label>或粘贴网页源代码<textarea id="htmlInput" placeholder="粘贴含 head 和正文的完整 HTML…" spellcheck="false"></textarea></label>
+<button id="run" class="primary">添加并检查</button><button id="remove" hidden>移除当前页</button>
+<div id="message" role="status"></div><div id="listing"></div></section>
+<section class="card"><h2>02　性能数据对照</h2>
+<p>可选填同一设备类别的第 75 百分位数据。来源和时间范围应一致，单次本地打开耗时不可替代用户数据。</p>
+<div class="line"><label>LCP（秒）<input id="lcp" type="number" step="0.1" min="0" placeholder="2.5"></label><label>INP（毫秒）<input id="inp" type="number" min="0" placeholder="200"></label><label>CLS<input id="cls" type="number" step="0.01" min="0" placeholder="0.10"></label></div>
+<button id="metrics">更新当前页指标</button><div id="vitals" role="status"></div>
+<small>这不是在线测速。目录查询耗时请在 WordPress「工具 → 产品目录性能」单独测试。</small></section></div>
+<section class="card"><h2>03　诊断结果</h2>
+<div class="stats" id="stats"></div>
+<div class="line"><button id="download">导出全部报告 JSON</button><button id="copy">下载整改清单 TXT</button></div>
+<p id="current" role="status">请先添加页面或载入样例。</p>
+<div id="cards"></div>
+<small>本工具按企业产品页模板做静态检查。缺项需结合页面用途判断；未提供的外部页面、响应头、索引、图片实际大小及搜索展示均无法验证。</small></section></div>
+<footer><a href="../index.html#case-B3-05">SEO 与分享</a><a href="../index.html#case-B5-06">市场互链</a><a href="../index.html#case-B6-06">性能对照</a></footer>
+</main><script src="audit.js"></script></body></html>

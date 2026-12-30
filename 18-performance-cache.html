@@ -5,40 +5,40 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>18 性能、缓存与查询优化</title>
   <link rel="stylesheet" href="css/common.css">
+<script defer src="js/catalog.js"></script>
+  <script defer data-manual src="js/prism.min.js"></script>
+  <script defer src="js/views.js"></script>
+  <script defer src="js/personal.js"></script>
+  <script defer src="js/library.js"></script>
 </head>
 <body>
-  <main class="page">
-    <section class="hero">
+  <main class="page"><header id="top"><a class="brand" href="index.html"><b>WP</b> 实用代码知识库 <small>V2.3</small></a>
+ <div class="switch"><button id="learn" aria-pressed="true">学习</button><button id="quick" aria-pressed="false">速查</button></div></header>
+ <section class="finder" aria-label="全库搜索">
+ <div class="fields"><label class="search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg>
+ <input type="search" id="q" aria-label="搜索全库" placeholder="搜索业务、函数或案例编号" autocomplete="off"><kbd>/</kbd></label>
+ <select aria-label="专题分类" id="cat"><option value="">全部分类与业务</option><optgroup label="技术分类"><option value="01">01 Hooks 与 functions.php</option><option value="02">02 主题初始化与资源加载</option><option value="03">03 模板、Loop 与条件判断</option><option value="04">04 自定义文章类型与分类法</option><option value="05">05 媒体、图片与文件</option><option value="06">06 菜单、小工具与侧边栏</option><option value="07">07 后台 UI 与设置页</option><option value="08">08 插件结构与模块化</option><option value="09">09 短代码与内容组件</option><option value="10">10 Gutenberg 与区块支持</option><option value="11">11 Elementor 代码集成</option><option value="12">12 Customizer 与 Settings API</option><option value="13">13 表单、邮件与 AJAX</option><option value="14">14 安全、权限与数据处理</option><option value="15">15 用户、角色与权限</option><option value="16">16 REST API 与 AJAX</option><option value="17">17 SEO、Schema 与 wp_head</option><option value="18">18 性能、缓存与查询优化</option><option value="19">19 迁移、配置与环境</option><option value="20">20 调试、测试与维护</option></optgroup><optgroup label="业务专题"><option value="B1">B1 B2B 产品管理</option><option value="B2">B2 B2B 询盘管理</option><option value="B3">B3 SEO 与结构化数据</option><option value="B4">B4 广告追踪与转化分析</option><option value="B5">B5 多语言与海外站点</option><option value="B6">B6 网站性能与故障维护</option></optgroup></select>
+ <select aria-label="语言类型" id="lang"><option value="">全部类型</option><option>PHP</option><option>JavaScript</option><option>Shell</option><option>JSON</option><option>TXT</option><option>Markdown</option></select>
+ <select aria-label="风险等级" id="risk"><option value="">全部风险</option><option>低风险</option><option>中风险</option><option>高风险</option></select>
+ <button id="reset">重置</button></div>
+ <div class="facets">
+ <select id="place" aria-label="安装位置"><option value="">全部安装位置</option></select>
+ <select id="proof" aria-label="验证状态"><option value="">全部验证状态</option></select>
+ <select id="issue" aria-label="按故障现象查找"><option value="">按故障现象查找</option></select>
+ <button id="mine">☆ 我的资料</button><button id="coverage">兼容性与覆盖率</button>
+ </div>
+ <div id="storageHint" hidden role="status"></div><div id="diagnosis" hidden></div>
+ <div class="hot">常用搜索 <button>询盘</button><button>自定义文章类型</button><button>缓存</button><button>SEO</button><button>权限</button></div>
+ <div id="results" hidden><div class="count" role="status"></div><div class="hits"></div></div></section>
+ <div class="chapter"><details><summary>技术分类 · 20</summary><nav><a href="01-hooks-functions.html">01 Hooks 与 functions.php</a><a href="02-theme-setup-assets.html">02 主题初始化与资源加载</a><a href="03-template-loop-conditions.html">03 模板、Loop 与条件判断</a><a href="04-cpt-taxonomy.html">04 自定义文章类型与分类法</a><a href="05-media-images.html">05 媒体、图片与文件</a><a href="06-menus-widgets-sidebars.html">06 菜单、小工具与侧边栏</a><a href="07-admin-ui-settings.html">07 后台 UI 与设置页</a><a href="08-plugin-architecture.html">08 插件结构与模块化</a><a href="09-shortcodes-content.html">09 短代码与内容组件</a><a href="10-gutenberg-blocks.html">10 Gutenberg 与区块支持</a><a href="11-elementor-integration.html">11 Elementor 代码集成</a><a href="12-customizer-settings-api.html">12 Customizer 与 Settings API</a><a href="13-forms-email-ajax.html">13 表单、邮件与 AJAX</a><a href="14-security-permissions.html">14 安全、权限与数据处理</a><a href="15-users-roles-capabilities.html">15 用户、角色与权限</a><a href="16-rest-api-ajax.html">16 REST API 与 AJAX</a><a href="17-seo-schema-head.html">17 SEO、Schema 与 wp_head</a><a href="18-performance-cache.html" aria-current="page">18 性能、缓存与查询优化</a><a href="19-migration-config.html">19 迁移、配置与环境</a><a href="20-debug-testing-maintenance.html">20 调试、测试与维护</a></nav></details><details><summary>业务专题 · 6</summary><nav><a href="B1-products.html">B1 B2B 产品管理</a><a href="B2-enquiries.html">B2 B2B 询盘管理</a><a href="B3-seo.html">B3 SEO 与结构化数据</a><a href="B4-attribution.html">B4 广告追踪与转化分析</a><a href="B5-regions.html">B5 多语言与海外站点</a><a href="B6-operations.html">B6 网站性能与故障维护</a></nav></details><a href="#directory">本页目录</a><a href="#cases">直接看代码 ↓</a><a href="examples/lab.html" class="lab">询盘与转化演练 →</a><a href="examples/audit.html" class="audit">产品页离线诊断 →</a></div><div id="reading"><section class="hero">
       <div class="hero-card">
-        <h1>18 性能、缓存与查询优化</h1>
+        <h1 id="heading">18 性能、缓存与查询优化</h1>
         <p>整理 Transients、Object Cache、查询优化、禁用无用资源和 Heartbeat 场景。</p>
       </div>
       <img src="assets/18-performance-cache.svg" alt="18 性能、缓存与查询优化">
     </section>
 
-    <nav class="nav">
-      <a href="index.html">首页</a>
-      <a href="01-hooks-functions.html">01</a>
-      <a href="02-theme-setup-assets.html">02</a>
-      <a href="03-template-loop-conditions.html">03</a>
-      <a href="04-cpt-taxonomy.html">04</a>
-      <a href="05-media-images.html">05</a>
-      <a href="06-menus-widgets-sidebars.html">06</a>
-      <a href="07-admin-ui-settings.html">07</a>
-      <a href="08-plugin-architecture.html">08</a>
-      <a href="09-shortcodes-content.html">09</a>
-      <a href="10-gutenberg-blocks.html">10</a>
-      <a href="11-elementor-integration.html">11</a>
-      <a href="12-customizer-settings-api.html">12</a>
-      <a href="13-forms-email-ajax.html">13</a>
-      <a href="14-security-permissions.html">14</a>
-      <a href="15-users-roles-capabilities.html">15</a>
-      <a href="16-rest-api-ajax.html">16</a>
-      <a href="17-seo-schema-head.html">17</a>
-      <a href="18-performance-cache.html">18</a>
-      <a href="19-migration-config.html">19</a>
-      <a href="20-debug-testing-maintenance.html">20</a>
-    </nav>
+    
 
     <section class="card">
       <h2>本页关键词</h2>
@@ -66,122 +66,181 @@
       <h2>代码使用提醒</h2>
       <p>本页代码适合用于学习和研究。复制到正式网站前，请先备份，并优先在测试环境验证。</p>
       <p>涉及用户输入、后台保存、接口请求、删除操作和邮件发送时，要同时考虑权限、nonce、sanitize、validate 和 escape。</p>
-    </section>
+    </section><section id="directory" class="card"><h2>本页目录</h2><div class="toc"><a href="#case-18-01"><b>18-01</b> Transient 缓存查询结果</a><a href="#case-18-02"><b>18-02</b> 保存文章时清理缓存</a><a href="#case-18-03"><b>18-03</b> 优化 WP_Query 参数</a><a href="#case-18-04"><b>18-04</b> 只在需要页面加载重资源</a><a href="#case-18-05"><b>18-05</b> 移除 emoji 脚本</a><a href="#case-18-06"><b>18-06</b> 调整 Heartbeat 频率</a></div></section><section id="cases" class="code-grid"><article class="code-card" id="case-18-01">
+<div class="code-title"><h3>1. Transient 缓存查询结果</h3><span class="risk r中">中风险</span><span class="badge">缓存</span></div>
+<details class="manual"><summary><strong>使用与验证</strong><span>独立使用</span><span>WP 已抽测</span></summary><dl><dt>放置位置</dt><dd>自定义功能插件</dd><dt>使用关系</dt><dd>独立使用</dd><dt>使用步骤</dt><dd>设置测试文章 _featured 为 1，连续调用缓存函数</dd><dt>验证方法</dt><dd>第二次命中 mysite_featured_key() 对应的缓存，最多五篇</dd><dt>回滚方法</dt><dd>停用读取逻辑和失效钩子，旧缓存一小时后到期</dd><dt>验证记录</dt><dd>2026-12-29 · WordPress 6.8.3 / PHP 8.3.38 · 已抽测推荐文章命中及缓存写入。</dd></dl></details>
+<div class="bar"><span class="kind">18-01 · PHP</span><button data-op="source">源码</button><button data-op="link">复制链接</button><button data-op="wrap" aria-pressed="false">换行</button><button data-op="lines" aria-pressed="false">行号</button><button data-op="fold" aria-expanded="true">收起</button><button data-op="copy">复制代码</button></div><pre class="code" tabindex="0"><code>&lt;?php
+/**
+ * 18-01 · Transient 缓存查询结果.
+ *
+ * @package PracticalCodeLibrary
+ */
 
-    <section class="code-grid">
-      
-    <article class="code-card">
-      <div class="code-title">
-        <h3>1. Transient 缓存查询结果</h3>
-        <span class="badge">缓存</span>
-      </div>
-      <div class="code">&lt;?php
+/** Cache per locale and revision. */
+function mysite_featured_key() {
+	return 'mysite_featured_' . get_locale() . '_' . get_option( 'mysite_featured_rev', '0' );
+}
+
+/**
+ * Transient 缓存查询结果.
+ */
 function mysite_get_featured_posts_cached() {
-    $cached = get_transient( 'mysite_featured_posts' );
+	$cached = get_transient( mysite_featured_key() );
 
-    if ( false !== $cached ) {
-        return $cached;
-    }
+	if ( false !== $cached ) {
+		return $cached;
+	}
 
-    $posts = get_posts( array(
-        'posts_per_page' =&gt; 5,
-        'meta_key'       =&gt; '_featured',
-        'meta_value'     =&gt; '1',
-    ) );
+	$posts = get_posts(
+		array(
+			'posts_per_page'   =&gt; 5,
+			'suppress_filters' =&gt; false,
+			'has_password'     =&gt; false,
+			'meta_key'         =&gt; '_featured',
+			'meta_value'       =&gt; '1',
+		)
+	);
 
-    set_transient( 'mysite_featured_posts', $posts, HOUR_IN_SECONDS );
+	set_transient( mysite_featured_key(), $posts, HOUR_IN_SECONDS );
 
-    return $posts;
-}</div>
-      <div class="code-note">Transient 适合缓存不需要每次实时计算的数据。</div>
-    </article>
+	return $posts;
+}</code></pre>
+<div class="code-note">与 18-02 配合使用。按站点语言环境和版本分隔，个性化或会员内容需独立隔离。<small>源文件 · snippets/18-performance-cache/18-01.php</small></div>
+<div class="related">相关案例 <a href="18-performance-cache.html#case-18-02">18-02 保存文章时清理缓存</a><a href="18-performance-cache.html#case-18-03">18-03 优化 WP_Query 参数</a><a href="B6-operations.html#case-B6-01">B6-01 按条件隔离访客目录缓存</a></div></article>
+<article class="code-card" id="case-18-02">
+<div class="code-title"><h3>2. 保存文章时清理缓存</h3><span class="risk r中">中风险</span><span class="badge">缓存</span></div>
+<details class="manual"><summary><strong>使用与验证</strong><span>配套使用</span><span>WP 已抽测</span></summary><dl><dt>放置位置</dt><dd>自定义功能插件</dd><dt>使用关系</dt><dd>配套使用 · <a href="18-performance-cache.html#case-18-01">18-01</a></dd><dt>使用步骤</dt><dd>缓存后修改文章或单独增删改 _featured，核对版本键</dd><dt>验证方法</dt><dd>保存后缓存失效，下一次读取重新生成</dd><dt>回滚方法</dt><dd>与 18-01 一起停用后清理 mysite_featured_rev 选项</dd><dt>验证记录</dt><dd>2026-12-29 · WordPress 6.8.3 / PHP 8.3.38 · 已抽测更新文章后缓存清除。</dd></dl></details>
+<div class="bar"><span class="kind">18-02 · PHP</span><button data-op="source">源码</button><button data-op="link">复制链接</button><button data-op="wrap" aria-pressed="false">换行</button><button data-op="lines" aria-pressed="false">行号</button><button data-op="fold" aria-expanded="true">收起</button><button data-op="copy">复制代码</button></div><pre class="code" tabindex="0"><code>&lt;?php
+/**
+ * 18-02 · 保存文章时清理缓存.
+ *
+ * @package PracticalCodeLibrary
+ */
 
-
-    <article class="code-card">
-      <div class="code-title">
-        <h3>2. 保存文章时清理缓存</h3>
-        <span class="badge">缓存</span>
-      </div>
-      <div class="code">&lt;?php
+/**
+ * 保存文章时清理缓存.
+ */
 function mysite_clear_featured_posts_cache() {
-    delete_transient( 'mysite_featured_posts' );
+	update_option( 'mysite_featured_rev', wp_generate_uuid4(), false );
 }
-add_action( 'save_post', 'mysite_clear_featured_posts_cache' );</div>
-      <div class="code-note">有缓存就要考虑什么时候失效。</div>
-    </article>
+add_action( 'save_post_post', 'mysite_clear_featured_posts_cache' );
+foreach ( array( 'added_post_meta', 'updated_post_meta', 'deleted_post_meta' ) as $mysite_hook ) {
+	add_action(
+		$mysite_hook,
+		static function ( $meta_id, $id, $key ) {
+			if ( '_featured' === $key &amp;&amp; 'post' === get_post_type( $id ) ) {
+				mysite_clear_featured_posts_cache();
+			}
+		},
+		10,
+		3
+	);
+}
+add_action(
+	'deleted_post',
+	static function ( $id, $post ) {
+		if ( 'post' === $post-&gt;post_type ) {
+			mysite_clear_featured_posts_cache();
+		}
+	},
+	10,
+	2
+);</code></pre>
+<div class="code-note">有缓存就要考虑什么时候失效。<small>源文件 · snippets/18-performance-cache/18-02.php</small></div>
+<div class="related">相关案例 <a href="18-performance-cache.html#case-18-01">18-01 Transient 缓存查询结果</a><a href="18-performance-cache.html#case-18-03">18-03 优化 WP_Query 参数</a><a href="B6-operations.html#case-B6-02">B6-02 产品、分类及市场变更失效</a></div></article>
+<article class="code-card" id="case-18-03">
+<div class="code-title"><h3>3. 优化 WP_Query 参数</h3><span class="risk r低">低风险</span><span class="badge">查询</span></div>
+<details class="manual"><summary><strong>使用与验证</strong><span>局部示例</span><span>语法通过</span></summary><dl><dt>放置位置</dt><dd>列表模板</dd><dt>使用关系</dt><dd>局部示例</dd><dt>使用步骤</dt><dd>仅在无需分页、分类及元数据的列表中使用 $q</dd><dt>验证方法</dt><dd>最多六条，检查无总数查询及额外元数据开销</dd><dt>回滚方法</dt><dd>恢复原查询和分页配置</dd><dt>验证记录</dt><dd>2026-12-29 · PHP 语法通过，尚未在目标站点验证功能。</dd></dl></details>
+<div class="bar"><span class="kind">18-03 · PHP</span><button data-op="source">源码</button><button data-op="link">复制链接</button><button data-op="wrap" aria-pressed="false">换行</button><button data-op="lines" aria-pressed="false">行号</button><button data-op="copy">复制代码</button></div><pre class="code" tabindex="0"><code>&lt;?php
+/**
+ * 18-03 · 优化 WP_Query 参数.
+ *
+ * @package PracticalCodeLibrary
+ */
 
+$q = new WP_Query(
+	array(
+		'post_type'              =&gt; 'post',
+		'posts_per_page'         =&gt; 6,
+		'no_found_rows'          =&gt; true,
+		'ignore_sticky_posts'    =&gt; true,
+		'update_post_meta_cache' =&gt; false,
+		'update_post_term_cache' =&gt; false,
+	)
+);</code></pre>
+<div class="code-note">不需要分页、不需要 meta/term 时，可以减少查询负担。<small>源文件 · snippets/18-performance-cache/18-03.php</small></div>
+<div class="related">相关案例 <a href="03-template-loop-conditions.html#case-03-01">03-01 标准 Loop 输出文章</a><a href="03-template-loop-conditions.html#case-03-02">03-02 自定义 WP_Query 输出 3 篇文章</a><a href="03-template-loop-conditions.html#case-03-03">03-03 按分类 slug 查询文章</a><a href="18-performance-cache.html#case-18-01">18-01 Transient 缓存查询结果</a></div></article>
+<article class="code-card" id="case-18-04">
+<div class="code-title"><h3>4. 只在需要页面加载重资源</h3><span class="risk r中">中风险</span><span class="badge">性能</span></div>
+<details class="manual"><summary><strong>使用与验证</strong><span>独立使用</span><span>语法通过</span></summary><dl><dt>放置位置</dt><dd>子主题 functions.php</dd><dt>使用关系</dt><dd>独立使用</dd><dt>使用步骤</dt><dd>创建 assets/js/map.js 并设置联系页别名</dd><dt>验证方法</dt><dd>仅 contact 加载地图脚本</dd><dt>回滚方法</dt><dd>撤销地图加载逻辑</dd><dt>验证记录</dt><dd>2026-12-29 · PHP 语法通过，尚未在目标站点验证功能。</dd></dl></details>
+<div class="bar"><span class="kind">18-04 · PHP</span><button data-op="source">源码</button><button data-op="link">复制链接</button><button data-op="wrap" aria-pressed="false">换行</button><button data-op="lines" aria-pressed="false">行号</button><button data-op="copy">复制代码</button></div><pre class="code" tabindex="0"><code>&lt;?php
+/**
+ * 18-04 · 只在需要页面加载重资源.
+ *
+ * @package PracticalCodeLibrary
+ */
 
-    <article class="code-card">
-      <div class="code-title">
-        <h3>3. 优化 WP_Query 参数</h3>
-        <span class="badge">查询</span>
-      </div>
-      <div class="code">&lt;?php
-$q = new WP_Query( array(
-    'post_type'              =&gt; 'post',
-    'posts_per_page'         =&gt; 6,
-    'no_found_rows'          =&gt; true,
-    'ignore_sticky_posts'    =&gt; true,
-    'update_post_meta_cache' =&gt; false,
-    'update_post_term_cache' =&gt; false,
-) );</div>
-      <div class="code-note">不需要分页、不需要 meta/term 时，可以减少查询负担。</div>
-    </article>
-
-
-    <article class="code-card">
-      <div class="code-title">
-        <h3>4. 只在需要页面加载重资源</h3>
-        <span class="badge">性能</span>
-      </div>
-      <div class="code">&lt;?php
+/**
+ * 只在需要页面加载重资源.
+ */
 function mysite_load_map_assets() {
-    if ( ! is_page( 'contact' ) ) {
-        return;
-    }
+	if ( ! is_page( 'contact' ) ) {
+		return;
+	}
 
-    wp_enqueue_script( 'mysite-map', get_stylesheet_directory_uri() . '/assets/js/map.js', array(), '1.0.0', true );
+	wp_enqueue_script( 'mysite-map', get_stylesheet_directory_uri() . '/assets/js/map.js', array(), '1.0.0', true );
 }
-add_action( 'wp_enqueue_scripts', 'mysite_load_map_assets' );</div>
-      <div class="code-note">地图、轮播、动画脚本都适合按需加载。</div>
-    </article>
+add_action( 'wp_enqueue_scripts', 'mysite_load_map_assets' );</code></pre>
+<div class="code-note">地图、轮播、动画脚本都适合按需加载。<small>源文件 · snippets/18-performance-cache/18-04.php</small></div>
+<div class="related">相关案例 <a href="02-theme-setup-assets.html#case-02-02">02-02 加载主样式和脚本</a><a href="02-theme-setup-assets.html#case-02-03">02-03 使用 filemtime 解决缓存问题</a><a href="02-theme-setup-assets.html#case-02-04">02-04 按需加载：只在联系页面加载表单 JS</a></div></article>
+<article class="code-card" id="case-18-05">
+<div class="code-title"><h3>5. 移除 emoji 脚本</h3><span class="risk r中">中风险</span><span class="badge">性能</span></div>
+<details class="manual"><summary><strong>使用与验证</strong><span>独立使用</span><span>语法通过</span></summary><dl><dt>放置位置</dt><dd>自定义功能插件</dd><dt>使用关系</dt><dd>独立使用</dd><dt>使用步骤</dt><dd>记录原页面资源并检查当前核心实际挂载的 emoji 回调</dd><dt>验证方法</dt><dd>仅匹配的脚本或样式被移除，检查字符显示</dd><dt>回滚方法</dt><dd>移除取消注册逻辑，恢复默认资源</dd><dt>验证记录</dt><dd>2026-12-29 · PHP 语法通过，尚未在目标站点验证功能。</dd></dl></details>
+<div class="bar"><span class="kind">18-05 · PHP</span><button data-op="source">源码</button><button data-op="link">复制链接</button><button data-op="wrap" aria-pressed="false">换行</button><button data-op="lines" aria-pressed="false">行号</button><button data-op="copy">复制代码</button></div><pre class="code" tabindex="0"><code>&lt;?php
+/**
+ * 18-05 · 移除 emoji 脚本.
+ *
+ * @package PracticalCodeLibrary
+ */
 
-
-    <article class="code-card">
-      <div class="code-title">
-        <h3>5. 移除 emoji 脚本</h3>
-        <span class="badge">性能</span>
-      </div>
-      <div class="code">&lt;?php
+/**
+ * 移除 emoji 脚本.
+ */
 function mysite_disable_emoji_assets() {
-    remove_action( 'wp_head', 'print_emoji_detection_script', 7 );
-    remove_action( 'wp_print_styles', 'print_emoji_styles' );
+	remove_action( 'wp_head', 'print_emoji_detection_script', 7 );
+	remove_action( 'wp_print_styles', 'print_emoji_styles' );
 }
-add_action( 'init', 'mysite_disable_emoji_assets' );</div>
-      <div class="code-note">适合不使用 emoji 功能的网站。</div>
-    </article>
+add_action( 'init', 'mysite_disable_emoji_assets' );</code></pre>
+<div class="code-note">适合不使用 emoji 功能的网站。<small>源文件 · snippets/18-performance-cache/18-05.php</small></div>
+<div class="related">相关案例 <a href="18-performance-cache.html#case-18-06">18-06 调整 Heartbeat 频率</a><a href="02-theme-setup-assets.html#case-02-06">02-06 禁用不需要的区块样式示例</a></div></article>
+<article class="code-card" id="case-18-06">
+<div class="code-title"><h3>6. 调整 Heartbeat 频率</h3><span class="risk r中">中风险</span><span class="badge">后台</span></div>
+<details class="manual"><summary><strong>使用与验证</strong><span>独立使用</span><span>WP 已抽测</span></summary><dl><dt>放置位置</dt><dd>自定义功能插件</dd><dt>使用关系</dt><dd>独立使用</dd><dt>使用步骤</dt><dd>记录原间隔，在编辑器保持活动并观察请求</dd><dt>验证方法</dt><dd>设置目标为 60 秒，复查自动保存和锁定</dd><dt>回滚方法</dt><dd>撤销过滤器，重开编辑器</dd><dt>验证记录</dt><dd>2026-12-29 · WordPress 6.8.3 / PHP 8.3.38 · 已抽测心跳设置返回 60 秒。</dd></dl></details>
+<div class="bar"><span class="kind">18-06 · PHP</span><button data-op="source">源码</button><button data-op="link">复制链接</button><button data-op="wrap" aria-pressed="false">换行</button><button data-op="lines" aria-pressed="false">行号</button><button data-op="copy">复制代码</button></div><pre class="code" tabindex="0"><code>&lt;?php
+/**
+ * 18-06 · 调整 Heartbeat 频率.
+ *
+ * @package PracticalCodeLibrary
+ */
 
-
-    <article class="code-card">
-      <div class="code-title">
-        <h3>6. 调整 Heartbeat 频率</h3>
-        <span class="badge">后台</span>
-      </div>
-      <div class="code">&lt;?php
+/**
+ * 调整 Heartbeat 频率.
+ *
+ * @param array $settings 当前设置.
+ */
 function mysite_heartbeat_settings( $settings ) {
-    $settings['interval'] = 60;
-    return $settings;
+	$settings['interval'] = 60;
+	return $settings;
 }
-add_filter( 'heartbeat_settings', 'mysite_heartbeat_settings' );</div>
-      <div class="code-note">Heartbeat 影响后台自动保存、锁定等功能，不要盲目关闭。</div>
-    </article>
-
-    </section>
-
-    <section class="summary-box">
+add_filter( 'heartbeat_settings', 'mysite_heartbeat_settings' );</code></pre>
+<div class="code-note">Heartbeat 影响后台自动保存、锁定等功能，不要盲目关闭。<small>源文件 · snippets/18-performance-cache/18-06.php</small></div>
+<div class="related">相关案例 <a href="18-performance-cache.html#case-18-05">18-05 移除 emoji 脚本</a><a href="02-theme-setup-assets.html#case-02-06">02-06 禁用不需要的区块样式示例</a></div></article></section><section class="summary-box">
       <h2>本页总结</h2>
       <p>性能优化不是只装缓存插件。代码层面要掌握按需加载、查询优化、缓存和缓存失效。</p>
-    </section>
-  </main>
+    </section><footer><span>← <a href="17-seo-schema-head.html">17 SEO、Schema 与 wp_head</a></span><span><a href="19-migration-config.html">19 迁移、配置与环境</a> →</span></footer></div><a class="up" href="#top" aria-label="返回顶部">↑</a>
+ <dialog id="source"><form method="dialog"><strong></strong><textarea readonly aria-label="源文件内容" spellcheck="false"></textarea><button>关闭源码</button></form></dialog>
+ <dialog id="desk" aria-labelledby="deskTitle"><div class="deskHead"><h2 id="deskTitle"></h2><button id="dismiss" aria-label="关闭窗口">关闭</button></div><div id="deskBody"></div><div id="notice" role="status"></div></dialog>
+ <div id="toast" role="status" hidden></div>
+ <dialog id="manual"><form method="dialog"><strong>浏览器未允许自动复制</strong><p>请手动复制下方已选中的内容。</p><textarea readonly aria-label="手动复制"></textarea><button>关闭</button></form></dialog></main>
 </body>
 </html>

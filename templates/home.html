@@ -1,0 +1,30 @@
+<section class="hero">
+      <div class="hero-card">
+        <h1>WordPress Practical Code Library</h1>
+        <p>WordPress 实用代码知识库 · V2.3<br>20 个技术分类，6 个业务专题，{{count}} 个案例。按编号查找示例，在本地或测试站验证后使用。</p>
+      </div>
+      <img src="assets/overview.svg" alt="WordPress Practical Code Library">
+    </section>
+
+    
+
+{{business}}
+    <section class="card">
+      <h2>学习说明</h2><p>展开案例中的「使用与验证」，查看放置位置、配套编号、使用步骤、验证和回滚方法。速查模式也可展开。</p>
+      <p>「WP 已抽测」表示通过特定 WordPress 断言。浏览器模拟、语法检查与资料核对分别标记。请先在独立测试站验证。</p>
+      <p>每个页面都围绕真实使用场景整理多个代码片段，例如 hooks、主题资源、模板、CPT、媒体、菜单、后台设置、插件架构、短代码、Gutenberg、Elementor、表单、AJAX、SEO、安全、性能、迁移和调试。</p>
+      <p>每张卡片下方标明源文件。用编辑器打开 <strong>snippets/</strong> 目录，按章节与编号查阅。已有 PHP 区域中不要重复粘贴起始标签。</p>
+      <div class="path">
+        <span>{{count}} 个案例</span>
+        <span>hooks</span>
+        <span>theme development</span>
+        <span>plugin basics</span>
+        <span>security</span>
+        <span>performance</span>
+        <span>debugging</span>
+      </div>
+    </section>
+
+    <section class="warning">
+      <strong>重要提醒：</strong>本知识库中的代码用于学习和研究。复制到正式网站前，请先备份，并优先在测试环境验证。不要把真实数据库密码、API Key、SMTP 密码或客户隐私数据上传到公开仓库。
+    </section>

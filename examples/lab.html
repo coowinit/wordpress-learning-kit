@@ -1,0 +1,53 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; connect-src 'none'; form-action 'none'; object-src 'none'; style-src 'self' file: 'unsafe-inline'">
+<title>询盘与转化演练 · V2.3</title><link rel="stylesheet" href="../css/common.css">
+<style>
+.deck{display:grid;grid-template-columns:1fr 1fr;gap:16px}.card{min-width:0;margin:0;padding:22px}
+.controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:14px}
+label,select,input:not([type=checkbox]),textarea{display:block;width:100%;font-size:14px}
+input:not([type=checkbox]),textarea{background:#f7fbff;border:1px solid #ccddf2;border-radius:10px;padding:8px}
+textarea{height:70px}.primary{background:#0f766e;color:white}.primary:hover{background:#115e59}
+button{background:#edf5ff;margin:6px 3px 6px 0;font-size:14px}h1{font-size:26px;margin:0}.card h2{font-size:19px;color:var(--primary)}small{color:#526481}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#0f172a;color:#d8eeff;padding:16px;border-radius:12px;max-height:320px;overflow:auto;font-size:13px}
+#timeline{padding-left:18px;font-size:14px}#result,#sync{color:#0f766e;font-weight:bold}
+@media(max-width:800px){.deck{grid-template-columns:1fr}.controls{gap:8px}.card{padding:15px}}
+</style></head><body><main class="page">
+<header><a class="brand" href="../index.html"><b>WP</b> 返回知识库</a><button id="reset">重置演练</button></header>
+<section class="start"><h1>从产品访问到询盘跟进</h1><p>离线演练 · 仅使用虚构数据。模拟后台和 CRM，调用本地转化代码，不向外发送。刷新即清空。</p></section>
+<div class="deck">
+<section class="card"><h2>01　模拟产品询盘</h2>
+<div class="controls">
+<label>产品<select id="product"><option value="102">Vista · CO-02</option><option value="107">Terra · CO-07</option></select></label>
+<label>需求<select id="intent"><option value="quote">报价</option><option value="sample">样品</option><option value="dealer">经销合作</option></select></label>
+<label>首次来源<select id="first"><option>facebook</option><option>google</option><option>linkedin</option></select></label>
+<label>末次来源<select id="last"><option>google</option><option>instagram</option><option>facebook</option></select></label>
+</div>
+<label><input type="checkbox" id="contact" checked> 允许回复本次询盘（必选）</label>
+<label><input type="checkbox" data-wpl-consent> 来源与分析 · GA4</label>
+<label><input type="checkbox" data-wpl-ads> 广告转化 · Meta</label>
+<label><input type="checkbox" id="crm"> 允许同步至 CRM</label>
+<button class="primary" id="save">模拟保存成功</button><button id="fail">模拟写入失败</button>
+<p id="result" role="status">选择授权组合后提交，对照下方事件。</p></section>
+<section class="card"><h2>02　跟进工作台</h2>
+<label>当前询盘<select id="leads"><option>尚未提交</option></select></label>
+<div class="controls">
+<label>跟进阶段<select id="stage"><option>待联系</option><option>已联系</option><option>有效询盘</option><option>已报价</option><option>已成交</option><option>已关闭</option></select></label>
+<label>负责人<select id="owner"><option>未分配</option><option>销售 A</option><option>销售 B</option></select></label>
+<label>下次跟进<input type="date" id="due"></label>
+<label>记录<select id="note"><option>已核对需求</option><option>已提供报价</option><option>等待样品反馈</option><option>确认合作结果</option></select></label>
+</div>
+<button id="update" class="primary">追加跟进记录</button><ol id="timeline"></ol></section>
+<section class="card"><h2>03　CRM 同步</h2>
+<p id="sync" role="status"></p><label>模拟接收端响应<select id="response"><option>200 已受理</option><option>429 限流</option><option>503 服务不可用</option><option>400 请求错误</option></select></label>
+<button id="send" class="primary">执行一次投递</button><button id="retry">人工重新排队</button>
+<pre id="payload">未授权时不生成 CRM 请求。</pre><small>队列时间已压缩。点击投递模拟一次计划任务，真实插件使用 WP-Cron。</small></section>
+<section class="card"><h2>04　事件检查</h2>
+<button id="again">重放同一成功事件</button><button id="click">模拟 WhatsApp 点击</button>
+<p id="counts"></p><pre id="log"></pre><small>按本次演练累计。只授权广告时仅调用模拟 Meta。GA4 与 GTM 在实际站点应避免重复配置。</small></section>
+</div><footer><a href="../index.html#case-B2-05">查看跟进代码</a><a href="../index.html#case-B4-05">查看转化代码</a></footer>
+</main>
+<script src="../snippets/B4-attribution/b4-02.js"></script>
+<script src="../snippets/B4-attribution/b4-03.js"></script>
+<script src="../snippets/B4-attribution/b4-05.js"></script>
+<script src="lab.js"></script></body></html>

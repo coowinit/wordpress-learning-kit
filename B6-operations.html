@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>B6 网站性能与故障维护</title>
+  <link rel="stylesheet" href="css/common.css">
+<script defer src="js/catalog.js"></script>
+  <script defer data-manual src="js/prism.min.js"></script>
+  <script defer src="js/views.js"></script>
+  <script defer src="js/personal.js"></script>
+  <script defer src="js/library.js"></script>
+</head>
+<body>
+  <main class="page"><header id="top"><a class="brand" href="index.html"><b>WP</b> 实用代码知识库 <small>V2.3</small></a>
+ <div class="switch"><button id="learn" aria-pressed="true">学习</button><button id="quick" aria-pressed="false">速查</button></div></header>
+ <section class="finder" aria-label="全库搜索">
+ <div class="fields"><label class="search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg>
+ <input type="search" id="q" aria-label="搜索全库" placeholder="搜索业务、函数或案例编号" autocomplete="off"><kbd>/</kbd></label>
+ <select aria-label="专题分类" id="cat"><option value="">全部分类与业务</option><optgroup label="技术分类"><option value="01">01 Hooks 与 functions.php</option><option value="02">02 主题初始化与资源加载</option><option value="03">03 模板、Loop 与条件判断</option><option value="04">04 自定义文章类型与分类法</option><option value="05">05 媒体、图片与文件</option><option value="06">06 菜单、小工具与侧边栏</option><option value="07">07 后台 UI 与设置页</option><option value="08">08 插件结构与模块化</option><option value="09">09 短代码与内容组件</option><option value="10">10 Gutenberg 与区块支持</option><option value="11">11 Elementor 代码集成</option><option value="12">12 Customizer 与 Settings API</option><option value="13">13 表单、邮件与 AJAX</option><option value="14">14 安全、权限与数据处理</option><option value="15">15 用户、角色与权限</option><option value="16">16 REST API 与 AJAX</option><option value="17">17 SEO、Schema 与 wp_head</option><option value="18">18 性能、缓存与查询优化</option><option value="19">19 迁移、配置与环境</option><option value="20">20 调试、测试与维护</option></optgroup><optgroup label="业务专题"><option value="B1">B1 B2B 产品管理</option><option value="B2">B2 B2B 询盘管理</option><option value="B3">B3 SEO 与结构化数据</option><option value="B4">B4 广告追踪与转化分析</option><option value="B5">B5 多语言与海外站点</option><option value="B6">B6 网站性能与故障维护</option></optgroup></select>
+ <select aria-label="语言类型" id="lang"><option value="">全部类型</option><option>PHP</option><option>JavaScript</option><option>Shell</option><option>JSON</option><option>TXT</option><option>Markdown</option></select>
+ <select aria-label="风险等级" id="risk"><option value="">全部风险</option><option>低风险</option><option>中风险</option><option>高风险</option></select>
+ <button id="reset">重置</button></div>
+ <div class="facets">
+ <select id="place" aria-label="安装位置"><option value="">全部安装位置</option></select>
+ <select id="proof" aria-label="验证状态"><option value="">全部验证状态</option></select>
+ <select id="issue" aria-label="按故障现象查找"><option value="">按故障现象查找</option></select>
+ <button id="mine">☆ 我的资料</button><button id="coverage">兼容性与覆盖率</button>
+ </div>
+ <div id="storageHint" hidden role="status"></div><div id="diagnosis" hidden></div>
+ <div class="hot">常用搜索 <button>询盘</button><button>自定义文章类型</button><button>缓存</button><button>SEO</button><button>权限</button></div>
+ <div id="results" hidden><div class="count" role="status"></div><div class="hits"></div></div></section>
+ <div class="chapter"><details><summary>技术分类 · 20</summary><nav><a href="01-hooks-functions.html">01 Hooks 与 functions.php</a><a href="02-theme-setup-assets.html">02 主题初始化与资源加载</a><a href="03-template-loop-conditions.html">03 模板、Loop 与条件判断</a><a href="04-cpt-taxonomy.html">04 自定义文章类型与分类法</a><a href="05-media-images.html">05 媒体、图片与文件</a><a href="06-menus-widgets-sidebars.html">06 菜单、小工具与侧边栏</a><a href="07-admin-ui-settings.html">07 后台 UI 与设置页</a><a href="08-plugin-architecture.html">08 插件结构与模块化</a><a href="09-shortcodes-content.html">09 短代码与内容组件</a><a href="10-gutenberg-blocks.html">10 Gutenberg 与区块支持</a><a href="11-elementor-integration.html">11 Elementor 代码集成</a><a href="12-customizer-settings-api.html">12 Customizer 与 Settings API</a><a href="13-forms-email-ajax.html">13 表单、邮件与 AJAX</a><a href="14-security-permissions.html">14 安全、权限与数据处理</a><a href="15-users-roles-capabilities.html">15 用户、角色与权限</a><a href="16-rest-api-ajax.html">16 REST API 与 AJAX</a><a href="17-seo-schema-head.html">17 SEO、Schema 与 wp_head</a><a href="18-performance-cache.html">18 性能、缓存与查询优化</a><a href="19-migration-config.html">19 迁移、配置与环境</a><a href="20-debug-testing-maintenance.html">20 调试、测试与维护</a></nav></details><details><summary>业务专题 · 6</summary><nav><a href="B1-products.html">B1 B2B 产品管理</a><a href="B2-enquiries.html">B2 B2B 询盘管理</a><a href="B3-seo.html">B3 SEO 与结构化数据</a><a href="B4-attribution.html">B4 广告追踪与转化分析</a><a href="B5-regions.html">B5 多语言与海外站点</a><a href="B6-operations.html" aria-current="page">B6 网站性能与故障维护</a></nav></details><a href="#directory">本页目录</a><a href="#cases">直接看代码 ↓</a><a href="examples/lab.html" class="lab">询盘与转化演练 →</a><a href="examples/audit.html" class="audit">产品页离线诊断 →</a></div><div id="reading"><section class="hero biz"><div class="hero-card"><h1 id="heading">B6 网站性能与故障维护</h1><p>首图加载、缓存隔离、SQL 对照与通知巡检。</p></div>
+<div class="bizpath"><b>企业独立站 · 6 / 6</b><p>示例工程　WPL Business Lab</p><a href="examples/wpl-business.zip" download>下载配套插件 ↓</a></div></section>
+<section class="card exercise"><h2>操作与验收</h2><ol class="guide"><li>在测试站创建目录，退出登录后连续访问两次。使用查询监控工具比较相同条件下的产品列表查询。</li><li>更新产品、改变系列或市场，再次访问列表。多语言和不同筛选条件应各自返回正确产品。</li><li>管理员运行一次计划事件 wpl_daily_review，或等待到期后触发 WP-Cron。打开仪表盘检查时间与通知计数。</li><li>模拟邮件失败并再次运行巡检。进入企业询盘人工核对，完成测试后停用插件并确认事件清除。</li><li>如主题未展示首图，使用 [wpl_hero]。用离线诊断检查图片尺寸、懒加载冲突和头部脚本。</li><li>在工具菜单运行产品目录性能对照测试，记录不同筛选条件下的耗时及查询次数。</li></ol><p>仅限独立测试站。先在后台「插件 → 安装插件 → 上传插件」启用内层 ZIP。六个专题共用一个插件，无需重复安装。<a href="B1-products.html">产品建档步骤</a></p></section>
+<section class="warning">本例只缓存 ID，不处理 CDN 和页面缓存。巡检统计历史 failed 及 pending 记录，不表示当前未处理工单数；它不会自动重发邮件或删除数据。</section><section id="directory" class="card"><h2>本页目录</h2><div class="toc"><a href="#case-B6-01"><b>B6-01</b> 按条件隔离访客目录缓存</a><a href="#case-B6-02"><b>B6-02</b> 产品、分类及市场变更失效</a><a href="#case-B6-03"><b>B6-03</b> 每日通知巡检与汇总</a><a href="#case-B6-04"><b>B6-04</b> 仪表盘异常提醒与人工复核</a><a href="#case-B6-05"><b>B6-05</b> 首屏产品主图与加载优先级</a><a href="#case-B6-06"><b>B6-06</b> 目录查询与缓存命中对照测试</a></div></section><section id="cases" class="code-grid"><article class="code-card" id="case-B6-01">
+<div class="code-title"><h3>1. 按条件隔离访客目录缓存</h3><span class="risk r中">中风险</span><span class="badge">业务示例</span></div>
+<details class="manual"><summary><strong>使用与验证</strong><span>配套使用</span><span>WP 已抽测</span></summary><dl><dt>放置位置</dt><dd>示例插件 wpl-business/b6-01.php</dd><dt>使用关系</dt><dd>配套使用 · <a href="B1-products.html#case-B1-03">B1-03</a>、<a href="B6-operations.html#case-B6-02">B6-02</a></dd><dt>使用步骤</dt><dd>匿名访问两个市场及不同系列的目录</dd><dt>验证方法</dt><dd>同条件复用列表，市场切换不串用产品</dd><dt>回滚方法</dt><dd>关闭过滤器并清理外层页面缓存</dd><dt>验证记录</dt><dd>2026-12-29 · WordPress 6.8.3 / PHP 8.3.38 · 访客列表缓存。</dd></dl></details>
+<div class="bar"><span class="kind">B6-01 · PHP</span><button data-op="source">源码</button><button data-op="link">复制链接</button><button data-op="wrap" aria-pressed="false">换行</button><button data-op="lines" aria-pressed="false">行号</button><button data-op="fold" aria-expanded="true">收起</button><button data-op="copy">复制代码</button></div><pre class="code" tabindex="0"><code>&lt;?php
+/**
+ * B6-01 · operations.
+ *
+ * @package WPLBusiness
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+add_filter(
+	'wpl_catalog_ids',
+	static function ( $existing, $query ) {
+		if ( null !== $existing || is_user_logged_in() || ! apply_filters( 'wpl_public_cache', true ) ) {
+			return $existing;
+		}
+		$scope = array( get_current_blog_id(), determine_locale(), get_option( 'wpl_revision', 'initial' ), apply_filters( 'wpl_cache_context', '' ), $query );
+		$key   = 'wpl_ids_' . md5( wp_json_encode( $scope ) );
+		$ids   = get_transient( $key );
+		if ( false === $ids ) {
+			$ids = get_posts( $query );
+			set_transient( $key, $ids, min( HOUR_IN_SECONDS, max( 30, (int) apply_filters( 'wpl_catalog_ttl', 10 * MINUTE_IN_SECONDS ) ) ) );
+		}
+		return $ids;
+	},
+	10,
+	2
+);</code></pre>
+<div class="code-note">访客目录缓存默认 10 分钟，wpl_catalog_ttl 限制为 30–3600 秒。按需用 wpl_cache_context 补充语言或市场，个性化目录应关闭 wpl_public_cache。<small>源文件 · snippets/B6-operations/b6-01.php</small></div>
+<div class="related">相关案例 <a href="18-performance-cache.html#case-18-01">18-01 Transient 缓存查询结果</a><a href="B1-products.html#case-B1-03">B1-03 按系列和市场筛选目录</a><a href="B6-operations.html#case-B6-02">B6-02 产品、分类及市场变更失效</a></div></article>
+<article class="code-card" id="case-B6-02">
+<div class="code-title"><h3>2. 产品、分类及市场变更失效</h3><span class="risk r中">中风险</span><span class="badge">业务示例</span></div>
+<details class="manual"><summary><strong>使用与验证</strong><span>配套使用</span><span>WP 已抽测</span></summary><dl><dt>放置位置</dt><dd>示例插件 wpl-business/b6-02.php</dd><dt>使用关系</dt><dd>配套使用 · <a href="B1-products.html#case-B1-01">B1-01</a></dd><dt>使用步骤</dt><dd>更新产品或系列，检查 wpl_revision 的变化</dd><dt>验证方法</dt><dd>匿名访问预热后移除产品的系列关系，刷新目录应立即移除该产品。</dd><dt>回滚方法</dt><dd>先关闭目录缓存，再撤销更新钩子</dd><dt>验证记录</dt><dd>2026-12-29 · WordPress 6.8.3 / PHP 8.3.38 · 产品状态变更后重新查询。</dd></dl></details>
+<div class="bar"><span class="kind">B6-02 · PHP</span><button data-op="source">源码</button><button data-op="link">复制链接</button><button data-op="wrap" aria-pressed="false">换行</button><button data-op="lines" aria-pressed="false">行号</button><button data-op="fold" aria-expanded="true">收起</button><button data-op="copy">复制代码</button></div><pre class="code" tabindex="0"><code>&lt;?php
+/**
+ * B6-02 · operations.
+ *
+ * @package WPLBusiness
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+/**
+ * Rotate the product list generation after public catalog changes.
+ */
+function wpl_bump_catalog() {
+	update_option( 'wpl_revision', wp_generate_uuid4(), false );
+}
+add_action( 'save_post_wpl_product', 'wpl_bump_catalog', 100 );
+add_action(
+	'deleted_post',
+	static function ( $id, $post ) {
+		if ( 'wpl_product' === $post-&gt;post_type ) {
+			wpl_bump_catalog();
+		}
+	},
+	10,
+	2
+);
+foreach ( array( 'added_post_meta', 'updated_post_meta', 'deleted_post_meta' ) as $wpl_hook ) {
+	add_action(
+		$wpl_hook,
+		static function ( $meta_id, $id, $key ) {
+			if ( in_array( $key, array( '_wpl_market', '_wpl_group' ), true ) &amp;&amp; 'wpl_product' === get_post_type( $id ) ) {
+				wpl_bump_catalog();
+			}
+		},
+		10,
+		3
+	);
+}
+add_action(
+	'set_object_terms',
+	static function ( $id ) {
+		if ( 'wpl_product' === get_post_type( $id ) ) {
+			wpl_bump_catalog();
+		}
+	}
+);
+add_action( 'edited_wpl_series', 'wpl_bump_catalog' );
+add_action( 'delete_wpl_series', 'wpl_bump_catalog' );
+add_action(
+	'deleted_term_relationships',
+	static function ( $id, $terms, $taxonomy ) {
+		if ( 'wpl_series' === $taxonomy &amp;&amp; 'wpl_product' === get_post_type( $id ) ) {
+			wpl_bump_catalog();
+		}
+	},
+	10,
+	3
+);</code></pre>
+<div class="code-note">通过更新版本值使旧键失效，旧 transient 等待到期<small>源文件 · snippets/B6-operations/b6-02.php</small></div>
+<div class="related">相关案例 <a href="18-performance-cache.html#case-18-02">18-02 保存文章时清理缓存</a><a href="B1-products.html#case-B1-01">B1-01 产品类型与系列分类</a><a href="B6-operations.html#case-B6-03">B6-03 每日通知巡检与汇总</a></div></article>
+<article class="code-card" id="case-B6-03">
+<div class="code-title"><h3>3. 每日通知巡检与汇总</h3><span class="risk r中">中风险</span><span class="badge">业务示例</span></div>
+<details class="manual"><summary><strong>使用与验证</strong><span>配套使用</span><span>WP 已抽测</span></summary><dl><dt>放置位置</dt><dd>示例插件 wpl-business/b6-03.php</dd><dt>使用关系</dt><dd>配套使用 · <a href="B2-enquiries.html#case-B2-03">B2-03</a></dd><dt>使用步骤</dt><dd>模拟失败后在受控测试环境执行 wpl_daily_review</dd><dt>验证方法</dt><dd>wpl_review 保存时间和数量，不含邮箱或留言</dd><dt>回滚方法</dt><dd>停用插件清除事件和巡检选项，询盘记录保留</dd><dt>验证记录</dt><dd>2026-12-29 · WordPress 6.8.3 / PHP 8.3.38 · 待核查通知汇总和事件调度。</dd></dl></details>
+<div class="bar"><span class="kind">B6-03 · PHP</span><button data-op="source">源码</button><button data-op="link">复制链接</button><button data-op="wrap" aria-pressed="false">换行</button><button data-op="lines" aria-pressed="false">行号</button><button data-op="fold" aria-expanded="true">收起</button><button data-op="copy">复制代码</button></div><pre class="code" tabindex="0"><code>&lt;?php
+/**
+ * B6-03 · operations.
+ *
+ * @package WPLBusiness
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+add_action(
+	'init',
+	static function () {
+		if ( ! wp_next_scheduled( 'wpl_daily_review' ) ) {
+			wp_schedule_event( time() + MINUTE_IN_SECONDS, 'daily', 'wpl_daily_review' );
+		}
+	}
+);
+add_action(
+	'wpl_daily_review',
+	static function () {
+		$leads = new WP_Query(
+			array(
+				'post_type'      =&gt; 'wpl_lead',
+				'post_status'    =&gt; 'private',
+				'fields'         =&gt; 'ids',
+				'posts_per_page' =&gt; 1,
+				'meta_query'     =&gt; array(
+					array(
+						'key'     =&gt; '_wpl_mail',
+						'value'   =&gt; array( 'failed', 'pending' ),
+						'compare' =&gt; 'IN',
+					),
+				),
+			)
+		);
+		update_option(
+			'wpl_review',
+			array(
+				'at'          =&gt; time(),
+				'unconfirmed' =&gt; (int) $leads-&gt;found_posts,
+			),
+			false
+		);
+	}
+);</code></pre>
+<div class="code-note">依赖站点计划任务，统计私有记录的邮件状态<small>源文件 · snippets/B6-operations/b6-03.php</small></div>
+<div class="related">相关案例 <a href="20-debug-testing-maintenance.html#case-20-04">20-04 注册计划任务</a><a href="B2-enquiries.html#case-B2-03">B2-03 私有询盘存储与通知状态</a><a href="B6-operations.html#case-B6-04">B6-04 仪表盘异常提醒与人工复核</a></div></article>
+<article class="code-card" id="case-B6-04">
+<div class="code-title"><h3>4. 仪表盘异常提醒与人工复核</h3><span class="risk r低">低风险</span><span class="badge">业务示例</span></div>
+<details class="manual"><summary><strong>使用与验证</strong><span>配套使用</span><span>WP 已抽测</span></summary><dl><dt>放置位置</dt><dd>示例插件 wpl-business/b6-04.php</dd><dt>使用关系</dt><dd>配套使用 · <a href="B6-operations.html#case-B6-03">B6-03</a></dd><dt>使用步骤</dt><dd>对比首次运行前、运行后和超过两天未更新的状态</dd><dt>验证方法</dt><dd>过期时提示检查 Cron，正常时显示数量和后台入口</dd><dt>回滚方法</dt><dd>移除提示回调，保留原始询盘记录</dd><dt>验证记录</dt><dd>2026-12-29 · WordPress 6.8.3 / PHP 8.3.38 · 管理员仪表盘状态。</dd></dl></details>
+<div class="bar"><span class="kind">B6-04 · PHP</span><button data-op="source">源码</button><button data-op="link">复制链接</button><button data-op="wrap" aria-pressed="false">换行</button><button data-op="lines" aria-pressed="false">行号</button><button data-op="fold" aria-expanded="true">收起</button><button data-op="copy">复制代码</button></div><pre class="code" tabindex="0"><code>&lt;?php
+/**
+ * B6-04 · operations.
+ *
+ * @package WPLBusiness
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+add_action(
+	'admin_notices',
+	static function () {
+		if ( ! current_user_can( 'manage_options' ) ) {
+			return;
+		}
+		$screen = get_current_screen();
+		if ( ! $screen || 'dashboard' !== $screen-&gt;id ) {
+			return;
+		}
+		$review = get_option( 'wpl_review', array() );
+		if ( empty( $review['at'] ) || time() - $review['at'] &gt; 2 * DAY_IN_SECONDS ) {
+			echo '&lt;div class="notice notice-warning"&gt;&lt;p&gt;企业站巡检尚未完成或已过期，请核对 WP-Cron。&lt;/p&gt;&lt;/div&gt;';
+			return;
+		}
+		printf(
+			'&lt;div class="notice notice-info"&gt;&lt;p&gt;巡检 %s · 邮件通知待核查 %d 条 · &lt;a href="%s"&gt;查看企业询盘&lt;/a&gt;&lt;/p&gt;&lt;/div&gt;',
+			esc_html( wp_date( 'Y-m-d H:i', $review['at'] ) ),
+			absint( $review['unconfirmed'] ),
+			esc_url( admin_url( 'edit.php?post_type=wpl_lead' ) )
+		);
+	}
+);</code></pre>
+<div class="code-note">只向有管理权限的仪表盘用户显示<small>源文件 · snippets/B6-operations/b6-04.php</small></div>
+<div class="related">相关案例 <a href="07-admin-ui-settings.html#case-07-04">07-04 后台提醒 Admin Notice</a><a href="B6-operations.html#case-B6-03">B6-03 每日通知巡检与汇总</a><a href="B6-operations.html#case-B6-01">B6-01 按条件隔离访客目录缓存</a></div></article>
+<article class="code-card" id="case-B6-05">
+<div class="code-title"><h3>5. 首屏产品主图与加载优先级</h3><span class="risk r中">中风险</span><span class="badge">业务示例</span></div>
+<details class="manual"><summary><strong>使用与验证</strong><span>配套使用</span><span>WP 已抽测</span></summary><dl><dt>放置位置</dt><dd>示例插件 wpl-business/b6-05.php</dd><dt>使用关系</dt><dd>配套使用 · <a href="B1-products.html#case-B1-01">B1-01</a></dd><dt>使用步骤</dt><dd>为特色图补好替代文本，在产品正文顶部放一次 [wpl_hero]。</dd><dt>验证方法</dt><dd>检查首张图的 eager 与 high 属性，移动端检查显示尺寸。无图片时不输出占位图。</dd><dt>回滚方法</dt><dd>移除短代码并恢复原主题主图。</dd><dt>验证记录</dt><dd>2026-12-29 · WordPress 6.8.3 · PHP 8.1 / 8.3 / 8.4 · 测试缺图回退与一次输出，图片 HTML 由过滤器模拟。</dd></dl></details>
+<div class="bar"><span class="kind">B6-05 · PHP</span><button data-op="source">源码</button><button data-op="link">复制链接</button><button data-op="wrap" aria-pressed="false">换行</button><button data-op="lines" aria-pressed="false">行号</button><button data-op="fold" aria-expanded="true">收起</button><button data-op="copy">复制代码</button></div><pre class="code" tabindex="0"><code>&lt;?php
+/**
+ * B6-05 · Business library.
+ *
+ * @package WPLBusiness
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+/**
+ * Opt-in, once per product page. Use only when this is the main visual.
+ */
+function wpl_hero_image() {
+	static $shown = false;
+	if ( $shown || ! is_singular( 'wpl_product' ) || post_password_required() || ! has_post_thumbnail( get_queried_object_id() ) ) {
+		return '';
+	}
+	$image = get_the_post_thumbnail(
+		get_queried_object_id(),
+		'large',
+		array(
+			'fetchpriority' =&gt; 'high',
+			'loading'       =&gt; 'eager',
+			'decoding'      =&gt; 'async',
+			'class'         =&gt; 'wpl-hero',
+		)
+	);
+	$shown = (bool) $image;
+	return $image;
+}
+add_shortcode( 'wpl_hero', 'wpl_hero_image' );</code></pre>
+<div class="code-note">只为首屏主视觉使用。通过 WordPress 特色图输出尺寸和可用的响应式来源。主题已展示主图时不用添加。<small>源文件 · snippets/B6-operations/b6-05.php</small></div>
+<div class="related">相关案例 <a href="B1-products.html#case-B1-01">B1-01 产品类型与系列分类</a></div></article>
+<article class="code-card" id="case-B6-06">
+<div class="code-title"><h3>6. 目录查询与缓存命中对照测试</h3><span class="risk r中">中风险</span><span class="badge">业务示例</span></div>
+<details class="manual"><summary><strong>使用与验证</strong><span>配套使用</span><span>WP 已抽测</span></summary><dl><dt>放置位置</dt><dd>示例插件 wpl-business/b6-06.php</dd><dt>使用关系</dt><dd>配套使用 · <a href="B1-products.html#case-B1-03">B1-03</a>、<a href="B5-regions.html#case-B5-01">B5-01</a>、<a href="B6-operations.html#case-B6-01">B6-01</a></dd><dt>使用步骤</dt><dd>在 WordPress「工具 → 产品目录性能」输入系列 slug 和市场，分别测试无筛选、系列、市场及组合条件。</dd><dt>验证方法</dt><dd>比较三次耗时、SQL 次数和条数。首次未命中，后续应命中且条数一致；第二次仍可能受数据库及对象缓存影响。</dd><dt>回滚方法</dt><dd>移除管理工具注册。异常中断的测试键 60 秒后过期。</dd><dt>验证记录</dt><dd>2026-12-29 · WordPress 6.8.3 · PHP 8.1 / 8.3 / 8.4 · 检查访客拒绝、无效市场、首次填充和两次命中。</dd></dl></details>
+<div class="bar"><span class="kind">B6-06 · PHP</span><button data-op="source">源码</button><button data-op="link">复制链接</button><button data-op="wrap" aria-pressed="false">换行</button><button data-op="lines" aria-pressed="false">行号</button><button data-op="fold" aria-expanded="true">收起</button><button data-op="copy">复制代码</button></div><pre class="code" tabindex="0"><code>&lt;?php
+/**
+ * B6-06 · Business library.
+ *
+ * @package WPLBusiness
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+/**
+ * Sample an isolated cold transient and two warm reads, never the public key.
+ *
+ * @param array $filters Public catalog conditions.
+ */
+function wpl_benchmark( $filters ) {
+	if ( ! current_user_can( 'manage_options' ) ) {
+		return array();
+	}
+	$query = wpl_catalog_query( $filters );
+	if ( ! $query ) {
+		return array();
+	}
+	$key  = 'wpl_probe_' . wp_generate_uuid4();
+	$rows = array();
+	try {
+		for ( $i = 0;$i &lt; 3;$i++ ) {
+			$before = get_num_queries();
+			$start  = hrtime( true );
+			$ids    = get_transient( $key );
+			$hit    = false !== $ids;
+			if ( ! $hit ) {
+				$ids = get_posts( $query );
+				set_transient( $key, $ids, 60 );
+			}
+			$rows[] = array(
+				'hit'     =&gt; $hit,
+				'ms'      =&gt; round( ( hrtime( true ) - $start ) / 1000000, 3 ),
+				'queries' =&gt; get_num_queries() - $before,
+				'count'   =&gt; count( $ids ),
+			);
+		}
+	} finally {
+		delete_transient( $key );
+	}
+	return $rows;
+}
+add_action(
+	'admin_menu',
+	static function () {
+		add_management_page(
+			'产品目录性能',
+			'产品目录性能',
+			'manage_options',
+			'wpl-probe',
+			static function () {
+				if ( ! current_user_can( 'manage_options' ) ) {
+					return;
+				}
+				echo '&lt;div class="wrap"&gt;&lt;h1&gt;产品目录性能&lt;/h1&gt;&lt;p&gt;独立临时缓存，一次填充、两次读取。仅测 ID 查询与缓存，不清空站点缓存，不代表整页加载速度。&lt;/p&gt;&lt;form method="post"&gt;';
+				wp_nonce_field( 'wpl_probe', 'wpl_probe_token' );
+				echo '&lt;label&gt;系列 slug &lt;input name="series"&gt;&lt;/label&gt; &lt;select name="market"&gt;&lt;option value=""&gt;全部市场&lt;/option&gt;';
+				foreach ( wpl_markets() as $tag =&gt; $market ) {
+					printf( '&lt;option value="%s"&gt;%s&lt;/option&gt;', esc_attr( $tag ), esc_html( $tag ) );
+				}
+				echo '&lt;/select&gt;&lt;button class="button button-primary"&gt;运行对照&lt;/button&gt;&lt;/form&gt;';
+				if ( isset( $_POST['wpl_probe_token'], $_POST['series'], $_POST['market'] ) &amp;&amp; is_string( $_POST['wpl_probe_token'] ) &amp;&amp; is_string( $_POST['series'] ) &amp;&amp; is_string( $_POST['market'] ) &amp;&amp; wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['wpl_probe_token'] ) ), 'wpl_probe' ) ) {
+					$filters = array(
+						'series' =&gt; sanitize_title( wp_unslash( $_POST['series'] ) ),
+						'market' =&gt; sanitize_text_field( wp_unslash( $_POST['market'] ) ),
+					);
+					echo '&lt;p&gt;系列 / 市场：' . esc_html( implode( ' / ', $filters ) ) . '&lt;/p&gt;';
+					echo '&lt;table class="widefat"&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;缓存&lt;/th&gt;&lt;th&gt;耗时 ms&lt;/th&gt;&lt;th&gt;SQL 次数&lt;/th&gt;&lt;th&gt;返回条数&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;';
+					foreach ( wpl_benchmark( $filters ) as $row ) {
+						printf( '&lt;tr&gt;&lt;td&gt;%s&lt;/td&gt;&lt;td&gt;%s&lt;/td&gt;&lt;td&gt;%d&lt;/td&gt;&lt;td&gt;%d&lt;/td&gt;&lt;/tr&gt;', $row['hit'] ? '命中' : '未命中', esc_html( $row['ms'] ), absint( $row['queries'] ), absint( $row['count'] ) );
+					}
+					echo '&lt;/tbody&gt;&lt;/table&gt;';
+				}
+				echo '&lt;/div&gt;';
+			}
+		);
+	}
+);</code></pre>
+<div class="code-note">管理员专用。独立临时键隔离访客缓存，测试完成即删除。SQL 次数含临时缓存操作，不能等同于整页体验。<small>源文件 · snippets/B6-operations/b6-06.php</small></div>
+<div class="related">相关案例 <a href="B1-products.html#case-B1-03">B1-03 按系列和市场筛选目录</a><a href="B5-regions.html#case-B5-01">B5-01 市场代码与翻译组编辑</a><a href="B6-operations.html#case-B6-01">B6-01 按条件隔离访客目录缓存</a></div></article></section><footer><span>← <a href="B5-regions.html">B5 多语言与海外站点</a></span><span><a href="index.html">首页</a> →</span></footer></div><a class="up" href="#top" aria-label="返回顶部">↑</a>
+ <dialog id="source"><form method="dialog"><strong></strong><textarea readonly aria-label="源文件内容" spellcheck="false"></textarea><button>关闭源码</button></form></dialog>
+ <dialog id="desk" aria-labelledby="deskTitle"><div class="deskHead"><h2 id="deskTitle"></h2><button id="dismiss" aria-label="关闭窗口">关闭</button></div><div id="deskBody"></div><div id="notice" role="status"></div></dialog>
+ <div id="toast" role="status" hidden></div>
+ <dialog id="manual"><form method="dialog"><strong>浏览器未允许自动复制</strong><p>请手动复制下方已选中的内容。</p><textarea readonly aria-label="手动复制"></textarea><button>关闭</button></form></dialog></main>
+</body>
+</html>

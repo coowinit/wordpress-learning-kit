@@ -1,0 +1,10 @@
+my-site-toolkit/
+├── my-site-toolkit.php
+├── includes/
+│   ├── helpers.php
+│   ├── shortcodes.php
+│   └── admin.php
+├── assets/
+│   ├── css/
+│   └── js/
+└── uninstall.php

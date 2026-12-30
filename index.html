@@ -3,49 +3,51 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>WordPress Learning Kit - Code Study Edition</title>
+  <title>WordPress Practical Code Library · V2.3</title>
   <link rel="stylesheet" href="css/common.css">
+<script defer src="js/catalog.js"></script>
+  <script defer data-manual src="js/prism.min.js"></script>
+  <script defer src="js/views.js"></script>
+  <script defer src="js/personal.js"></script>
+  <script defer src="js/library.js"></script>
 </head>
 <body>
-  <main class="page">
-    <section class="hero">
+  <main class="page"><header id="top"><a class="brand" href="index.html"><b>WP</b> 实用代码知识库 <small>V2.3</small></a>
+ <div class="switch"><button id="learn" aria-pressed="true">学习</button><button id="quick" aria-pressed="false">速查</button></div></header>
+ <section class="finder" aria-label="全库搜索">
+ <div class="fields"><label class="search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg>
+ <input type="search" id="q" aria-label="搜索全库" placeholder="搜索业务、函数或案例编号" autocomplete="off"><kbd>/</kbd></label>
+ <select aria-label="专题分类" id="cat"><option value="">全部分类与业务</option><optgroup label="技术分类"><option value="01">01 Hooks 与 functions.php</option><option value="02">02 主题初始化与资源加载</option><option value="03">03 模板、Loop 与条件判断</option><option value="04">04 自定义文章类型与分类法</option><option value="05">05 媒体、图片与文件</option><option value="06">06 菜单、小工具与侧边栏</option><option value="07">07 后台 UI 与设置页</option><option value="08">08 插件结构与模块化</option><option value="09">09 短代码与内容组件</option><option value="10">10 Gutenberg 与区块支持</option><option value="11">11 Elementor 代码集成</option><option value="12">12 Customizer 与 Settings API</option><option value="13">13 表单、邮件与 AJAX</option><option value="14">14 安全、权限与数据处理</option><option value="15">15 用户、角色与权限</option><option value="16">16 REST API 与 AJAX</option><option value="17">17 SEO、Schema 与 wp_head</option><option value="18">18 性能、缓存与查询优化</option><option value="19">19 迁移、配置与环境</option><option value="20">20 调试、测试与维护</option></optgroup><optgroup label="业务专题"><option value="B1">B1 B2B 产品管理</option><option value="B2">B2 B2B 询盘管理</option><option value="B3">B3 SEO 与结构化数据</option><option value="B4">B4 广告追踪与转化分析</option><option value="B5">B5 多语言与海外站点</option><option value="B6">B6 网站性能与故障维护</option></optgroup></select>
+ <select aria-label="语言类型" id="lang"><option value="">全部类型</option><option>PHP</option><option>JavaScript</option><option>Shell</option><option>JSON</option><option>TXT</option><option>Markdown</option></select>
+ <select aria-label="风险等级" id="risk"><option value="">全部风险</option><option>低风险</option><option>中风险</option><option>高风险</option></select>
+ <button id="reset">重置</button></div>
+ <div class="facets">
+ <select id="place" aria-label="安装位置"><option value="">全部安装位置</option></select>
+ <select id="proof" aria-label="验证状态"><option value="">全部验证状态</option></select>
+ <select id="issue" aria-label="按故障现象查找"><option value="">按故障现象查找</option></select>
+ <button id="mine">☆ 我的资料</button><button id="coverage">兼容性与覆盖率</button>
+ </div>
+ <div id="storageHint" hidden role="status"></div><div id="diagnosis" hidden></div>
+ <div class="hot">常用搜索 <button>询盘</button><button>自定义文章类型</button><button>缓存</button><button>SEO</button><button>权限</button></div>
+ <div id="results" hidden><div class="count" role="status"></div><div class="hits"></div></div></section>
+ <div class="chapter"><details><summary>技术分类 · 20</summary><nav><a href="01-hooks-functions.html">01 Hooks 与 functions.php</a><a href="02-theme-setup-assets.html">02 主题初始化与资源加载</a><a href="03-template-loop-conditions.html">03 模板、Loop 与条件判断</a><a href="04-cpt-taxonomy.html">04 自定义文章类型与分类法</a><a href="05-media-images.html">05 媒体、图片与文件</a><a href="06-menus-widgets-sidebars.html">06 菜单、小工具与侧边栏</a><a href="07-admin-ui-settings.html">07 后台 UI 与设置页</a><a href="08-plugin-architecture.html">08 插件结构与模块化</a><a href="09-shortcodes-content.html">09 短代码与内容组件</a><a href="10-gutenberg-blocks.html">10 Gutenberg 与区块支持</a><a href="11-elementor-integration.html">11 Elementor 代码集成</a><a href="12-customizer-settings-api.html">12 Customizer 与 Settings API</a><a href="13-forms-email-ajax.html">13 表单、邮件与 AJAX</a><a href="14-security-permissions.html">14 安全、权限与数据处理</a><a href="15-users-roles-capabilities.html">15 用户、角色与权限</a><a href="16-rest-api-ajax.html">16 REST API 与 AJAX</a><a href="17-seo-schema-head.html">17 SEO、Schema 与 wp_head</a><a href="18-performance-cache.html">18 性能、缓存与查询优化</a><a href="19-migration-config.html">19 迁移、配置与环境</a><a href="20-debug-testing-maintenance.html">20 调试、测试与维护</a></nav></details><details><summary>业务专题 · 6</summary><nav><a href="B1-products.html">B1 B2B 产品管理</a><a href="B2-enquiries.html">B2 B2B 询盘管理</a><a href="B3-seo.html">B3 SEO 与结构化数据</a><a href="B4-attribution.html">B4 广告追踪与转化分析</a><a href="B5-regions.html">B5 多语言与海外站点</a><a href="B6-operations.html">B6 网站性能与故障维护</a></nav></details><a href="#business">企业站实战 ↓</a><a href="#lessons">基础分类 ↓</a><a href="examples/lab.html" class="lab">询盘与转化演练 →</a><a href="examples/audit.html" class="audit">产品页离线诊断 →</a></div><div id="reading"><section class="hero">
       <div class="hero-card">
-        <h1>WordPress Learning Kit - Code Study Edition</h1>
-        <p>更偏代码研究的 WordPress 学习包：20 个主题页面，120+ 个代码场景，额外提供 snippets PHP 文件，方便后期深入学习。</p>
+        <h1>WordPress Practical Code Library</h1>
+        <p>WordPress 实用代码知识库 · V2.3<br>20 个技术分类，6 个业务专题，159 个案例。按编号查找示例，在本地或测试站验证后使用。</p>
       </div>
-      <img src="assets/01-hooks-functions.svg" alt="WordPress Code Study Edition">
+      <img src="assets/overview.svg" alt="WordPress Practical Code Library">
     </section>
 
-    <nav class="nav">
-      <a href="index.html">首页</a>
-      <a href="01-hooks-functions.html">01</a>
-      <a href="02-theme-setup-assets.html">02</a>
-      <a href="03-template-loop-conditions.html">03</a>
-      <a href="04-cpt-taxonomy.html">04</a>
-      <a href="05-media-images.html">05</a>
-      <a href="06-menus-widgets-sidebars.html">06</a>
-      <a href="07-admin-ui-settings.html">07</a>
-      <a href="08-plugin-architecture.html">08</a>
-      <a href="09-shortcodes-content.html">09</a>
-      <a href="10-gutenberg-blocks.html">10</a>
-      <a href="11-elementor-integration.html">11</a>
-      <a href="12-customizer-settings-api.html">12</a>
-      <a href="13-forms-email-ajax.html">13</a>
-      <a href="14-security-permissions.html">14</a>
-      <a href="15-users-roles-capabilities.html">15</a>
-      <a href="16-rest-api-ajax.html">16</a>
-      <a href="17-seo-schema-head.html">17</a>
-      <a href="18-performance-cache.html">18</a>
-      <a href="19-migration-config.html">19</a>
-      <a href="20-debug-testing-maintenance.html">20</a>
-    </nav>
+    
 
+<div id="business" class="bizhead"><h2>企业独立站实战</h2><span>6 个专题 · 34 个配套案例</span></div><section class="lesson-grid" id="tracks"><a class="lesson-card" href="B1-products.html"><strong>B1 B2B 产品管理</strong><span>用 Vista CO-02 建产品档案，按系列和市场输出目录。</span></a><a class="lesson-card" href="B2-enquiries.html"><strong>B2 B2B 询盘管理</strong><span>从表单入库到销售跟进、CRM 投递及失败重试。</span></a><a class="lesson-card" href="B3-seo.html"><strong>B3 SEO 与结构化数据</strong><span>搜索标题、分享卡片、规范链接和 JSON-LD 实体关联。</span></a><a class="lesson-card" href="B4-attribution.html"><strong>B4 广告追踪与转化分析</strong><span>首次与末次来源、独立授权、GA4 与 Meta 转化。</span></a><a class="lesson-card" href="B5-regions.html"><strong>B5 多语言与海外站点</strong><span>四市场产品映射、英德波界面、译本检查和双向 hreflang。</span></a><a class="lesson-card" href="B6-operations.html"><strong>B6 网站性能与故障维护</strong><span>首图加载、缓存隔离、SQL 对照与通知巡检。</span></a></section><div class="start"><b>从一个产品开始</b><p>按 B1 至 B6 搭建测试站，或直接打开所需专题。离线查阅无需安装插件。请勿在生产站直接启用示例。</p><a href="B1-products.html">查看搭建步骤 →</a>　<a href="examples/lab.html">离线演练</a>　<a href="examples/wpl-business.zip" download>示例插件 ZIP</a></div>
     <section class="card">
-      <h2>学习说明</h2>
-      <p>这个版本重点偏向代码知识，不再只讲后台概念。每个页面都围绕真实使用场景整理多个代码片段，例如 hooks、主题资源、模板、CPT、媒体、菜单、后台设置、插件架构、短代码、Gutenberg、Elementor、表单、AJAX、SEO、安全、性能、迁移和调试。</p>
-      <p>除了 HTML 页面，所有代码也同步整理到了 <strong>snippets/</strong> 文件夹中，方便你用 VS Code 打开研究。</p>
+      <h2>学习说明</h2><p>展开案例中的「使用与验证」，查看放置位置、配套编号、使用步骤、验证和回滚方法。速查模式也可展开。</p>
+      <p>「WP 已抽测」表示通过特定 WordPress 断言。浏览器模拟、语法检查与资料核对分别标记。请先在独立测试站验证。</p>
+      <p>每个页面都围绕真实使用场景整理多个代码片段，例如 hooks、主题资源、模板、CPT、媒体、菜单、后台设置、插件架构、短代码、Gutenberg、Elementor、表单、AJAX、SEO、安全、性能、迁移和调试。</p>
+      <p>每张卡片下方标明源文件。用编辑器打开 <strong>snippets/</strong> 目录，按章节与编号查阅。已有 PHP 区域中不要重复粘贴起始标签。</p>
       <div class="path">
-        <span>120+ code snippets</span>
+        <span>159 个案例</span>
         <span>hooks</span>
         <span>theme development</span>
         <span>plugin basics</span>
@@ -56,91 +58,11 @@
     </section>
 
     <section class="warning">
-      <strong>重要提醒：</strong>本学习包中的代码用于学习和研究。复制到正式网站前，请先备份，并优先在测试环境验证。不要把真实数据库密码、API Key、SMTP 密码或客户隐私数据上传到公开仓库。
-    </section>
-
-    <section class="lesson-grid">
-      <a class="lesson-card" href="01-hooks-functions.html">
-        <strong>01 Hooks 与 functions.php</strong>
-        <span>系统理解 action、filter、优先级、参数数量、移除 hook 和自定义 hook。</span>
-      </a>
-      <a class="lesson-card" href="02-theme-setup-assets.html">
-        <strong>02 主题初始化与资源加载</strong>
-        <span>掌握主题支持、菜单、图片尺寸、CSS/JS 加载、条件加载和本地化脚本。</span>
-      </a>
-      <a class="lesson-card" href="03-template-loop-conditions.html">
-        <strong>03 模板、Loop 与条件判断</strong>
-        <span>掌握模板输出、主循环、自定义查询、条件标签和模板片段。</span>
-      </a>
-      <a class="lesson-card" href="04-cpt-taxonomy.html">
-        <strong>04 自定义文章类型与分类法</strong>
-        <span>整理 CPT、taxonomy、rewrite、归档页和后台菜单场景。</span>
-      </a>
-      <a class="lesson-card" href="05-media-images.html">
-        <strong>05 媒体、图片与文件</strong>
-        <span>整理特色图、图片尺寸、附件信息、Alt 文本、上传限制和 SVG 支持场景。</span>
-      </a>
-      <a class="lesson-card" href="06-menus-widgets-sidebars.html">
-        <strong>06 菜单、小工具与侧边栏</strong>
-        <span>整理菜单注册、输出、walker 基础、侧边栏和动态页脚场景。</span>
-      </a>
-      <a class="lesson-card" href="07-admin-ui-settings.html">
-        <strong>07 后台 UI 与设置页</strong>
-        <span>整理后台菜单页、Settings API、Dashboard Widget、Admin Notice 和后台资源加载。</span>
-      </a>
-      <a class="lesson-card" href="08-plugin-architecture.html">
-        <strong>08 插件结构与模块化</strong>
-        <span>整理插件头、目录结构、加载文件、激活停用、卸载和类封装。</span>
-      </a>
-      <a class="lesson-card" href="09-shortcodes-content.html">
-        <strong>09 短代码与内容组件</strong>
-        <span>整理短代码属性、包裹内容、输出缓冲、嵌套短代码和资源按需加载。</span>
-      </a>
-      <a class="lesson-card" href="10-gutenberg-blocks.html">
-        <strong>10 Gutenberg 与区块支持</strong>
-        <span>整理主题支持、编辑器样式、区块样式、区块 Pattern 和禁用区块场景。</span>
-      </a>
-      <a class="lesson-card" href="11-elementor-integration.html">
-        <strong>11 Elementor 代码集成</strong>
-        <span>整理 Elementor 可用的短代码、模板判断、资源加载和常见维护场景。</span>
-      </a>
-      <a class="lesson-card" href="12-customizer-settings-api.html">
-        <strong>12 Customizer 与 Settings API</strong>
-        <span>整理 Customizer、theme_mod、option、sanitize_callback 和前台输出。</span>
-      </a>
-      <a class="lesson-card" href="13-forms-email-ajax.html">
-        <strong>13 表单、邮件与 AJAX</strong>
-        <span>整理 nonce、sanitize、wp_mail、admin-post、admin-ajax、提交记录和邮件模板。</span>
-      </a>
-      <a class="lesson-card" href="14-security-permissions.html">
-        <strong>14 安全、权限与数据处理</strong>
-        <span>整理 capability、nonce、sanitize、validate、escape、$wpdb prepare 和安全删除。</span>
-      </a>
-      <a class="lesson-card" href="15-users-roles-capabilities.html">
-        <strong>15 用户、角色与权限</strong>
-        <span>整理创建角色、添加能力、限制后台菜单、用户字段和登录相关 hooks。</span>
-      </a>
-      <a class="lesson-card" href="16-rest-api-ajax.html">
-        <strong>16 REST API 与 AJAX</strong>
-        <span>整理 admin-ajax、REST 路由、权限回调、nonce 和前端请求场景。</span>
-      </a>
-      <a class="lesson-card" href="17-seo-schema-head.html">
-        <strong>17 SEO、Schema 与 wp_head</strong>
-        <span>整理 meta、canonical、Open Graph、JSON-LD、面包屑和标题过滤场景。</span>
-      </a>
-      <a class="lesson-card" href="18-performance-cache.html">
-        <strong>18 性能、缓存与查询优化</strong>
-        <span>整理 Transients、Object Cache、查询优化、禁用无用资源和 Heartbeat 场景。</span>
-      </a>
-      <a class="lesson-card" href="19-migration-config.html">
-        <strong>19 迁移、配置与环境</strong>
-        <span>整理 wp-config、环境判断、URL 设置、上传路径、search-replace 和维护模式。</span>
-      </a>
-      <a class="lesson-card" href="20-debug-testing-maintenance.html">
-        <strong>20 调试、测试与维护</strong>
-        <span>整理 WP_DEBUG、日志、Query Monitor 思路、错误处理、计划任务和维护清单。</span>
-      </a>
-    </section>
-  </main>
+      <strong>重要提醒：</strong>本知识库中的代码用于学习和研究。复制到正式网站前，请先备份，并优先在测试环境验证。不要把真实数据库密码、API Key、SMTP 密码或客户隐私数据上传到公开仓库。
+    </section><h2>20 个技术分类</h2><section class="lesson-grid" id="lessons"><a class="lesson-card" href="01-hooks-functions.html"><strong>01 Hooks 与 functions.php</strong><span>系统理解 action、filter、优先级、参数数量、移除 hook 和自定义 hook。</span></a><a class="lesson-card" href="02-theme-setup-assets.html"><strong>02 主题初始化与资源加载</strong><span>掌握主题支持、菜单、图片尺寸、CSS/JS 加载、条件加载和本地化脚本。</span></a><a class="lesson-card" href="03-template-loop-conditions.html"><strong>03 模板、Loop 与条件判断</strong><span>掌握模板输出、主循环、自定义查询、条件标签和模板片段。</span></a><a class="lesson-card" href="04-cpt-taxonomy.html"><strong>04 自定义文章类型与分类法</strong><span>整理 CPT、taxonomy、rewrite、归档页和后台菜单场景。</span></a><a class="lesson-card" href="05-media-images.html"><strong>05 媒体、图片与文件</strong><span>整理特色图、图片尺寸、附件信息、Alt 文本、上传限制和 SVG 支持场景。</span></a><a class="lesson-card" href="06-menus-widgets-sidebars.html"><strong>06 菜单、小工具与侧边栏</strong><span>整理菜单注册、输出、walker 基础、侧边栏和动态页脚场景。</span></a><a class="lesson-card" href="07-admin-ui-settings.html"><strong>07 后台 UI 与设置页</strong><span>整理后台菜单页、Settings API、Dashboard Widget、Admin Notice 和后台资源加载。</span></a><a class="lesson-card" href="08-plugin-architecture.html"><strong>08 插件结构与模块化</strong><span>整理插件头、目录结构、加载文件、激活停用、卸载和类封装。</span></a><a class="lesson-card" href="09-shortcodes-content.html"><strong>09 短代码与内容组件</strong><span>整理短代码属性、包裹内容、输出缓冲、嵌套短代码和资源按需加载。</span></a><a class="lesson-card" href="10-gutenberg-blocks.html"><strong>10 Gutenberg 与区块支持</strong><span>整理主题支持、编辑器样式、区块样式、区块 Pattern 和禁用区块场景。</span></a><a class="lesson-card" href="11-elementor-integration.html"><strong>11 Elementor 代码集成</strong><span>整理 Elementor 可用的短代码、模板判断、资源加载和常见维护场景。</span></a><a class="lesson-card" href="12-customizer-settings-api.html"><strong>12 Customizer 与 Settings API</strong><span>整理 Customizer、theme_mod、option、sanitize_callback 和前台输出。</span></a><a class="lesson-card" href="13-forms-email-ajax.html"><strong>13 表单、邮件与 AJAX</strong><span>整理 nonce、sanitize、wp_mail、admin-post、admin-ajax、提交记录和邮件模板。</span></a><a class="lesson-card" href="14-security-permissions.html"><strong>14 安全、权限与数据处理</strong><span>整理 capability、nonce、sanitize、validate、escape、$wpdb prepare 和安全删除。</span></a><a class="lesson-card" href="15-users-roles-capabilities.html"><strong>15 用户、角色与权限</strong><span>整理创建角色、添加能力、限制后台菜单、用户字段和登录相关 hooks。</span></a><a class="lesson-card" href="16-rest-api-ajax.html"><strong>16 REST API 与 AJAX</strong><span>整理 admin-ajax、REST 路由、权限回调、nonce 和前端请求场景。</span></a><a class="lesson-card" href="17-seo-schema-head.html"><strong>17 SEO、Schema 与 wp_head</strong><span>整理 meta、canonical、Open Graph、JSON-LD、面包屑和标题过滤场景。</span></a><a class="lesson-card" href="18-performance-cache.html"><strong>18 性能、缓存与查询优化</strong><span>整理 Transients、Object Cache、查询优化、禁用无用资源和 Heartbeat 场景。</span></a><a class="lesson-card" href="19-migration-config.html"><strong>19 迁移、配置与环境</strong><span>整理 wp-config、环境判断、URL 设置、上传路径、search-replace 和维护模式。</span></a><a class="lesson-card" href="20-debug-testing-maintenance.html"><strong>20 调试、测试与维护</strong><span>整理 WP_DEBUG、日志、Query Monitor 思路、错误处理、计划任务和维护清单。</span></a></section></div><a class="up" href="#top" aria-label="返回顶部">↑</a>
+ <dialog id="source"><form method="dialog"><strong></strong><textarea readonly aria-label="源文件内容" spellcheck="false"></textarea><button>关闭源码</button></form></dialog>
+ <dialog id="desk" aria-labelledby="deskTitle"><div class="deskHead"><h2 id="deskTitle"></h2><button id="dismiss" aria-label="关闭窗口">关闭</button></div><div id="deskBody"></div><div id="notice" role="status"></div></dialog>
+ <div id="toast" role="status" hidden></div>
+ <dialog id="manual"><form method="dialog"><strong>浏览器未允许自动复制</strong><p>请手动复制下方已选中的内容。</p><textarea readonly aria-label="手动复制"></textarea><button>关闭</button></form></dialog></main>
 </body>
 </html>

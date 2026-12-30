@@ -5,40 +5,40 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>11 Elementor 代码集成</title>
   <link rel="stylesheet" href="css/common.css">
+<script defer src="js/catalog.js"></script>
+  <script defer data-manual src="js/prism.min.js"></script>
+  <script defer src="js/views.js"></script>
+  <script defer src="js/personal.js"></script>
+  <script defer src="js/library.js"></script>
 </head>
 <body>
-  <main class="page">
-    <section class="hero">
+  <main class="page"><header id="top"><a class="brand" href="index.html"><b>WP</b> 实用代码知识库 <small>V2.3</small></a>
+ <div class="switch"><button id="learn" aria-pressed="true">学习</button><button id="quick" aria-pressed="false">速查</button></div></header>
+ <section class="finder" aria-label="全库搜索">
+ <div class="fields"><label class="search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg>
+ <input type="search" id="q" aria-label="搜索全库" placeholder="搜索业务、函数或案例编号" autocomplete="off"><kbd>/</kbd></label>
+ <select aria-label="专题分类" id="cat"><option value="">全部分类与业务</option><optgroup label="技术分类"><option value="01">01 Hooks 与 functions.php</option><option value="02">02 主题初始化与资源加载</option><option value="03">03 模板、Loop 与条件判断</option><option value="04">04 自定义文章类型与分类法</option><option value="05">05 媒体、图片与文件</option><option value="06">06 菜单、小工具与侧边栏</option><option value="07">07 后台 UI 与设置页</option><option value="08">08 插件结构与模块化</option><option value="09">09 短代码与内容组件</option><option value="10">10 Gutenberg 与区块支持</option><option value="11">11 Elementor 代码集成</option><option value="12">12 Customizer 与 Settings API</option><option value="13">13 表单、邮件与 AJAX</option><option value="14">14 安全、权限与数据处理</option><option value="15">15 用户、角色与权限</option><option value="16">16 REST API 与 AJAX</option><option value="17">17 SEO、Schema 与 wp_head</option><option value="18">18 性能、缓存与查询优化</option><option value="19">19 迁移、配置与环境</option><option value="20">20 调试、测试与维护</option></optgroup><optgroup label="业务专题"><option value="B1">B1 B2B 产品管理</option><option value="B2">B2 B2B 询盘管理</option><option value="B3">B3 SEO 与结构化数据</option><option value="B4">B4 广告追踪与转化分析</option><option value="B5">B5 多语言与海外站点</option><option value="B6">B6 网站性能与故障维护</option></optgroup></select>
+ <select aria-label="语言类型" id="lang"><option value="">全部类型</option><option>PHP</option><option>JavaScript</option><option>Shell</option><option>JSON</option><option>TXT</option><option>Markdown</option></select>
+ <select aria-label="风险等级" id="risk"><option value="">全部风险</option><option>低风险</option><option>中风险</option><option>高风险</option></select>
+ <button id="reset">重置</button></div>
+ <div class="facets">
+ <select id="place" aria-label="安装位置"><option value="">全部安装位置</option></select>
+ <select id="proof" aria-label="验证状态"><option value="">全部验证状态</option></select>
+ <select id="issue" aria-label="按故障现象查找"><option value="">按故障现象查找</option></select>
+ <button id="mine">☆ 我的资料</button><button id="coverage">兼容性与覆盖率</button>
+ </div>
+ <div id="storageHint" hidden role="status"></div><div id="diagnosis" hidden></div>
+ <div class="hot">常用搜索 <button>询盘</button><button>自定义文章类型</button><button>缓存</button><button>SEO</button><button>权限</button></div>
+ <div id="results" hidden><div class="count" role="status"></div><div class="hits"></div></div></section>
+ <div class="chapter"><details><summary>技术分类 · 20</summary><nav><a href="01-hooks-functions.html">01 Hooks 与 functions.php</a><a href="02-theme-setup-assets.html">02 主题初始化与资源加载</a><a href="03-template-loop-conditions.html">03 模板、Loop 与条件判断</a><a href="04-cpt-taxonomy.html">04 自定义文章类型与分类法</a><a href="05-media-images.html">05 媒体、图片与文件</a><a href="06-menus-widgets-sidebars.html">06 菜单、小工具与侧边栏</a><a href="07-admin-ui-settings.html">07 后台 UI 与设置页</a><a href="08-plugin-architecture.html">08 插件结构与模块化</a><a href="09-shortcodes-content.html">09 短代码与内容组件</a><a href="10-gutenberg-blocks.html">10 Gutenberg 与区块支持</a><a href="11-elementor-integration.html" aria-current="page">11 Elementor 代码集成</a><a href="12-customizer-settings-api.html">12 Customizer 与 Settings API</a><a href="13-forms-email-ajax.html">13 表单、邮件与 AJAX</a><a href="14-security-permissions.html">14 安全、权限与数据处理</a><a href="15-users-roles-capabilities.html">15 用户、角色与权限</a><a href="16-rest-api-ajax.html">16 REST API 与 AJAX</a><a href="17-seo-schema-head.html">17 SEO、Schema 与 wp_head</a><a href="18-performance-cache.html">18 性能、缓存与查询优化</a><a href="19-migration-config.html">19 迁移、配置与环境</a><a href="20-debug-testing-maintenance.html">20 调试、测试与维护</a></nav></details><details><summary>业务专题 · 6</summary><nav><a href="B1-products.html">B1 B2B 产品管理</a><a href="B2-enquiries.html">B2 B2B 询盘管理</a><a href="B3-seo.html">B3 SEO 与结构化数据</a><a href="B4-attribution.html">B4 广告追踪与转化分析</a><a href="B5-regions.html">B5 多语言与海外站点</a><a href="B6-operations.html">B6 网站性能与故障维护</a></nav></details><a href="#directory">本页目录</a><a href="#cases">直接看代码 ↓</a><a href="examples/lab.html" class="lab">询盘与转化演练 →</a><a href="examples/audit.html" class="audit">产品页离线诊断 →</a></div><div id="reading"><section class="hero">
       <div class="hero-card">
-        <h1>11 Elementor 代码集成</h1>
+        <h1 id="heading">11 Elementor 代码集成</h1>
         <p>整理 Elementor 可用的短代码、模板判断、资源加载和常见维护场景。</p>
       </div>
       <img src="assets/11-elementor-integration.svg" alt="11 Elementor 代码集成">
     </section>
 
-    <nav class="nav">
-      <a href="index.html">首页</a>
-      <a href="01-hooks-functions.html">01</a>
-      <a href="02-theme-setup-assets.html">02</a>
-      <a href="03-template-loop-conditions.html">03</a>
-      <a href="04-cpt-taxonomy.html">04</a>
-      <a href="05-media-images.html">05</a>
-      <a href="06-menus-widgets-sidebars.html">06</a>
-      <a href="07-admin-ui-settings.html">07</a>
-      <a href="08-plugin-architecture.html">08</a>
-      <a href="09-shortcodes-content.html">09</a>
-      <a href="10-gutenberg-blocks.html">10</a>
-      <a href="11-elementor-integration.html">11</a>
-      <a href="12-customizer-settings-api.html">12</a>
-      <a href="13-forms-email-ajax.html">13</a>
-      <a href="14-security-permissions.html">14</a>
-      <a href="15-users-roles-capabilities.html">15</a>
-      <a href="16-rest-api-ajax.html">16</a>
-      <a href="17-seo-schema-head.html">17</a>
-      <a href="18-performance-cache.html">18</a>
-      <a href="19-migration-config.html">19</a>
-      <a href="20-debug-testing-maintenance.html">20</a>
-    </nav>
+    
 
     <section class="card">
       <h2>本页关键词</h2>
@@ -64,125 +64,157 @@
       <h2>代码使用提醒</h2>
       <p>本页代码适合用于学习和研究。复制到正式网站前，请先备份，并优先在测试环境验证。</p>
       <p>涉及用户输入、后台保存、接口请求、删除操作和邮件发送时，要同时考虑权限、nonce、sanitize、validate 和 escape。</p>
-    </section>
+    </section><section id="directory" class="card"><h2>本页目录</h2><div class="toc"><a href="#case-11-01"><b>11-01</b> 判断 Elementor 是否启用</a><a href="#case-11-02"><b>11-02</b> 给 Elementor 页面使用短代码</a><a href="#case-11-03"><b>11-03</b> Elementor 前台加载额外脚本</a><a href="#case-11-04"><b>11-04</b> 在 body class 中标记 Elementor 页面</a><a href="#case-11-05"><b>11-05</b> 避免 Elementor 页面重复加载主题模块</a><a href="#case-11-06"><b>11-06</b> Elementor 中输出动态联系信息</a></div></section><section id="cases" class="code-grid"><article class="code-card" id="case-11-01">
+<div class="code-title"><h3>1. 判断 Elementor 是否启用</h3><span class="risk r低">低风险</span><span class="badge">基础</span></div>
+<details class="manual"><summary><strong>使用与验证</strong><span>独立使用</span><span>语法通过</span></summary><dl><dt>放置位置</dt><dd>自定义功能插件</dd><dt>使用关系</dt><dd>独立使用</dd><dt>使用步骤</dt><dd>为 mysite_elementor_ready 添加观察回调，切换 Elementor 状态</dd><dt>验证方法</dt><dd>仅插件激活时进入分支</dd><dt>回滚方法</dt><dd>移除测试分支并恢复插件状态</dd><dt>验证记录</dt><dd>2026-12-29 · PHP 语法通过，尚未在目标站点验证功能。</dd></dl></details>
+<div class="bar"><span class="kind">11-01 · PHP</span><button data-op="source">源码</button><button data-op="link">复制链接</button><button data-op="wrap" aria-pressed="false">换行</button><button data-op="lines" aria-pressed="false">行号</button><button data-op="copy">复制代码</button></div><pre class="code" tabindex="0"><code>&lt;?php
+/**
+ * 11-01 · 判断 Elementor 是否启用.
+ *
+ * @package PracticalCodeLibrary
+ */
 
-    <section class="code-grid">
-      
-    <article class="code-card">
-      <div class="code-title">
-        <h3>1. 判断 Elementor 是否启用</h3>
-        <span class="badge">基础</span>
-      </div>
-      <div class="code">&lt;?php
-include_once ABSPATH . 'wp-admin/includes/plugin.php';
+/**
+ * 在插件加载后检测 Elementor 状态.
+ */
+function mysite_check_elementor() {
+	require_once ABSPATH . 'wp-admin/includes/plugin.php';
 
-if ( is_plugin_active( 'elementor/elementor.php' ) ) {
-    // Elementor 已启用。
-}</div>
-      <div class="code-note">is_plugin_active 需要先引入 plugin.php。</div>
-    </article>
+	if ( is_plugin_active( 'elementor/elementor.php' ) ) {
+		do_action( 'mysite_elementor_ready' );
+	}
+}
+add_action( 'init', 'mysite_check_elementor' );</code></pre>
+<div class="code-note">is_plugin_active 需要先引入 plugin.php。<small>源文件 · snippets/11-elementor-integration/11-01.php</small></div>
+<div class="related">相关案例 <a href="11-elementor-integration.html#case-11-03">11-03 Elementor 前台加载额外脚本</a><a href="11-elementor-integration.html#case-11-04">11-04 在 body class 中标记 Elementor 页面</a><a href="11-elementor-integration.html#case-11-05">11-05 避免 Elementor 页面重复加载主题模块</a></div></article>
+<article class="code-card" id="case-11-02">
+<div class="code-title"><h3>2. 给 Elementor 页面使用短代码</h3><span class="risk r低">低风险</span><span class="badge">实用</span></div>
+<details class="manual"><summary><strong>使用与验证</strong><span>独立使用</span><span>WP 已抽测</span></summary><dl><dt>放置位置</dt><dd>自定义功能插件</dd><dt>使用关系</dt><dd>独立使用</dd><dt>使用步骤</dt><dd>在 Elementor 短代码组件插入 [mysite_quote_box]</dd><dt>验证方法</dt><dd>前台显示 Request a Quote</dd><dt>回滚方法</dt><dd>移除组件内容后取消短代码</dd><dt>验证记录</dt><dd>2026-12-29 · WordPress 6.8.3 / PHP 8.3.38 · 已抽测报价短代码输出，未安装 Elementor。</dd></dl></details>
+<div class="bar"><span class="kind">11-02 · PHP</span><button data-op="source">源码</button><button data-op="link">复制链接</button><button data-op="wrap" aria-pressed="false">换行</button><button data-op="lines" aria-pressed="false">行号</button><button data-op="copy">复制代码</button></div><pre class="code" tabindex="0"><code>&lt;?php
+/**
+ * 11-02 · 给 Elementor 页面使用短代码.
+ *
+ * @package PracticalCodeLibrary
+ */
 
-
-    <article class="code-card">
-      <div class="code-title">
-        <h3>2. 给 Elementor 页面使用短代码</h3>
-        <span class="badge">实用</span>
-      </div>
-      <div class="code">&lt;?php
+/**
+ * 给 Elementor 页面使用短代码.
+ */
 function mysite_quote_box_shortcode() {
-    return '&lt;div class="quote-box"&gt;&lt;h3&gt;Request a Quote&lt;/h3&gt;&lt;p&gt;Contact our team for project pricing.&lt;/p&gt;&lt;/div&gt;';
+	return '&lt;div class="quote-box"&gt;&lt;h3&gt;Request a Quote&lt;/h3&gt;&lt;p&gt;Contact our team for project pricing.&lt;/p&gt;&lt;/div&gt;';
 }
 add_shortcode( 'mysite_quote_box', 'mysite_quote_box_shortcode' );
 
-// Elementor 的 Shortcode 小工具中使用：
-// [mysite_quote_box]</div>
-      <div class="code-note">最稳定的集成方式之一：PHP 逻辑封装成 shortcode，Elementor 页面插入。</div>
-    </article>
+// Elementor 的 Shortcode 小工具中使用下方短代码.
+// [mysite_quote_box].</code></pre>
+<div class="code-note">最稳定的集成方式之一：PHP 逻辑封装成 shortcode，Elementor 页面插入。<small>源文件 · snippets/11-elementor-integration/11-02.php</small></div>
+<div class="related">相关案例 <a href="11-elementor-integration.html#case-11-06">11-06 Elementor 中输出动态联系信息</a><a href="09-shortcodes-content.html#case-09-01">09-01 基础短代码</a></div></article>
+<article class="code-card" id="case-11-03">
+<div class="code-title"><h3>3. Elementor 前台加载额外脚本</h3><span class="risk r中">中风险</span><span class="badge">实用</span></div>
+<details class="manual"><summary><strong>使用与验证</strong><span>独立使用</span><span>语法通过</span></summary><dl><dt>放置位置</dt><dd>子主题 functions.php</dd><dt>使用关系</dt><dd>独立使用</dd><dt>使用步骤</dt><dd>启用 Elementor，准备 assets/js/elementor-enhance.js</dd><dt>验证方法</dt><dd>在触发 Elementor 前台钩子的页面检查资源加载</dd><dt>回滚方法</dt><dd>移除加载回调与扩展脚本</dd><dt>验证记录</dt><dd>2026-12-29 · PHP 语法通过，尚未在目标站点验证功能。</dd></dl></details>
+<div class="bar"><span class="kind">11-03 · PHP</span><button data-op="source">源码</button><button data-op="link">复制链接</button><button data-op="wrap" aria-pressed="false">换行</button><button data-op="lines" aria-pressed="false">行号</button><button data-op="fold" aria-expanded="true">收起</button><button data-op="copy">复制代码</button></div><pre class="code" tabindex="0"><code>&lt;?php
+/**
+ * 11-03 · Elementor 前台加载额外脚本.
+ *
+ * @package PracticalCodeLibrary
+ */
 
-
-    <article class="code-card">
-      <div class="code-title">
-        <h3>3. Elementor 前台加载额外脚本</h3>
-        <span class="badge">实用</span>
-      </div>
-      <div class="code">&lt;?php
+/**
+ * Elementor 前台加载额外脚本.
+ */
 function mysite_elementor_frontend_assets() {
-    wp_enqueue_script(
-        'mysite-elementor-enhance',
-        get_stylesheet_directory_uri() . '/assets/js/elementor-enhance.js',
-        array(),
-        '1.0.0',
-        true
-    );
+	wp_enqueue_script(
+		'mysite-elementor-enhance',
+		get_stylesheet_directory_uri() . '/assets/js/elementor-enhance.js',
+		array(),
+		'1.0.0',
+		true
+	);
 }
-add_action( 'elementor/frontend/after_enqueue_scripts', 'mysite_elementor_frontend_assets' );</div>
-      <div class="code-note">适合只在 Elementor 前台上下文添加增强脚本。</div>
-    </article>
+add_action( 'elementor/frontend/after_enqueue_scripts', 'mysite_elementor_frontend_assets' );</code></pre>
+<div class="code-note">适合只在 Elementor 前台上下文添加增强脚本。<small>源文件 · snippets/11-elementor-integration/11-03.php</small></div>
+<div class="related">相关案例 <a href="11-elementor-integration.html#case-11-01">11-01 判断 Elementor 是否启用</a><a href="11-elementor-integration.html#case-11-04">11-04 在 body class 中标记 Elementor 页面</a><a href="11-elementor-integration.html#case-11-05">11-05 避免 Elementor 页面重复加载主题模块</a></div></article>
+<article class="code-card" id="case-11-04">
+<div class="code-title"><h3>4. 在 body class 中标记 Elementor 页面</h3><span class="risk r低">低风险</span><span class="badge">实用</span></div>
+<details class="manual"><summary><strong>使用与验证</strong><span>独立使用</span><span>语法通过</span></summary><dl><dt>放置位置</dt><dd>子主题 functions.php</dd><dt>使用关系</dt><dd>独立使用</dd><dt>使用步骤</dt><dd>在启用 Elementor 的站点比较详情与归档页</dd><dt>验证方法</dt><dd>详情页 body 含 has-elementor-support，该标记不判定具体编辑方式</dd><dt>回滚方法</dt><dd>移除过滤器与依赖该类的样式</dd><dt>验证记录</dt><dd>2026-12-29 · PHP 语法通过，尚未在目标站点验证功能。</dd></dl></details>
+<div class="bar"><span class="kind">11-04 · PHP</span><button data-op="source">源码</button><button data-op="link">复制链接</button><button data-op="wrap" aria-pressed="false">换行</button><button data-op="lines" aria-pressed="false">行号</button><button data-op="fold" aria-expanded="true">收起</button><button data-op="copy">复制代码</button></div><pre class="code" tabindex="0"><code>&lt;?php
+/**
+ * 11-04 · 在 body class 中标记 Elementor 页面.
+ *
+ * @package PracticalCodeLibrary
+ */
 
-
-    <article class="code-card">
-      <div class="code-title">
-        <h3>4. 在 body class 中标记 Elementor 页面</h3>
-        <span class="badge">实用</span>
-      </div>
-      <div class="code">&lt;?php
+/**
+ * 在 body class 中标记 Elementor 页面.
+ *
+ * @param array $classes 样式类.
+ */
 function mysite_elementor_body_class( $classes ) {
-    if ( did_action( 'elementor/loaded' ) &amp;&amp; is_singular() ) {
-        $classes[] = 'has-elementor-support';
-    }
+	if ( did_action( 'elementor/loaded' ) &amp;&amp; is_singular() ) {
+		$classes[] = 'has-elementor-support';
+	}
 
-    return $classes;
+	return $classes;
 }
-add_filter( 'body_class', 'mysite_elementor_body_class' );</div>
-      <div class="code-note">可以给 Elementor 相关页面加样式标记。</div>
-    </article>
+add_filter( 'body_class', 'mysite_elementor_body_class' );</code></pre>
+<div class="code-note">可以给 Elementor 相关页面加样式标记。<small>源文件 · snippets/11-elementor-integration/11-04.php</small></div>
+<div class="related">相关案例 <a href="11-elementor-integration.html#case-11-01">11-01 判断 Elementor 是否启用</a><a href="11-elementor-integration.html#case-11-03">11-03 Elementor 前台加载额外脚本</a><a href="11-elementor-integration.html#case-11-05">11-05 避免 Elementor 页面重复加载主题模块</a></div></article>
+<article class="code-card" id="case-11-05">
+<div class="code-title"><h3>5. 避免 Elementor 页面重复加载主题模块</h3><span class="risk r中">中风险</span><span class="badge">性能</span></div>
+<details class="manual"><summary><strong>使用与验证</strong><span>独立使用</span><span>语法通过</span></summary><dl><dt>放置位置</dt><dd>子主题 functions.php</dd><dt>使用关系</dt><dd>独立使用</dd><dt>使用步骤</dt><dd>配置 assets/js/slider.js，比较指定 Elementor 模板和普通页</dd><dt>验证方法</dt><dd>elementor_header_footer 模板跳过轮播脚本</dd><dt>回滚方法</dt><dd>移除条件加载并恢复原轮播逻辑</dd><dt>验证记录</dt><dd>2026-12-29 · PHP 语法通过，尚未在目标站点验证功能。</dd></dl></details>
+<div class="bar"><span class="kind">11-05 · PHP</span><button data-op="source">源码</button><button data-op="link">复制链接</button><button data-op="wrap" aria-pressed="false">换行</button><button data-op="lines" aria-pressed="false">行号</button><button data-op="fold" aria-expanded="true">收起</button><button data-op="copy">复制代码</button></div><pre class="code" tabindex="0"><code>&lt;?php
+/**
+ * 11-05 · 避免 Elementor 页面重复加载主题模块.
+ *
+ * @package PracticalCodeLibrary
+ */
 
-
-    <article class="code-card">
-      <div class="code-title">
-        <h3>5. 避免 Elementor 页面重复加载主题模块</h3>
-        <span class="badge">性能</span>
-      </div>
-      <div class="code">&lt;?php
+/**
+ * 避免 Elementor 页面重复加载主题模块.
+ */
 function mysite_skip_theme_slider_on_elementor() {
-    if ( did_action( 'elementor/loaded' ) &amp;&amp; is_page_template( 'elementor_header_footer' ) ) {
-        return;
-    }
+	if ( did_action( 'elementor/loaded' ) &amp;&amp; is_page_template( 'elementor_header_footer' ) ) {
+		return;
+	}
 
-    wp_enqueue_script(
-        'mysite-slider',
-        get_stylesheet_directory_uri() . '/assets/js/slider.js',
-        array(),
-        '1.0.0',
-        true
-    );
+	wp_enqueue_script(
+		'mysite-slider',
+		get_stylesheet_directory_uri() . '/assets/js/slider.js',
+		array(),
+		'1.0.0',
+		true
+	);
 }
-add_action( 'wp_enqueue_scripts', 'mysite_skip_theme_slider_on_elementor' );</div>
-      <div class="code-note">减少 Elementor 页面中不必要的主题脚本。</div>
-    </article>
+add_action( 'wp_enqueue_scripts', 'mysite_skip_theme_slider_on_elementor' );</code></pre>
+<div class="code-note">减少 Elementor 页面中不必要的主题脚本。<small>源文件 · snippets/11-elementor-integration/11-05.php</small></div>
+<div class="related">相关案例 <a href="03-template-loop-conditions.html#case-03-04">03-04 条件判断：不同页面输出不同内容</a><a href="03-template-loop-conditions.html#case-03-05">03-05 拆分模板：get_template_part</a><a href="03-template-loop-conditions.html#case-03-06">03-06 模板中安全输出自定义字段</a><a href="11-elementor-integration.html#case-11-01">11-01 判断 Elementor 是否启用</a></div></article>
+<article class="code-card" id="case-11-06">
+<div class="code-title"><h3>6. Elementor 中输出动态联系信息</h3><span class="risk r低">低风险</span><span class="badge">实用</span></div>
+<details class="manual"><summary><strong>使用与验证</strong><span>独立使用</span><span>WP 已抽测</span></summary><dl><dt>放置位置</dt><dd>自定义功能插件</dd><dt>使用关系</dt><dd>独立使用</dd><dt>使用步骤</dt><dd>配置 mysite_phone，插入 [mysite_phone]</dd><dt>验证方法</dt><dd>显示电话，tel 链接去掉空格和括号</dd><dt>回滚方法</dt><dd>移除短代码并还原原电话</dd><dt>验证记录</dt><dd>2026-12-29 · WordPress 6.8.3 / PHP 8.3.38 · 已抽测电话短代码输出，未安装 Elementor。</dd></dl></details>
+<div class="bar"><span class="kind">11-06 · PHP</span><button data-op="source">源码</button><button data-op="link">复制链接</button><button data-op="wrap" aria-pressed="false">换行</button><button data-op="lines" aria-pressed="false">行号</button><button data-op="copy">复制代码</button></div><pre class="code" tabindex="0"><code>&lt;?php
+/**
+ * 11-06 · Elementor 中输出动态联系信息.
+ *
+ * @package PracticalCodeLibrary
+ */
 
-
-    <article class="code-card">
-      <div class="code-title">
-        <h3>6. Elementor 中输出动态联系信息</h3>
-        <span class="badge">实用</span>
-      </div>
-      <div class="code">&lt;?php
+/**
+ * Elementor 中输出动态联系信息.
+ */
 function mysite_phone_shortcode() {
-    $phone = get_option( 'mysite_phone', '+61 0000 0000' );
+	$phone = get_option( 'mysite_phone', '+61 0000 0000' );
 
-    return '&lt;a href="tel:' . esc_attr( preg_replace( '/[^0-9+]/', '', $phone ) ) . '"&gt;' . esc_html( $phone ) . '&lt;/a&gt;';
+	return '&lt;a href="tel:' . esc_attr( preg_replace( '/[^0-9+]/', '', $phone ) ) . '"&gt;' . esc_html( $phone ) . '&lt;/a&gt;';
 }
-add_shortcode( 'mysite_phone', 'mysite_phone_shortcode' );</div>
-      <div class="code-note">后台设置 + shortcode 是让 Elementor 内容动态化的实用组合。</div>
-    </article>
-
-    </section>
-
-    <section class="summary-box">
+add_shortcode( 'mysite_phone', 'mysite_phone_shortcode' );</code></pre>
+<div class="code-note">后台设置 + shortcode 是让 Elementor 内容动态化的实用组合。<small>源文件 · snippets/11-elementor-integration/11-06.php</small></div>
+<div class="related">相关案例 <a href="11-elementor-integration.html#case-11-02">11-02 给 Elementor 页面使用短代码</a><a href="09-shortcodes-content.html#case-09-01">09-01 基础短代码</a><a href="B4-attribution.html#case-B4-04">B4-04 电话、邮件与 WhatsApp 点击</a></div></article></section><section class="summary-box">
       <h2>本页总结</h2>
       <p>Elementor 集成建议通过短代码、hooks 和条件加载完成。不要改 Elementor 核心文件，避免更新后丢失。</p>
-    </section>
-  </main>
+    </section><footer><span>← <a href="10-gutenberg-blocks.html">10 Gutenberg 与区块支持</a></span><span><a href="12-customizer-settings-api.html">12 Customizer 与 Settings API</a> →</span></footer></div><a class="up" href="#top" aria-label="返回顶部">↑</a>
+ <dialog id="source"><form method="dialog"><strong></strong><textarea readonly aria-label="源文件内容" spellcheck="false"></textarea><button>关闭源码</button></form></dialog>
+ <dialog id="desk" aria-labelledby="deskTitle"><div class="deskHead"><h2 id="deskTitle"></h2><button id="dismiss" aria-label="关闭窗口">关闭</button></div><div id="deskBody"></div><div id="notice" role="status"></div></dialog>
+ <div id="toast" role="status" hidden></div>
+ <dialog id="manual"><form method="dialog"><strong>浏览器未允许自动复制</strong><p>请手动复制下方已选中的内容。</p><textarea readonly aria-label="手动复制"></textarea><button>关闭</button></form></dialog></main>
 </body>
 </html>

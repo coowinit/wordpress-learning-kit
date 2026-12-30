@@ -5,40 +5,40 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>07 后台 UI 与设置页</title>
   <link rel="stylesheet" href="css/common.css">
+<script defer src="js/catalog.js"></script>
+  <script defer data-manual src="js/prism.min.js"></script>
+  <script defer src="js/views.js"></script>
+  <script defer src="js/personal.js"></script>
+  <script defer src="js/library.js"></script>
 </head>
 <body>
-  <main class="page">
-    <section class="hero">
+  <main class="page"><header id="top"><a class="brand" href="index.html"><b>WP</b> 实用代码知识库 <small>V2.3</small></a>
+ <div class="switch"><button id="learn" aria-pressed="true">学习</button><button id="quick" aria-pressed="false">速查</button></div></header>
+ <section class="finder" aria-label="全库搜索">
+ <div class="fields"><label class="search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg>
+ <input type="search" id="q" aria-label="搜索全库" placeholder="搜索业务、函数或案例编号" autocomplete="off"><kbd>/</kbd></label>
+ <select aria-label="专题分类" id="cat"><option value="">全部分类与业务</option><optgroup label="技术分类"><option value="01">01 Hooks 与 functions.php</option><option value="02">02 主题初始化与资源加载</option><option value="03">03 模板、Loop 与条件判断</option><option value="04">04 自定义文章类型与分类法</option><option value="05">05 媒体、图片与文件</option><option value="06">06 菜单、小工具与侧边栏</option><option value="07">07 后台 UI 与设置页</option><option value="08">08 插件结构与模块化</option><option value="09">09 短代码与内容组件</option><option value="10">10 Gutenberg 与区块支持</option><option value="11">11 Elementor 代码集成</option><option value="12">12 Customizer 与 Settings API</option><option value="13">13 表单、邮件与 AJAX</option><option value="14">14 安全、权限与数据处理</option><option value="15">15 用户、角色与权限</option><option value="16">16 REST API 与 AJAX</option><option value="17">17 SEO、Schema 与 wp_head</option><option value="18">18 性能、缓存与查询优化</option><option value="19">19 迁移、配置与环境</option><option value="20">20 调试、测试与维护</option></optgroup><optgroup label="业务专题"><option value="B1">B1 B2B 产品管理</option><option value="B2">B2 B2B 询盘管理</option><option value="B3">B3 SEO 与结构化数据</option><option value="B4">B4 广告追踪与转化分析</option><option value="B5">B5 多语言与海外站点</option><option value="B6">B6 网站性能与故障维护</option></optgroup></select>
+ <select aria-label="语言类型" id="lang"><option value="">全部类型</option><option>PHP</option><option>JavaScript</option><option>Shell</option><option>JSON</option><option>TXT</option><option>Markdown</option></select>
+ <select aria-label="风险等级" id="risk"><option value="">全部风险</option><option>低风险</option><option>中风险</option><option>高风险</option></select>
+ <button id="reset">重置</button></div>
+ <div class="facets">
+ <select id="place" aria-label="安装位置"><option value="">全部安装位置</option></select>
+ <select id="proof" aria-label="验证状态"><option value="">全部验证状态</option></select>
+ <select id="issue" aria-label="按故障现象查找"><option value="">按故障现象查找</option></select>
+ <button id="mine">☆ 我的资料</button><button id="coverage">兼容性与覆盖率</button>
+ </div>
+ <div id="storageHint" hidden role="status"></div><div id="diagnosis" hidden></div>
+ <div class="hot">常用搜索 <button>询盘</button><button>自定义文章类型</button><button>缓存</button><button>SEO</button><button>权限</button></div>
+ <div id="results" hidden><div class="count" role="status"></div><div class="hits"></div></div></section>
+ <div class="chapter"><details><summary>技术分类 · 20</summary><nav><a href="01-hooks-functions.html">01 Hooks 与 functions.php</a><a href="02-theme-setup-assets.html">02 主题初始化与资源加载</a><a href="03-template-loop-conditions.html">03 模板、Loop 与条件判断</a><a href="04-cpt-taxonomy.html">04 自定义文章类型与分类法</a><a href="05-media-images.html">05 媒体、图片与文件</a><a href="06-menus-widgets-sidebars.html">06 菜单、小工具与侧边栏</a><a href="07-admin-ui-settings.html" aria-current="page">07 后台 UI 与设置页</a><a href="08-plugin-architecture.html">08 插件结构与模块化</a><a href="09-shortcodes-content.html">09 短代码与内容组件</a><a href="10-gutenberg-blocks.html">10 Gutenberg 与区块支持</a><a href="11-elementor-integration.html">11 Elementor 代码集成</a><a href="12-customizer-settings-api.html">12 Customizer 与 Settings API</a><a href="13-forms-email-ajax.html">13 表单、邮件与 AJAX</a><a href="14-security-permissions.html">14 安全、权限与数据处理</a><a href="15-users-roles-capabilities.html">15 用户、角色与权限</a><a href="16-rest-api-ajax.html">16 REST API 与 AJAX</a><a href="17-seo-schema-head.html">17 SEO、Schema 与 wp_head</a><a href="18-performance-cache.html">18 性能、缓存与查询优化</a><a href="19-migration-config.html">19 迁移、配置与环境</a><a href="20-debug-testing-maintenance.html">20 调试、测试与维护</a></nav></details><details><summary>业务专题 · 6</summary><nav><a href="B1-products.html">B1 B2B 产品管理</a><a href="B2-enquiries.html">B2 B2B 询盘管理</a><a href="B3-seo.html">B3 SEO 与结构化数据</a><a href="B4-attribution.html">B4 广告追踪与转化分析</a><a href="B5-regions.html">B5 多语言与海外站点</a><a href="B6-operations.html">B6 网站性能与故障维护</a></nav></details><a href="#directory">本页目录</a><a href="#cases">直接看代码 ↓</a><a href="examples/lab.html" class="lab">询盘与转化演练 →</a><a href="examples/audit.html" class="audit">产品页离线诊断 →</a></div><div id="reading"><section class="hero">
       <div class="hero-card">
-        <h1>07 后台 UI 与设置页</h1>
+        <h1 id="heading">07 后台 UI 与设置页</h1>
         <p>整理后台菜单页、Settings API、Dashboard Widget、Admin Notice 和后台资源加载。</p>
       </div>
       <img src="assets/07-admin-ui-settings.svg" alt="07 后台 UI 与设置页">
     </section>
 
-    <nav class="nav">
-      <a href="index.html">首页</a>
-      <a href="01-hooks-functions.html">01</a>
-      <a href="02-theme-setup-assets.html">02</a>
-      <a href="03-template-loop-conditions.html">03</a>
-      <a href="04-cpt-taxonomy.html">04</a>
-      <a href="05-media-images.html">05</a>
-      <a href="06-menus-widgets-sidebars.html">06</a>
-      <a href="07-admin-ui-settings.html">07</a>
-      <a href="08-plugin-architecture.html">08</a>
-      <a href="09-shortcodes-content.html">09</a>
-      <a href="10-gutenberg-blocks.html">10</a>
-      <a href="11-elementor-integration.html">11</a>
-      <a href="12-customizer-settings-api.html">12</a>
-      <a href="13-forms-email-ajax.html">13</a>
-      <a href="14-security-permissions.html">14</a>
-      <a href="15-users-roles-capabilities.html">15</a>
-      <a href="16-rest-api-ajax.html">16</a>
-      <a href="17-seo-schema-head.html">17</a>
-      <a href="18-performance-cache.html">18</a>
-      <a href="19-migration-config.html">19</a>
-      <a href="20-debug-testing-maintenance.html">20</a>
-    </nav>
+    
 
     <section class="card">
       <h2>本页关键词</h2>
@@ -65,147 +65,182 @@
       <h2>代码使用提醒</h2>
       <p>本页代码适合用于学习和研究。复制到正式网站前，请先备份，并优先在测试环境验证。</p>
       <p>涉及用户输入、后台保存、接口请求、删除操作和邮件发送时，要同时考虑权限、nonce、sanitize、validate 和 escape。</p>
-    </section>
+    </section><section id="directory" class="card"><h2>本页目录</h2><div class="toc"><a href="#case-07-01"><b>07-01</b> 添加后台设置页</a><a href="#case-07-02"><b>07-02</b> 注册设置项</a><a href="#case-07-03"><b>07-03</b> 设置页表单</a><a href="#case-07-04"><b>07-04</b> 后台提醒 Admin Notice</a><a href="#case-07-05"><b>07-05</b> 后台 Dashboard 小组件</a><a href="#case-07-06"><b>07-06</b> 只在设置页加载后台 CSS</a></div></section><section id="cases" class="code-grid"><article class="code-card" id="case-07-01">
+<div class="code-title"><h3>1. 添加后台设置页</h3><span class="risk r中">中风险</span><span class="badge">基础</span></div>
+<details class="manual"><summary><strong>使用与验证</strong><span>配套使用</span><span>WP 已抽测</span></summary><dl><dt>放置位置</dt><dd>自定义功能插件</dd><dt>使用关系</dt><dd>配套使用 · <a href="07-admin-ui-settings.html#case-07-03">07-03</a></dd><dt>使用步骤</dt><dd>同时载入 07-02 支持保存，再以管理员进入设置</dd><dt>验证方法</dt><dd>出现 My Site Settings 且点击不报缺少回调</dd><dt>回滚方法</dt><dd>先移除菜单注册，再移除渲染函数</dd><dt>验证记录</dt><dd>2026-12-29 · WordPress 6.8.3 / PHP 8.3.38 · 已抽测后台菜单回调挂载。</dd></dl></details>
+<div class="bar"><span class="kind">07-01 · PHP</span><button data-op="source">源码</button><button data-op="link">复制链接</button><button data-op="wrap" aria-pressed="false">换行</button><button data-op="lines" aria-pressed="false">行号</button><button data-op="fold" aria-expanded="true">收起</button><button data-op="copy">复制代码</button></div><pre class="code" tabindex="0"><code>&lt;?php
+/**
+ * 07-01 · 添加后台设置页.
+ *
+ * @package PracticalCodeLibrary
+ */
 
-    <section class="code-grid">
-      
-    <article class="code-card">
-      <div class="code-title">
-        <h3>1. 添加后台设置页</h3>
-        <span class="badge">基础</span>
-      </div>
-      <div class="code">&lt;?php
+/**
+ * 添加后台设置页.
+ */
 function mysite_add_admin_menu() {
-    add_options_page(
-        'My Site Settings',
-        'My Site Settings',
-        'manage_options',
-        'mysite-settings',
-        'mysite_render_settings_page'
-    );
+	add_options_page(
+		'My Site Settings',
+		'My Site Settings',
+		'manage_options',
+		'mysite-settings',
+		'mysite_render_settings_page'
+	);
 }
-add_action( 'admin_menu', 'mysite_add_admin_menu' );
+add_action( 'admin_menu', 'mysite_add_admin_menu' );</code></pre>
+<div class="code-note">与 07-02、07-03 一起加载。菜单引用 07-03 中唯一的页面渲染函数。<small>源文件 · snippets/07-admin-ui-settings/07-01.php</small></div>
+<div class="related">相关案例 <a href="07-admin-ui-settings.html#case-07-02">07-02 注册设置项</a><a href="07-admin-ui-settings.html#case-07-03">07-03 设置页表单</a><a href="07-admin-ui-settings.html#case-07-06">07-06 只在设置页加载后台 CSS</a><a href="07-admin-ui-settings.html#case-07-04">07-04 后台提醒 Admin Notice</a></div></article>
+<article class="code-card" id="case-07-02">
+<div class="code-title"><h3>2. 注册设置项</h3><span class="risk r中">中风险</span><span class="badge">基础</span></div>
+<details class="manual"><summary><strong>使用与验证</strong><span>配套使用</span><span>WP 已抽测</span></summary><dl><dt>放置位置</dt><dd>自定义功能插件</dd><dt>使用关系</dt><dd>配套使用 · <a href="07-admin-ui-settings.html#case-07-01">07-01</a>、<a href="07-admin-ui-settings.html#case-07-03">07-03</a></dd><dt>使用步骤</dt><dd>记录原电话，使用 mysite_settings_group 提交</dd><dt>验证方法</dt><dd>刷新后 mysite_phone 已保存且移除了标签</dd><dt>回滚方法</dt><dd>先还原电话，再撤销注册</dd><dt>验证记录</dt><dd>2026-12-29 · WordPress 6.8.3 / PHP 8.3.38 · 已抽测电话设置项注册。</dd></dl></details>
+<div class="bar"><span class="kind">07-02 · PHP</span><button data-op="source">源码</button><button data-op="link">复制链接</button><button data-op="wrap" aria-pressed="false">换行</button><button data-op="lines" aria-pressed="false">行号</button><button data-op="fold" aria-expanded="true">收起</button><button data-op="copy">复制代码</button></div><pre class="code" tabindex="0"><code>&lt;?php
+/**
+ * 07-02 · 注册设置项.
+ *
+ * @package PracticalCodeLibrary
+ */
 
-function mysite_render_settings_page() {
-    echo '&lt;div class="wrap"&gt;&lt;h1&gt;My Site Settings&lt;/h1&gt;&lt;/div&gt;';
-}</div>
-      <div class="code-note">add_options_page 会把页面放到“设置”菜单下。</div>
-    </article>
-
-
-    <article class="code-card">
-      <div class="code-title">
-        <h3>2. 注册设置项</h3>
-        <span class="badge">基础</span>
-      </div>
-      <div class="code">&lt;?php
+/**
+ * 注册设置项.
+ */
 function mysite_register_settings() {
-    register_setting( 'mysite_settings_group', 'mysite_phone', array(
-        'type'              =&gt; 'string',
-        'sanitize_callback' =&gt; 'sanitize_text_field',
-        'default'           =&gt; '',
-    ) );
+	register_setting(
+		'mysite_settings_group',
+		'mysite_phone',
+		array(
+			'type'              =&gt; 'string',
+			'sanitize_callback' =&gt; 'sanitize_text_field',
+			'default'           =&gt; '',
+		)
+	);
 }
-add_action( 'admin_init', 'mysite_register_settings' );</div>
-      <div class="code-note">保存设置时必须 sanitize。</div>
-    </article>
+add_action( 'admin_init', 'mysite_register_settings' );</code></pre>
+<div class="code-note">保存设置时必须 sanitize。<small>源文件 · snippets/07-admin-ui-settings/07-02.php</small></div>
+<div class="related">相关案例 <a href="07-admin-ui-settings.html#case-07-01">07-01 添加后台设置页</a><a href="07-admin-ui-settings.html#case-07-03">07-03 设置页表单</a><a href="07-admin-ui-settings.html#case-07-06">07-06 只在设置页加载后台 CSS</a><a href="12-customizer-settings-api.html#case-12-05">12-05 Settings API 保存 option</a></div></article>
+<article class="code-card" id="case-07-03">
+<div class="code-title"><h3>3. 设置页表单</h3><span class="risk r中">中风险</span><span class="badge">实用</span></div>
+<details class="manual"><summary><strong>使用与验证</strong><span>配套使用</span><span>WP 已抽测</span></summary><dl><dt>放置位置</dt><dd>自定义功能插件</dd><dt>使用关系</dt><dd>配套使用 · <a href="07-admin-ui-settings.html#case-07-01">07-01</a>、<a href="07-admin-ui-settings.html#case-07-02">07-02</a></dd><dt>使用步骤</dt><dd>将函数与菜单放在同一插件，只声明一次</dd><dt>验证方法</dt><dd>管理员看到电话输入框，保存再打开值一致</dd><dt>回滚方法</dt><dd>移除菜单与表单并恢复旧值</dd><dt>验证记录</dt><dd>2026-12-29 · WordPress 6.8.3 / PHP 8.3.38 · 已抽测管理员表单字段及设置组。</dd></dl></details>
+<div class="bar"><span class="kind">07-03 · PHP</span><button data-op="source">源码</button><button data-op="link">复制链接</button><button data-op="wrap" aria-pressed="false">换行</button><button data-op="lines" aria-pressed="false">行号</button><button data-op="fold" aria-expanded="true">收起</button><button data-op="copy">复制代码</button></div><pre class="code" tabindex="0"><code>&lt;?php
+/**
+ * 07-03 · 设置页表单.
+ *
+ * @package PracticalCodeLibrary
+ */
 
-
-    <article class="code-card">
-      <div class="code-title">
-        <h3>3. 设置页表单</h3>
-        <span class="badge">实用</span>
-      </div>
-      <div class="code">&lt;?php
+/**
+ * 设置页表单.
+ */
 function mysite_render_settings_page() {
-    ?&gt;
-    &lt;div class="wrap"&gt;
-        &lt;h1&gt;My Site Settings&lt;/h1&gt;
-        &lt;form method="post" action="options.php"&gt;
-            &lt;?php settings_fields( 'mysite_settings_group' ); ?&gt;
-            &lt;label&gt;
-                电话：
-                &lt;input type="text" name="mysite_phone" value="&lt;?php echo esc_attr( get_option( 'mysite_phone', '' ) ); ?&gt;"&gt;
-            &lt;/label&gt;
-            &lt;?php submit_button(); ?&gt;
-        &lt;/form&gt;
-    &lt;/div&gt;
-    &lt;?php
-}</div>
-      <div class="code-note">options.php 会处理 Settings API 的保存流程。</div>
-    </article>
+	if ( ! current_user_can( 'manage_options' ) ) {
+		return;
+	}
+	?&gt;
+	&lt;div class="wrap"&gt;
+		&lt;h1&gt;My Site Settings&lt;/h1&gt;
+		&lt;form method="post" action="options.php"&gt;
+			&lt;?php settings_fields( 'mysite_settings_group' ); ?&gt;
+			&lt;label&gt;
+				电话：
+				&lt;input type="text" name="mysite_phone" value="&lt;?php echo esc_attr( get_option( 'mysite_phone', '' ) ); ?&gt;"&gt;
+			&lt;/label&gt;
+			&lt;?php submit_button(); ?&gt;
+		&lt;/form&gt;
+	&lt;/div&gt;
+	&lt;?php
+}</code></pre>
+<div class="code-note">配套 07-01 菜单和 07-02 字段注册，三段代码放入同一插件。<small>源文件 · snippets/07-admin-ui-settings/07-03.php</small></div>
+<div class="related">相关案例 <a href="07-admin-ui-settings.html#case-07-01">07-01 添加后台设置页</a><a href="07-admin-ui-settings.html#case-07-02">07-02 注册设置项</a><a href="07-admin-ui-settings.html#case-07-06">07-06 只在设置页加载后台 CSS</a></div></article>
+<article class="code-card" id="case-07-04">
+<div class="code-title"><h3>4. 后台提醒 Admin Notice</h3><span class="risk r低">低风险</span><span class="badge">实用</span></div>
+<details class="manual"><summary><strong>使用与验证</strong><span>独立使用</span><span>语法通过</span></summary><dl><dt>放置位置</dt><dd>自定义功能插件</dd><dt>使用关系</dt><dd>独立使用</dd><dt>使用步骤</dt><dd>分别用管理员及非管理账号查看后台</dd><dt>验证方法</dt><dd>仅有管理权限者可见备份提醒</dd><dt>回滚方法</dt><dd>删除通知回调，关闭提示仅影响当前页</dd><dt>验证记录</dt><dd>2026-12-29 · PHP 语法通过，尚未在目标站点验证功能。</dd></dl></details>
+<div class="bar"><span class="kind">07-04 · PHP</span><button data-op="source">源码</button><button data-op="link">复制链接</button><button data-op="wrap" aria-pressed="false">换行</button><button data-op="lines" aria-pressed="false">行号</button><button data-op="fold" aria-expanded="true">收起</button><button data-op="copy">复制代码</button></div><pre class="code" tabindex="0"><code>&lt;?php
+/**
+ * 07-04 · 后台提醒 Admin Notice.
+ *
+ * @package PracticalCodeLibrary
+ */
 
-
-    <article class="code-card">
-      <div class="code-title">
-        <h3>4. 后台提醒 Admin Notice</h3>
-        <span class="badge">实用</span>
-      </div>
-      <div class="code">&lt;?php
+/**
+ * 后台提醒 Admin Notice.
+ */
 function mysite_backup_admin_notice() {
-    if ( ! current_user_can( 'manage_options' ) ) {
-        return;
-    }
+	if ( ! current_user_can( 'manage_options' ) ) {
+		return;
+	}
 
-    echo '&lt;div class="notice notice-warning is-dismissible"&gt;&lt;p&gt;';
-    echo esc_html__( '更新前请先备份网站。', 'mysite' );
-    echo '&lt;/p&gt;&lt;/div&gt;';
+	echo '&lt;div class="notice notice-warning is-dismissible"&gt;&lt;p&gt;';
+	echo esc_html__( '更新前请先备份网站。', 'mysite' );
+	echo '&lt;/p&gt;&lt;/div&gt;';
 }
-add_action( 'admin_notices', 'mysite_backup_admin_notice' );</div>
-      <div class="code-note">后台提示适合维护提醒，但不要过度打扰。</div>
-    </article>
+add_action( 'admin_notices', 'mysite_backup_admin_notice' );</code></pre>
+<div class="code-note">后台提示适合维护提醒，但不要过度打扰。<small>源文件 · snippets/07-admin-ui-settings/07-04.php</small></div>
+<div class="related">相关案例 <a href="07-admin-ui-settings.html#case-07-05">07-05 后台 Dashboard 小组件</a><a href="07-admin-ui-settings.html#case-07-01">07-01 添加后台设置页</a><a href="B6-operations.html#case-B6-04">B6-04 仪表盘异常提醒与人工复核</a></div></article>
+<article class="code-card" id="case-07-05">
+<div class="code-title"><h3>5. 后台 Dashboard 小组件</h3><span class="risk r低">低风险</span><span class="badge">实用</span></div>
+<details class="manual"><summary><strong>使用与验证</strong><span>独立使用</span><span>语法通过</span></summary><dl><dt>放置位置</dt><dd>自定义功能插件</dd><dt>使用关系</dt><dd>独立使用</dd><dt>使用步骤</dt><dd>替换维护清单文案，在仪表盘勾选显示</dd><dt>验证方法</dt><dd>仪表盘出现网站维护清单</dd><dt>回滚方法</dt><dd>移除仪表盘注册及输出函数</dd><dt>验证记录</dt><dd>2026-12-29 · PHP 语法通过，尚未在目标站点验证功能。</dd></dl></details>
+<div class="bar"><span class="kind">07-05 · PHP</span><button data-op="source">源码</button><button data-op="link">复制链接</button><button data-op="wrap" aria-pressed="false">换行</button><button data-op="lines" aria-pressed="false">行号</button><button data-op="fold" aria-expanded="true">收起</button><button data-op="copy">复制代码</button></div><pre class="code" tabindex="0"><code>&lt;?php
+/**
+ * 07-05 · 后台 Dashboard 小组件.
+ *
+ * @package PracticalCodeLibrary
+ */
 
-
-    <article class="code-card">
-      <div class="code-title">
-        <h3>5. 后台 Dashboard 小组件</h3>
-        <span class="badge">实用</span>
-      </div>
-      <div class="code">&lt;?php
+/**
+ * 后台 Dashboard 小组件.
+ */
 function mysite_add_dashboard_widget() {
-    wp_add_dashboard_widget(
-        'mysite_quick_notes',
-        '网站维护清单',
-        'mysite_dashboard_widget_html'
-    );
+	wp_add_dashboard_widget(
+		'mysite_quick_notes',
+		'网站维护清单',
+		'mysite_dashboard_widget_html'
+	);
 }
 add_action( 'wp_dashboard_setup', 'mysite_add_dashboard_widget' );
 
+/**
+ * 后台 Dashboard 小组件.
+ */
 function mysite_dashboard_widget_html() {
-    echo '&lt;ul&gt;&lt;li&gt;测试表单邮件&lt;/li&gt;&lt;li&gt;检查插件更新&lt;/li&gt;&lt;li&gt;确认备份状态&lt;/li&gt;&lt;/ul&gt;';
-}</div>
-      <div class="code-note">适合给维护团队写后台操作手册。</div>
-    </article>
+	echo '&lt;ul&gt;&lt;li&gt;测试表单邮件&lt;/li&gt;&lt;li&gt;检查插件更新&lt;/li&gt;&lt;li&gt;确认备份状态&lt;/li&gt;&lt;/ul&gt;';
+}</code></pre>
+<div class="code-note">适合给维护团队写后台操作手册。<small>源文件 · snippets/07-admin-ui-settings/07-05.php</small></div>
+<div class="related">相关案例 <a href="07-admin-ui-settings.html#case-07-04">07-04 后台提醒 Admin Notice</a><a href="07-admin-ui-settings.html#case-07-01">07-01 添加后台设置页</a></div></article>
+<article class="code-card" id="case-07-06">
+<div class="code-title"><h3>6. 只在设置页加载后台 CSS</h3><span class="risk r中">中风险</span><span class="badge">性能</span></div>
+<details class="manual"><summary><strong>使用与验证</strong><span>配套使用</span><span>语法通过</span></summary><dl><dt>放置位置</dt><dd>插件主文件</dd><dt>使用关系</dt><dd>配套使用 · <a href="07-admin-ui-settings.html#case-07-01">07-01</a>、<a href="07-admin-ui-settings.html#case-07-03">07-03</a></dd><dt>使用步骤</dt><dd>创建 assets/admin.css，保持菜单别名一致</dd><dt>验证方法</dt><dd>仅在目标设置页加载 CSS</dd><dt>回滚方法</dt><dd>移除后台加载钩子及专用文件</dd><dt>验证记录</dt><dd>2026-12-29 · PHP 语法通过，尚未在目标站点验证功能。</dd></dl></details>
+<div class="bar"><span class="kind">07-06 · PHP</span><button data-op="source">源码</button><button data-op="link">复制链接</button><button data-op="wrap" aria-pressed="false">换行</button><button data-op="lines" aria-pressed="false">行号</button><button data-op="fold" aria-expanded="true">收起</button><button data-op="copy">复制代码</button></div><pre class="code" tabindex="0"><code>&lt;?php
+/**
+ * 07-06 · 只在设置页加载后台 CSS.
+ *
+ * @package PracticalCodeLibrary
+ */
 
-
-    <article class="code-card">
-      <div class="code-title">
-        <h3>6. 只在设置页加载后台 CSS</h3>
-        <span class="badge">性能</span>
-      </div>
-      <div class="code">&lt;?php
+/**
+ * 只在设置页加载后台 CSS.
+ *
+ * @param string $hook 后台页面标识.
+ */
 function mysite_admin_assets( $hook ) {
-    if ( 'settings_page_mysite-settings' !== $hook ) {
-        return;
-    }
+	if ( 'settings_page_mysite-settings' !== $hook ) {
+		return;
+	}
 
-    wp_enqueue_style(
-        'mysite-admin',
-        plugin_dir_url( __FILE__ ) . 'assets/admin.css',
-        array(),
-        '1.0.0'
-    );
+	wp_enqueue_style(
+		'mysite-admin',
+		plugin_dir_url( __FILE__ ) . 'assets/admin.css',
+		array(),
+		'1.0.0'
+	);
 }
-add_action( 'admin_enqueue_scripts', 'mysite_admin_assets' );</div>
-      <div class="code-note">后台资源也应按页面加载，不要全后台加载。</div>
-    </article>
-
-    </section>
-
-    <section class="summary-box">
+add_action( 'admin_enqueue_scripts', 'mysite_admin_assets' );</code></pre>
+<div class="code-note">后台资源也应按页面加载，不要全后台加载。<small>源文件 · snippets/07-admin-ui-settings/07-06.php</small></div>
+<div class="related">相关案例 <a href="07-admin-ui-settings.html#case-07-01">07-01 添加后台设置页</a><a href="07-admin-ui-settings.html#case-07-02">07-02 注册设置项</a><a href="07-admin-ui-settings.html#case-07-03">07-03 设置页表单</a></div></article></section><section class="summary-box">
       <h2>本页总结</h2>
       <p>后台 UI 代码能把维护流程产品化。设置页、提示、小组件和后台资源加载是非常实用的 WordPress 管理端能力。</p>
-    </section>
-  </main>
+    </section><footer><span>← <a href="06-menus-widgets-sidebars.html">06 菜单、小工具与侧边栏</a></span><span><a href="08-plugin-architecture.html">08 插件结构与模块化</a> →</span></footer></div><a class="up" href="#top" aria-label="返回顶部">↑</a>
+ <dialog id="source"><form method="dialog"><strong></strong><textarea readonly aria-label="源文件内容" spellcheck="false"></textarea><button>关闭源码</button></form></dialog>
+ <dialog id="desk" aria-labelledby="deskTitle"><div class="deskHead"><h2 id="deskTitle"></h2><button id="dismiss" aria-label="关闭窗口">关闭</button></div><div id="deskBody"></div><div id="notice" role="status"></div></dialog>
+ <div id="toast" role="status" hidden></div>
+ <dialog id="manual"><form method="dialog"><strong>浏览器未允许自动复制</strong><p>请手动复制下方已选中的内容。</p><textarea readonly aria-label="手动复制"></textarea><button>关闭</button></form></dialog></main>
 </body>
 </html>

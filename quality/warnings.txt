@@ -1,0 +1,10 @@
+04-04.php 13 WARNING Detected usage of tax_query, possible slow query.
+18-01.php 28 WARNING Detected usage of meta_key, possible slow query.
+18-01.php 29 WARNING Detected usage of meta_value, possible slow query.
+20-02.php 12 WARNING error_log() found. Debug code should not normally be used in production.
+b1-03.php 40 WARNING Detected usage of tax_query, possible slow query.
+b1-03.php 49 WARNING Detected usage of meta_key, possible slow query.
+b1-03.php 50 WARNING Detected usage of meta_value, possible slow query.
+b5-02.php 31 WARNING Detected usage of meta_key, possible slow query.
+b5-02.php 32 WARNING Detected usage of meta_value, possible slow query.
+b6-03.php 27 WARNING Detected usage of meta_query, possible slow query.

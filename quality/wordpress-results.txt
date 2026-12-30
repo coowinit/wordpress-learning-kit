@@ -1,0 +1,53 @@
+8.3.38 6.8.3
+PASS 13-04 CPT
+PASS 10-03 pattern
+PASS 13-04 private
+PASS 13-02 nonce
+PASS 13-02 email
+PASS 13-02 bad message
+PASS 13-02 partial write rejected
+PASS 13-04 saved 5
+PASS 13-02 mail 5
+PASS 13-04 saved 6
+PASS 13-02 mail 6
+PASS 16-03 products
+PASS 16-04 guest
+PASS 16-05 invalid
+PASS 16-04 admin
+PASS 16-05 same
+PASS 20-04 cron
+PASS 20-05 clear
+PASS 01-05 badge
+PASS 01-06 CTA
+PASS 04-01 project
+PASS 04-02 taxonomy
+PASS 05-01 sizes
+PASS 06-01 menu
+PASS 06-04 footer
+PASS 07-01 menu
+PASS 07-02 option
+PASS 07-03 form
+PASS 09-01 button
+PASS 09-02 notice
+PASS 09-03 card
+PASS 09-05 posts
+PASS 10-02 style
+PASS 11-02 quote
+PASS 11-06 tel
+PASS 13-05 recipient
+PASS 13-06 reply
+PASS 15-05 field
+PASS 15-06 reject
+PASS 15-06 save
+PASS 17-04 schema
+PASS 18-01 cache
+PASS 18-02 invalidate
+PASS 18-02 meta delete
+PASS 18-02 meta add
+PASS 18-02 meta update
+PASS 10-04 deny
+PASS 10-04 intersect
+PASS 10-04 nested
+PASS 10-04 site
+PASS 01-06 custom
+PASS 18-06 heartbeat

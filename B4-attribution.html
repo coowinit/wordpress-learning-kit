@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>B4 广告追踪与转化分析</title>
+  <link rel="stylesheet" href="css/common.css">
+<script defer src="js/catalog.js"></script>
+  <script defer data-manual src="js/prism.min.js"></script>
+  <script defer src="js/views.js"></script>
+  <script defer src="js/personal.js"></script>
+  <script defer src="js/library.js"></script>
+</head>
+<body>
+  <main class="page"><header id="top"><a class="brand" href="index.html"><b>WP</b> 实用代码知识库 <small>V2.3</small></a>
+ <div class="switch"><button id="learn" aria-pressed="true">学习</button><button id="quick" aria-pressed="false">速查</button></div></header>
+ <section class="finder" aria-label="全库搜索">
+ <div class="fields"><label class="search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg>
+ <input type="search" id="q" aria-label="搜索全库" placeholder="搜索业务、函数或案例编号" autocomplete="off"><kbd>/</kbd></label>
+ <select aria-label="专题分类" id="cat"><option value="">全部分类与业务</option><optgroup label="技术分类"><option value="01">01 Hooks 与 functions.php</option><option value="02">02 主题初始化与资源加载</option><option value="03">03 模板、Loop 与条件判断</option><option value="04">04 自定义文章类型与分类法</option><option value="05">05 媒体、图片与文件</option><option value="06">06 菜单、小工具与侧边栏</option><option value="07">07 后台 UI 与设置页</option><option value="08">08 插件结构与模块化</option><option value="09">09 短代码与内容组件</option><option value="10">10 Gutenberg 与区块支持</option><option value="11">11 Elementor 代码集成</option><option value="12">12 Customizer 与 Settings API</option><option value="13">13 表单、邮件与 AJAX</option><option value="14">14 安全、权限与数据处理</option><option value="15">15 用户、角色与权限</option><option value="16">16 REST API 与 AJAX</option><option value="17">17 SEO、Schema 与 wp_head</option><option value="18">18 性能、缓存与查询优化</option><option value="19">19 迁移、配置与环境</option><option value="20">20 调试、测试与维护</option></optgroup><optgroup label="业务专题"><option value="B1">B1 B2B 产品管理</option><option value="B2">B2 B2B 询盘管理</option><option value="B3">B3 SEO 与结构化数据</option><option value="B4">B4 广告追踪与转化分析</option><option value="B5">B5 多语言与海外站点</option><option value="B6">B6 网站性能与故障维护</option></optgroup></select>
+ <select aria-label="语言类型" id="lang"><option value="">全部类型</option><option>PHP</option><option>JavaScript</option><option>Shell</option><option>JSON</option><option>TXT</option><option>Markdown</option></select>
+ <select aria-label="风险等级" id="risk"><option value="">全部风险</option><option>低风险</option><option>中风险</option><option>高风险</option></select>
+ <button id="reset">重置</button></div>
+ <div class="facets">
+ <select id="place" aria-label="安装位置"><option value="">全部安装位置</option></select>
+ <select id="proof" aria-label="验证状态"><option value="">全部验证状态</option></select>
+ <select id="issue" aria-label="按故障现象查找"><option value="">按故障现象查找</option></select>
+ <button id="mine">☆ 我的资料</button><button id="coverage">兼容性与覆盖率</button>
+ </div>
+ <div id="storageHint" hidden role="status"></div><div id="diagnosis" hidden></div>
+ <div class="hot">常用搜索 <button>询盘</button><button>自定义文章类型</button><button>缓存</button><button>SEO</button><button>权限</button></div>
+ <div id="results" hidden><div class="count" role="status"></div><div class="hits"></div></div></section>
+ <div class="chapter"><details><summary>技术分类 · 20</summary><nav><a href="01-hooks-functions.html">01 Hooks 与 functions.php</a><a href="02-theme-setup-assets.html">02 主题初始化与资源加载</a><a href="03-template-loop-conditions.html">03 模板、Loop 与条件判断</a><a href="04-cpt-taxonomy.html">04 自定义文章类型与分类法</a><a href="05-media-images.html">05 媒体、图片与文件</a><a href="06-menus-widgets-sidebars.html">06 菜单、小工具与侧边栏</a><a href="07-admin-ui-settings.html">07 后台 UI 与设置页</a><a href="08-plugin-architecture.html">08 插件结构与模块化</a><a href="09-shortcodes-content.html">09 短代码与内容组件</a><a href="10-gutenberg-blocks.html">10 Gutenberg 与区块支持</a><a href="11-elementor-integration.html">11 Elementor 代码集成</a><a href="12-customizer-settings-api.html">12 Customizer 与 Settings API</a><a href="13-forms-email-ajax.html">13 表单、邮件与 AJAX</a><a href="14-security-permissions.html">14 安全、权限与数据处理</a><a href="15-users-roles-capabilities.html">15 用户、角色与权限</a><a href="16-rest-api-ajax.html">16 REST API 与 AJAX</a><a href="17-seo-schema-head.html">17 SEO、Schema 与 wp_head</a><a href="18-performance-cache.html">18 性能、缓存与查询优化</a><a href="19-migration-config.html">19 迁移、配置与环境</a><a href="20-debug-testing-maintenance.html">20 调试、测试与维护</a></nav></details><details><summary>业务专题 · 6</summary><nav><a href="B1-products.html">B1 B2B 产品管理</a><a href="B2-enquiries.html">B2 B2B 询盘管理</a><a href="B3-seo.html">B3 SEO 与结构化数据</a><a href="B4-attribution.html" aria-current="page">B4 广告追踪与转化分析</a><a href="B5-regions.html">B5 多语言与海外站点</a><a href="B6-operations.html">B6 网站性能与故障维护</a></nav></details><a href="#directory">本页目录</a><a href="#cases">直接看代码 ↓</a><a href="examples/lab.html" class="lab">询盘与转化演练 →</a><a href="examples/audit.html" class="audit">产品页离线诊断 →</a></div><div id="reading"><section class="hero biz"><div class="hero-card"><h1 id="heading">B4 广告追踪与转化分析</h1><p>首次与末次来源、独立授权、GA4 与 Meta 转化。</p></div>
+<div class="bizpath"><b>企业独立站 · 4 / 6</b><p>示例工程　WPL Business Lab</p><a href="examples/wpl-business.zip" download>下载配套插件 ↓</a></div></section>
+<section class="card exercise"><h2>操作与验收</h2><ol class="guide"><li>在产品正文放一次 [wpl_tracking]，另放 [wpl_enquiry] 和一个邮件或电话链接。</li><li>访问带 ?utm_source=facebook&amp;utm_medium=paid_social&amp;utm_campaign=decking 的产品链接，打开控制台查看 window.dataLayer。</li><li>勾选分析后在同一标签页进入第二个带 utm_source=google 的产品页，检查首次、末次来源随成功询盘保存。</li><li>使用离线演练核对授权组合与失败分支。跟踪联系点击和成功提交两种事件，不能将点击计为询盘。</li><li>可选择 GTM 数据层或 B4-05 直接适配。若通过 GTM 触发广告，还需校验 wpl_ads_allowed。不要为同一渠道重复触发。</li></ol><p>仅限独立测试站。先在后台「插件 → 安装插件 → 上传插件」启用内层 ZIP。六个专题共用一个插件，无需重复安装。<a href="B1-products.html">产品建档步骤</a></p></section>
+<section class="warning">分析授权在当前标签页会话中保存；广告授权每个产品页独立选择。撤回不会追溯删除已入库记录。站点需自行管理标签加载、授权告知和历史数据。</section><section id="directory" class="card"><h2>本页目录</h2><div class="toc"><a href="#case-B4-01"><b>B4-01</b> 产品页分析与广告独立授权</a><a href="#case-B4-02"><b>B4-02</b> UTM 首末触点与会话撤回</a><a href="#case-B4-03"><b>B4-03</b> 成功询盘去重与 dataLayer 映射</a><a href="#case-B4-04"><b>B4-04</b> 电话、邮件与 WhatsApp 点击</a><a href="#case-B4-05"><b>B4-05</b> GA4 与 Meta Pixel 分渠道转化适配</a><a href="#case-B4-06"><b>B4-06</b> 首次与末次 UTM 入库及授权时间</a></div></section><section id="cases" class="code-grid"><article class="code-card" id="case-B4-01">
+<div class="code-title"><h3>1. 产品页分析与广告独立授权</h3><span class="risk r中">中风险</span><span class="badge">业务示例</span></div>
+<details class="manual"><summary><strong>使用与验证</strong><span>配套使用</span><span>WP 已抽测</span></summary><dl><dt>放置位置</dt><dd>示例插件 wpl-business/b4-01.php</dd><dt>使用关系</dt><dd>配套使用 · <a href="B1-products.html#case-B1-01">B1-01</a>、<a href="B5-regions.html#case-B5-05">B5-05</a></dd><dt>使用步骤</dt><dd>插入 [wpl_tracking] 并检查产品页底部脚本</dd><dt>验证方法</dt><dd>首次访问均未勾选，分析可随当前标签页记忆，广告需单页勾选。</dd><dt>回滚方法</dt><dd>删除开关与加载钩子并撤销关联标签</dd><dt>验证记录</dt><dd>2026-12-29 · WordPress 6.8.3 / PHP 8.3.38 · 分析复选框输出。</dd></dl></details>
+<div class="bar"><span class="kind">B4-01 · PHP</span><button data-op="source">源码</button><button data-op="link">复制链接</button><button data-op="wrap" aria-pressed="false">换行</button><button data-op="lines" aria-pressed="false">行号</button><button data-op="fold" aria-expanded="true">收起</button><button data-op="copy">复制代码</button></div><pre class="code" tabindex="0"><code>&lt;?php
+/**
+ * B4-01 · attribution.
+ *
+ * @package WPLBusiness
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+add_shortcode(
+	'wpl_tracking',
+	static function () {
+		if ( ! is_singular( 'wpl_product' ) || post_password_required() ) {
+			return '';
+		}
+		foreach ( array( 'b4-02', 'b4-03', 'b4-04', 'b4-05' ) as $file ) {
+			$deps = 'b4-02' === $file ? array() : array( 'wpl-b4-02' );
+			wp_enqueue_script( 'wpl-' . $file, plugins_url( $file . '.js', __FILE__ ), $deps, '2.3.0', true );
+		}
+		return '&lt;label&gt;&lt;input type="checkbox" data-wpl-consent&gt; ' . esc_html( wpl_label( 'Allow session analytics (optional)', get_the_ID() ) ) . '&lt;/label&gt; &lt;label&gt;&lt;input type="checkbox" data-wpl-ads&gt; ' . esc_html( wpl_label( 'Allow ad conversion tracking (optional)', get_the_ID() ) ) . '&lt;/label&gt;';
+	}
+);</code></pre>
+<div class="code-note">在产品页实际渲染授权短代码时才加载追踪脚本，未授权时不发送事件。<small>源文件 · snippets/B4-attribution/b4-01.php</small></div>
+<div class="related">相关案例 <a href="02-theme-setup-assets.html#case-02-04">02-04 按需加载：只在联系页面加载表单 JS</a><a href="B1-products.html#case-B1-01">B1-01 产品类型与系列分类</a><a href="B4-attribution.html#case-B4-02">B4-02 UTM 首末触点与会话撤回</a></div></article>
+<article class="code-card" id="case-B4-02">
+<div class="code-title"><h3>2. UTM 首末触点与会话撤回</h3><span class="risk r中">中风险</span><span class="badge">业务示例</span></div>
+<details class="manual"><summary><strong>使用与验证</strong><span>配套使用</span><span>浏览器模拟</span></summary><dl><dt>放置位置</dt><dd>示例插件 wpl-business/b4-02.js</dd><dt>使用关系</dt><dd>配套使用 · <a href="B4-attribution.html#case-B4-01">B4-01</a></dd><dt>使用步骤</dt><dd>用示例参数进入产品页，勾选分析选项后触发联系点击</dd><dt>验证方法</dt><dd>只出现允许的 UTM 值，撤回后不再追加</dd><dt>回滚方法</dt><dd>取消分析勾选清除当前标签页来源。已保存的历史资料需单独处理。</dd><dt>验证记录</dt><dd>2026-12-29 · Firefox · 模拟请求 · 授权与撤回。</dd></dl></details>
+<div class="bar"><span class="kind">B4-02 · JavaScript</span><button data-op="source">源码</button><button data-op="link">复制链接</button><button data-op="wrap" aria-pressed="false">换行</button><button data-op="lines" aria-pressed="false">行号</button><button data-op="fold" aria-expanded="true">收起</button><button data-op="copy">复制代码</button></div><pre class="code" tabindex="0"><code>(() =&gt; {
+  const analytics = document.querySelector('[data-wpl-consent]');
+  const ads = document.querySelector('[data-wpl-ads]');
+  const key = 'wpl.touch.v2';
+  const allowed = {
+    utm_source:['google','facebook','instagram','linkedin'],
+    utm_medium:['cpc','paid_social','organic'],
+    utm_campaign:['decking','fencing','cladding','dealer']
+  };
+  function clean(row) {
+    const tags = {};
+    for (const [k,options] of Object.entries(allowed)) {
+      const v = row?.[k];
+      if (typeof v === 'string' &amp;&amp; options.includes(v.toLowerCase())) tags[k] = v.toLowerCase();
+    }
+    return tags;
+  }
+  let touch = {};
+  function update() {
+    if (!analytics?.checked) {
+      touch = {};
+      try { sessionStorage.removeItem(key); } catch {}
+      return;
+    }
+    const current = clean(Object.fromEntries(new URLSearchParams(location.search)));
+    if (Object.keys(current).length) {
+      if (!touch.first) touch.first = current;
+      touch.last = current;
+    }
+    try { sessionStorage.setItem(key, JSON.stringify(touch)); } catch {}
+  }
+  if (analytics) {
+    try {
+      const saved = JSON.parse(sessionStorage.getItem(key));
+      if (saved &amp;&amp; typeof saved === 'object') {
+        for (const k of ['first','last']) {
+          const row = clean(saved[k]);
+          if (Object.keys(row).length) touch[k] = row;
+        }
+        analytics.checked = true;
+      } else analytics.checked = false;
+    } catch { analytics.checked = false; }
+    analytics.addEventListener('change', update);
+    update();
+  }
+  if (ads) ads.checked = false;
+  window.wplContext = () =&gt; {
+    const data = {};
+    if (analytics?.checked) {
+      data.analytics = 'yes';
+      for (const k of ['first','last']) {
+        for (const [name,value] of Object.entries(touch[k] || {})) data[k+'_'+name] = value;
+      }
+    }
+    if (ads?.checked) data.ads = 'yes';
+    return data;
+  };
+  window.wplPush = (payload, submitted = window.wplContext()) =&gt; {
+    const now = window.wplContext();
+    const measurement = now.analytics === 'yes' &amp;&amp; submitted.analytics === 'yes';
+    const advertising = now.ads === 'yes' &amp;&amp; submitted.ads === 'yes';
+    if (!measurement &amp;&amp; !advertising) return;
+    const codes = {};
+    if (measurement) {
+      for (const k of Object.keys(allowed)) {
+        for (const p of ['first_','last_']) {
+          const value = submitted[p+k];
+          if (allowed[k].includes(value)) codes[p+k] = value;
+        }
+        if (codes['last_'+k]) codes[k] = codes['last_'+k];
+      }
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({...codes, ...payload, wpl_ads_allowed:advertising});
+    }
+    window.wplDispatch?.(payload,codes,measurement,advertising);
+  };
+})();</code></pre>
+<div class="code-note">只记录含白名单参数的已授权产品页。直接访问不覆盖上一次有效来源。<small>源文件 · snippets/B4-attribution/b4-02.js</small></div>
+<div class="related">相关案例 <a href="B4-attribution.html#case-B4-01">B4-01 产品页分析与广告独立授权</a><a href="B4-attribution.html#case-B4-05">B4-05 GA4 与 Meta Pixel 分渠道转化适配</a><a href="B4-attribution.html#case-B4-06">B4-06 首次与末次 UTM 入库及授权时间</a></div></article>
+<article class="code-card" id="case-B4-03">
+<div class="code-title"><h3>3. 成功询盘去重与 dataLayer 映射</h3><span class="risk r中">中风险</span><span class="badge">业务示例</span></div>
+<details class="manual"><summary><strong>使用与验证</strong><span>配套使用</span><span>浏览器模拟</span></summary><dl><dt>放置位置</dt><dd>示例插件 wpl-business/b4-03.js</dd><dt>使用关系</dt><dd>配套使用 · <a href="B4-attribution.html#case-B4-02">B4-02</a>、<a href="B2-enquiries.html#case-B2-04">B2-04</a></dd><dt>使用步骤</dt><dd>对同一事件编号重复派发 wpl:saved，检查数据层</dd><dt>验证方法</dt><dd>只有一次 generate_lead，字段不含客户邮箱及正文</dd><dt>回滚方法</dt><dd>先停用 GTM 中相应触发器，再撤销事件监听</dd><dt>验证记录</dt><dd>2026-12-29 · Firefox · 模拟请求 · 事件去重与字段筛选。</dd></dl></details>
+<div class="bar"><span class="kind">B4-03 · JavaScript</span><button data-op="source">源码</button><button data-op="link">复制链接</button><button data-op="wrap" aria-pressed="false">换行</button><button data-op="lines" aria-pressed="false">行号</button><button data-op="copy">复制代码</button></div><pre class="code" tabindex="0"><code>(() =&gt; {
+  const seen = new Set();
+  document.addEventListener('wpl:saved', e =&gt; {
+    const {event_id, product, intent} = e.detail || {};
+    if (typeof event_id !== 'string' || !/^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/i.test(event_id)) return;
+    if (!Number.isSafeInteger(product) || product &lt; 1 || !['dealer','sample','quote'].includes(intent)) return;
+    const context = e.detail.context || window.wplContext();
+    if (!context.analytics &amp;&amp; !context.ads) return;
+    if (seen.has(event_id)) return;
+    seen.add(event_id);
+    window.wplPush({event:'generate_lead', event_id, product_id:product, lead_type:intent},context);
+  });
+})();</code></pre>
+<div class="code-note">同一页面根据服务端事件编号去重<small>源文件 · snippets/B4-attribution/b4-03.js</small></div>
+<div class="related">相关案例 <a href="13-forms-email-ajax.html#case-13-02">13-02 处理 admin-post 表单</a><a href="B4-attribution.html#case-B4-02">B4-02 UTM 首末触点与会话撤回</a><a href="B2-enquiries.html#case-B2-04">B2-04 提交反馈与成功事件</a><a href="B4-attribution.html#case-B4-04">B4-04 电话、邮件与 WhatsApp 点击</a><a href="B4-attribution.html#case-B4-05">B4-05 GA4 与 Meta Pixel 分渠道转化适配</a></div></article>
+<article class="code-card" id="case-B4-04">
+<div class="code-title"><h3>4. 电话、邮件与 WhatsApp 点击</h3><span class="risk r低">低风险</span><span class="badge">业务示例</span></div>
+<details class="manual"><summary><strong>使用与验证</strong><span>配套使用</span><span>浏览器模拟</span></summary><dl><dt>放置位置</dt><dd>示例插件 wpl-business/b4-04.js</dd><dt>使用关系</dt><dd>配套使用 · <a href="B4-attribution.html#case-B4-02">B4-02</a></dd><dt>使用步骤</dt><dd>分别点击 tel、mailto 和 wa.me 链接</dd><dt>验证方法</dt><dd>只上报 channel 与事件名及已允许的 UTM，普通链接不触发</dd><dt>回滚方法</dt><dd>移除点击监听及对应分析触发器</dd><dt>验证记录</dt><dd>2026-12-29 · Firefox · 模拟请求 · 邮件点击分类。</dd></dl></details>
+<div class="bar"><span class="kind">B4-04 · JavaScript</span><button data-op="source">源码</button><button data-op="link">复制链接</button><button data-op="wrap" aria-pressed="false">换行</button><button data-op="lines" aria-pressed="false">行号</button><button data-op="copy">复制代码</button></div><pre class="code" tabindex="0"><code>document.addEventListener('click', e =&gt; {
+  const link = e.target.closest('a[href]');
+  if (!link) return;
+  let channel;
+  if (link.protocol === 'tel:') channel = 'phone';
+  else if (link.protocol === 'mailto:') channel = 'email';
+  else if (link.protocol === 'https:' &amp;&amp; ['wa.me','api.whatsapp.com'].includes(link.hostname)) channel = 'whatsapp';
+  if (channel) window.wplPush({event:'contact_click', channel});
+});</code></pre>
+<div class="code-note">统计联系动作，不读取电话号码或邮箱地址<small>源文件 · snippets/B4-attribution/b4-04.js</small></div>
+<div class="related">相关案例 <a href="11-elementor-integration.html#case-11-06">11-06 Elementor 中输出动态联系信息</a><a href="B4-attribution.html#case-B4-02">B4-02 UTM 首末触点与会话撤回</a><a href="B4-attribution.html#case-B4-01">B4-01 产品页分析与广告独立授权</a></div></article>
+<article class="code-card" id="case-B4-05">
+<div class="code-title"><h3>5. GA4 与 Meta Pixel 分渠道转化适配</h3><span class="risk r中">中风险</span><span class="badge">业务示例</span></div>
+<details class="manual"><summary><strong>使用与验证</strong><span>配套使用</span><span>浏览器模拟</span></summary><dl><dt>放置位置</dt><dd>示例插件 wpl-business/b4-05.js</dd><dt>使用关系</dt><dd>配套使用 · <a href="B4-attribution.html#case-B4-02">B4-02</a>、<a href="B4-attribution.html#case-B4-03">B4-03</a>、<a href="B4-attribution.html#case-B4-04">B4-04</a></dd><dt>使用步骤</dt><dd>由站点在脚本前提供 window.WPLChannels 的 ga4 和 pixel，并通过同意管理工具按需加载标签。先在离线演练页测试。</dd><dt>验证方法</dt><dd>生成询盘后 GA4 收到 generate_lead，Meta 收到 Lead。联系点击分别为 contact_click 和 Contact，检查无邮箱及留言。</dd><dt>回滚方法</dt><dd>移除渠道配置和标签触发器，检查撤回后无新事件。</dd><dt>验证记录</dt><dd>2026-12-29 · Firefox / WebKit · 模拟标签 · 分别测试单独授权、双重授权、重复事件以及撤回。</dd></dl></details>
+<div class="bar"><span class="kind">B4-05 · JavaScript</span><button data-op="source">源码</button><button data-op="link">复制链接</button><button data-op="wrap" aria-pressed="false">换行</button><button data-op="lines" aria-pressed="false">行号</button><button data-op="fold" aria-expanded="true">收起</button><button data-op="copy">复制代码</button></div><pre class="code" tabindex="0"><code>(() =&gt; {
+  // Opt-in adapters for site-managed tags. No SDK is downloaded here.
+  window.wplDispatch = (payload,codes,measurement,advertising) =&gt; {
+    const {ga4,pixel} = window.WPLChannels || {};
+    const lead = payload.event === 'generate_lead';
+    if (!lead &amp;&amp; payload.event !== 'contact_click') return;
+    const fields = lead ? {event_id:payload.event_id,product_id:payload.product_id,lead_type:payload.lead_type}
+                        : {channel:payload.channel};
+    if (measurement &amp;&amp; /^G-[A-Z0-9]+$/.test(ga4) &amp;&amp; typeof window.gtag === 'function') {
+      try {
+        window.gtag('event',payload.event,{...fields,...codes,send_to:ga4});
+      } catch { document.dispatchEvent(new CustomEvent('wpl:tag-error',{detail:'ga4'})); }
+    }
+    if (advertising &amp;&amp; /^[0-9]+$/.test(pixel) &amp;&amp; typeof window.fbq === 'function') {
+      try {
+        if (lead) {
+          window.fbq('trackSingle',String(pixel),'Lead',
+            {content_ids:[String(payload.product_id)],content_category:payload.lead_type},
+            {eventID:payload.event_id});
+        } else {
+          window.fbq('trackSingle',String(pixel),'Contact',{contact_channel:payload.channel});
+        }
+      } catch { document.dispatchEvent(new CustomEvent('wpl:tag-error',{detail:'meta'})); }
+    }
+  };
+})();</code></pre>
+<div class="code-note">默认不加载 SDK，不配渠道 ID 不直发。GA4 需要分析授权，Meta 需要广告授权。直接适配与 GTM 触发器择一配置。<small>源文件 · snippets/B4-attribution/b4-05.js</small></div>
+<div class="related">相关案例 <a href="B4-attribution.html#case-B4-02">B4-02 UTM 首末触点与会话撤回</a><a href="B4-attribution.html#case-B4-03">B4-03 成功询盘去重与 dataLayer 映射</a><a href="B4-attribution.html#case-B4-04">B4-04 电话、邮件与 WhatsApp 点击</a></div></article>
+<article class="code-card" id="case-B4-06">
+<div class="code-title"><h3>6. 首次与末次 UTM 入库及授权时间</h3><span class="risk r高">高风险</span><span class="badge">业务示例</span></div><p class="caution">请先备份并确认操作权限，核对影响范围和回滚方法。</p>
+<details class="manual"><summary><strong>使用与验证</strong><span>配套使用</span><span>WP 已抽测</span></summary><dl><dt>放置位置</dt><dd>示例插件 wpl-business/b4-06.php</dd><dt>使用关系</dt><dd>配套使用 · <a href="B4-attribution.html#case-B4-02">B4-02</a>、<a href="B2-enquiries.html#case-B2-04">B2-04</a></dd><dt>使用步骤</dt><dd>在同一标签页从 facebook 和 google 依次访问带活动参数的产品页，授权分析并提交。</dd><dt>验证方法</dt><dd>后台来源列展示首次与末次，任意未列入白名单的输入均不保存。</dd><dt>回滚方法</dt><dd>撤回或关闭采集后另按留存政策处理已保存的元数据。</dd><dt>验证记录</dt><dd>2026-12-29 · WordPress 6.8.3 · PHP 8.1 / 8.3 / 8.4 · 验证拒绝未授权参数、数组和未知值，核对双触点保存。</dd></dl></details>
+<div class="bar"><span class="kind">B4-06 · PHP</span><button data-op="source">源码</button><button data-op="link">复制链接</button><button data-op="wrap" aria-pressed="false">换行</button><button data-op="lines" aria-pressed="false">行号</button><button data-op="fold" aria-expanded="true">收起</button><button data-op="copy">复制代码</button></div><pre class="code" tabindex="0"><code>&lt;?php
+/**
+ * B4-06 · Consent and attribution.
+ *
+ * @package WPLBusiness
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+/**
+ * Keep only permitted campaign codes after explicit opt-in.
+ *
+ * @param array $input Untrusted request.
+ */
+function wpl_attribution( $input ) {
+	$values = array(
+		'utm_source'   =&gt; array( 'google', 'facebook', 'instagram', 'linkedin' ),
+		'utm_medium'   =&gt; array( 'cpc', 'paid_social', 'organic' ),
+		'utm_campaign' =&gt; array( 'decking', 'fencing', 'cladding', 'dealer' ),
+	);
+	$result = array();
+	foreach ( array( 'analytics', 'ads', 'crm' ) as $purpose ) {
+		if ( 'yes' === ( $input[ $purpose ] ?? '' ) ) {
+			$result[ '_wpl_' . $purpose ] = current_time( 'mysql', true );
+		}
+	}
+	if ( isset( $result['_wpl_analytics'] ) ) {
+		foreach ( array( 'first', 'last' ) as $touch ) {
+			foreach ( $values as $key =&gt; $allow ) {
+				$field = $touch . '_' . $key;
+				if ( in_array( $input[ $field ] ?? null, $allow, true ) ) {
+					$result[ '_wpl_' . $field ] = $input[ $field ];
+				}
+			}
+		}
+	}
+	return $result;
+}
+
+/**
+ * Build a readable first/last pair.
+ *
+ * @param int $id Lead ID.
+ */
+function wpl_sources( $id ) {
+	$pairs = array();
+	foreach ( array( 'first', 'last' ) as $touch ) {
+		$tags = array();
+		foreach ( array( 'source', 'medium', 'campaign' ) as $part ) {
+			$value  = get_post_meta( $id, '_wpl_' . $touch . '_utm_' . $part, true );
+			$tags[] = $value ? $value : '—';
+		}
+		$pairs[] = implode( ' / ', $tags );
+	}
+	return implode( ' → ', $pairs );
+}</code></pre>
+<div class="code-note">服务端再次校验来源、媒介与活动代码。仅保留已授权字段，分析、广告及 CRM 授权时间分别记为 UTC。<small>源文件 · snippets/B4-attribution/b4-06.php</small></div>
+<div class="related">相关案例 <a href="B4-attribution.html#case-B4-02">B4-02 UTM 首末触点与会话撤回</a><a href="B2-enquiries.html#case-B2-04">B2-04 提交反馈与成功事件</a></div></article></section><footer><span>← <a href="B3-seo.html">B3 SEO 与结构化数据</a></span><span><a href="B5-regions.html">B5 多语言与海外站点</a> →</span></footer></div><a class="up" href="#top" aria-label="返回顶部">↑</a>
+ <dialog id="source"><form method="dialog"><strong></strong><textarea readonly aria-label="源文件内容" spellcheck="false"></textarea><button>关闭源码</button></form></dialog>
+ <dialog id="desk" aria-labelledby="deskTitle"><div class="deskHead"><h2 id="deskTitle"></h2><button id="dismiss" aria-label="关闭窗口">关闭</button></div><div id="deskBody"></div><div id="notice" role="status"></div></dialog>
+ <div id="toast" role="status" hidden></div>
+ <dialog id="manual"><form method="dialog"><strong>浏览器未允许自动复制</strong><p>请手动复制下方已选中的内容。</p><textarea readonly aria-label="手动复制"></textarea><button>关闭</button></form></dialog></main>
+</body>
+</html>

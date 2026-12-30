@@ -1,0 +1,3684 @@
+{
+  "01-01": {
+    "where": "自定义功能插件",
+    "relation": "局部示例",
+    "requires": [],
+    "use": "在 init 回调内加入测试日志",
+    "verify": "刷新一次页面，日志出现一次标记",
+    "rollback": "移除钩子和日志",
+    "status": "语法通过",
+    "tested": false,
+    "record": "2026-12-29 · PHP 语法通过，尚未在目标站点验证功能。",
+    "title": "Action：在 init 阶段注册逻辑",
+    "risk": "低风险",
+    "lang": "PHP",
+    "source": "snippets/01-hooks-functions/01-01.php",
+    "badge": "基础",
+    "note": "Action 是“到某个时机执行我的函数”。",
+    "related": [
+      "01-03",
+      "01-05"
+    ]
+  },
+  "01-02": {
+    "where": "自定义功能插件",
+    "relation": "独立使用",
+    "requires": [],
+    "use": "将 EVODEK 换成站点品牌",
+    "verify": "仅前台主循环普通文章标题加品牌，后台、页面和菜单不变",
+    "rollback": "移除过滤器并清页面缓存",
+    "status": "语法通过",
+    "tested": false,
+    "record": "2026-12-29 · PHP 语法通过，尚未在目标站点验证功能。",
+    "title": "Filter：修改文章标题",
+    "risk": "中风险",
+    "lang": "PHP",
+    "source": "snippets/01-hooks-functions/01-02.php",
+    "badge": "基础",
+    "note": "Filter 必须返回修改后的值。这里 accepted_args 为 2，所以回调接收两个参数。",
+    "related": [
+      "01-04",
+      "01-06"
+    ]
+  },
+  "01-03": {
+    "where": "自定义功能插件",
+    "relation": "局部示例",
+    "requires": [],
+    "use": "在两个回调分别记录 5 和 30",
+    "verify": "前台日志中 5 先于 30",
+    "rollback": "删除两个回调及测试日志",
+    "status": "语法通过",
+    "tested": false,
+    "record": "2026-12-29 · PHP 语法通过，尚未在目标站点验证功能。",
+    "title": "Hook 优先级：控制执行顺序",
+    "risk": "低风险",
+    "lang": "PHP",
+    "source": "snippets/01-hooks-functions/01-03.php",
+    "badge": "进阶",
+    "note": "数字越小越早执行；相同优先级按注册顺序执行。",
+    "related": [
+      "01-01",
+      "01-05"
+    ]
+  },
+  "01-04": {
+    "where": "子主题 functions.php",
+    "relation": "局部示例",
+    "requires": [],
+    "use": "核实父主题页脚回调名和默认优先级",
+    "verify": "页脚署名消失，其他内容保留",
+    "rollback": "移除取消注册的钩子",
+    "status": "语法通过",
+    "tested": false,
+    "record": "2026-12-29 · PHP 语法通过，尚未在目标站点验证功能。",
+    "title": "移除 hook：取消某个回调",
+    "risk": "中风险",
+    "lang": "PHP",
+    "source": "snippets/01-hooks-functions/01-04.php",
+    "badge": "进阶",
+    "note": "remove_action 的 hook、函数名、优先级必须和添加时一致。",
+    "related": [
+      "01-02",
+      "01-06"
+    ]
+  },
+  "01-05": {
+    "where": "自定义功能插件",
+    "relation": "独立使用",
+    "requires": [],
+    "use": "在模板调用 mysite_render_product_card()",
+    "verify": "New 位于 Product Title 之前",
+    "rollback": "先删模板调用再移除函数",
+    "status": "语法通过",
+    "tested": true,
+    "record": "2026-12-29 · WordPress 6.8.3 / PHP 8.3.38 · 已抽测徽标输出顺序。",
+    "title": "自定义 action：给自己的代码留扩展点",
+    "risk": "低风险",
+    "lang": "PHP",
+    "source": "snippets/01-hooks-functions/01-05.php",
+    "badge": "进阶",
+    "note": "自定义 action 方便后期在不改原函数的情况下插入内容。",
+    "related": [
+      "01-01",
+      "01-03"
+    ]
+  },
+  "01-06": {
+    "where": "自定义功能插件",
+    "relation": "独立使用",
+    "requires": [],
+    "use": "在按钮模板转义输出 mysite_get_cta_text()",
+    "verify": "默认显示 Get a Free Quote，上游自定义文案保持原样",
+    "rollback": "移除过滤器，确认恢复 Learn More",
+    "status": "语法通过",
+    "tested": true,
+    "record": "2026-12-29 · WordPress 6.8.3 / PHP 8.3.38 · 已抽测CTA 过滤结果。",
+    "title": "自定义 filter：让文字可被二次修改",
+    "risk": "低风险",
+    "lang": "PHP",
+    "source": "snippets/01-hooks-functions/01-06.php",
+    "badge": "进阶",
+    "note": "apply_filters 会把默认值交给外部回调修改。",
+    "related": [
+      "01-02",
+      "01-04"
+    ]
+  },
+  "02-01": {
+    "where": "子主题 functions.php",
+    "relation": "独立使用",
+    "requires": [],
+    "use": "在经典主题启用，已有菜单定义时与 06-01 合并",
+    "verify": "后台可选主导航和页脚位置，文章支持特色图",
+    "rollback": "还原主题支持与菜单映射",
+    "status": "语法通过",
+    "tested": false,
+    "record": "2026-12-29 · PHP 语法通过，尚未在目标站点验证功能。",
+    "title": "主题初始化：标题、特色图、菜单",
+    "risk": "中风险",
+    "lang": "PHP",
+    "source": "snippets/02-theme-setup-assets/02-01.php",
+    "badge": "基础",
+    "note": "after_setup_theme 适合写主题支持、菜单、图片尺寸等初始化代码。",
+    "related": [
+      "05-01",
+      "06-01"
+    ]
+  },
+  "02-02": {
+    "where": "子主题 functions.php",
+    "relation": "独立使用",
+    "requires": [],
+    "use": "准备 style.css 及 assets/js/main.js，更新主题版本号",
+    "verify": "网络面板中两项返回成功且带版本参数",
+    "rollback": "撤销加载钩子并清资源缓存",
+    "status": "语法通过",
+    "tested": false,
+    "record": "2026-12-29 · PHP 语法通过，尚未在目标站点验证功能。",
+    "title": "加载主样式和脚本",
+    "risk": "中风险",
+    "lang": "PHP",
+    "source": "snippets/02-theme-setup-assets/02-02.php",
+    "badge": "基础",
+    "note": "不要在 header.php 里硬写多个 script/link，统一用 enqueue。",
+    "related": [
+      "02-03",
+      "02-04",
+      "18-04"
+    ]
+  },
+  "02-03": {
+    "where": "子主题 functions.php",
+    "relation": "独立使用",
+    "requires": [],
+    "use": "新建 assets/css/site.css，间隔数秒修改文件",
+    "verify": "刷新后资源地址中的 ver 发生变化",
+    "rollback": "移除加载钩子，恢复原样式",
+    "status": "语法通过",
+    "tested": false,
+    "record": "2026-12-29 · PHP 语法通过，尚未在目标站点验证功能。",
+    "title": "使用 filemtime 解决缓存问题",
+    "risk": "中风险",
+    "lang": "PHP",
+    "source": "snippets/02-theme-setup-assets/02-03.php",
+    "badge": "实用",
+    "note": "开发阶段常用 filemtime，文件变化后版本号自动变化。",
+    "related": [
+      "02-02",
+      "02-04",
+      "18-04"
+    ]
+  },
+  "02-04": {
+    "where": "子主题 functions.php",
+    "relation": "独立使用",
+    "requires": [],
+    "use": "创建 contact 页面与 assets/js/contact.js",
+    "verify": "联系页加载该文件，首页不加载",
+    "rollback": "撤销 contact 脚本加载",
+    "status": "语法通过",
+    "tested": false,
+    "record": "2026-12-29 · PHP 语法通过，尚未在目标站点验证功能。",
+    "title": "按需加载：只在联系页面加载表单 JS",
+    "risk": "中风险",
+    "lang": "PHP",
+    "source": "snippets/02-theme-setup-assets/02-04.php",
+    "badge": "性能",
+    "note": "性能优化的关键是：不需要的资源不要加载。",
+    "related": [
+      "02-02",
+      "02-03",
+      "18-04",
+      "B4-01"
+    ]
+  },
+  "02-05": {
+    "where": "子主题 functions.php",
+    "relation": "配套使用",
+    "requires": [
+      "16-02"
+    ],
+    "use": "将脚本放入 assets/js/ajax.js，联调时加载 16-01",
+    "verify": "脚本执行前 mysiteAjax 已含 ajaxUrl 和 nonce",
+    "rollback": "先停用依赖该对象的脚本，再撤销注册",
+    "status": "语法通过",
+    "tested": false,
+    "record": "2026-12-29 · PHP 语法通过，尚未在目标站点验证功能。",
+    "title": "给 JavaScript 传递 ajax_url 和 nonce",
+    "risk": "中风险",
+    "lang": "PHP",
+    "source": "snippets/02-theme-setup-assets/02-05.php",
+    "badge": "实用",
+    "note": "wp_localize_script 常用于把 PHP 数据传给前端 JS。",
+    "related": [
+      "16-01",
+      "16-02",
+      "13-03"
+    ]
+  },
+  "02-06": {
+    "where": "子主题 functions.php",
+    "relation": "独立使用",
+    "requires": [],
+    "use": "确认首页区块不依赖默认样式后启用",
+    "verify": "首页不再加载 wp-block-library，核对按钮和列布局",
+    "rollback": "删除出队钩子并清缓存",
+    "status": "语法通过",
+    "tested": false,
+    "record": "2026-12-29 · PHP 语法通过，尚未在目标站点验证功能。",
+    "title": "禁用不需要的区块样式示例",
+    "risk": "中风险",
+    "lang": "PHP",
+    "source": "snippets/02-theme-setup-assets/02-06.php",
+    "badge": "性能",
+    "note": "谨慎使用。禁用前要确认页面没有依赖对应样式。",
+    "related": [
+      "10-01",
+      "10-05",
+      "18-05",
+      "18-06"
+    ]
+  },
+  "03-01": {
+    "where": "归档模板",
+    "relation": "局部示例",
+    "requires": [],
+    "use": "用此循环替换经典主题原主循环",
+    "verify": "有文章时显示标题和摘要，空归档显示暂无内容",
+    "rollback": "还原原循环",
+    "status": "语法通过",
+    "tested": false,
+    "record": "2026-12-29 · PHP 语法通过，尚未在目标站点验证功能。",
+    "title": "标准 Loop 输出文章",
+    "risk": "低风险",
+    "lang": "PHP",
+    "source": "snippets/03-template-loop-conditions/03-01.php",
+    "badge": "基础",
+    "note": "主循环用于输出当前页面查询结果。",
+    "related": [
+      "03-02",
+      "03-03",
+      "18-03"
+    ]
+  },
+  "03-02": {
+    "where": "列表模板",
+    "relation": "独立使用",
+    "requires": [],
+    "use": "准备至少四篇已发布文章，调整查询数量",
+    "verify": "仅展示三篇，后续模板仍读取原文章",
+    "rollback": "移除独立查询和输出循环",
+    "status": "语法通过",
+    "tested": false,
+    "record": "2026-12-29 · PHP 语法通过，尚未在目标站点验证功能。",
+    "title": "自定义 WP_Query 输出 3 篇文章",
+    "risk": "低风险",
+    "lang": "PHP",
+    "source": "snippets/03-template-loop-conditions/03-02.php",
+    "badge": "基础",
+    "note": "自定义查询结束后必须 wp_reset_postdata()。",
+    "related": [
+      "03-01",
+      "03-03",
+      "18-03"
+    ]
+  },
+  "03-03": {
+    "where": "列表模板",
+    "relation": "局部示例",
+    "requires": [],
+    "use": "替换 company-news 别名，读取 $news->posts",
+    "verify": "最多六篇且均属于目标分类",
+    "rollback": "删除查询及消费结果的代码",
+    "status": "语法通过",
+    "tested": false,
+    "record": "2026-12-29 · PHP 语法通过，尚未在目标站点验证功能。",
+    "title": "按分类 slug 查询文章",
+    "risk": "低风险",
+    "lang": "PHP",
+    "source": "snippets/03-template-loop-conditions/03-03.php",
+    "badge": "实用",
+    "note": "category_name 使用分类 slug，不是分类显示名称。",
+    "related": [
+      "03-01",
+      "03-02",
+      "18-03"
+    ]
+  },
+  "03-04": {
+    "where": "页面模板",
+    "relation": "独立使用",
+    "requires": [],
+    "use": "确认 contact 别名，在主查询完成后加入判断",
+    "verify": "分别访问首页、联系页、文章，核对三种文案",
+    "rollback": "移除条件分支",
+    "status": "语法通过",
+    "tested": false,
+    "record": "2026-12-29 · PHP 语法通过，尚未在目标站点验证功能。",
+    "title": "条件判断：不同页面输出不同内容",
+    "risk": "低风险",
+    "lang": "PHP",
+    "source": "snippets/03-template-loop-conditions/03-04.php",
+    "badge": "实用",
+    "note": "条件标签适合控制模板中的局部差异。",
+    "related": [
+      "03-05",
+      "03-06",
+      "11-05"
+    ]
+  },
+  "03-05": {
+    "where": "经典主题模板",
+    "relation": "局部示例",
+    "requires": [],
+    "use": "准备 template-parts/card-product.php，二选一调用",
+    "verify": "带参调用时模板可读取 $args 中的 label 为 Featured",
+    "rollback": "恢复原模板引用",
+    "status": "语法通过",
+    "tested": false,
+    "record": "2026-12-29 · PHP 语法通过，尚未在目标站点验证功能。",
+    "title": "拆分模板：get_template_part",
+    "risk": "低风险",
+    "lang": "PHP",
+    "source": "snippets/03-template-loop-conditions/03-05.php",
+    "badge": "实用",
+    "note": "模板片段可以提高复用性，减少重复代码。",
+    "related": [
+      "03-04",
+      "03-06",
+      "11-05"
+    ]
+  },
+  "03-06": {
+    "where": "文章循环内",
+    "relation": "局部示例",
+    "requires": [],
+    "use": "设置 _subtitle 字段，分别测试有值和空值",
+    "verify": "有值时显示转义后的副标题，空值不输出",
+    "rollback": "移除段落并还原测试字段",
+    "status": "语法通过",
+    "tested": false,
+    "record": "2026-12-29 · PHP 语法通过，尚未在目标站点验证功能。",
+    "title": "模板中安全输出自定义字段",
+    "risk": "低风险",
+    "lang": "PHP",
+    "source": "snippets/03-template-loop-conditions/03-06.php",
+    "badge": "安全",
+    "note": "从数据库取出的内容也要根据输出位置进行转义。",
+    "related": [
+      "03-04",
+      "03-05",
+      "11-05"
+    ]
+  },
+  "04-01": {
+    "where": "自定义功能插件",
+    "relation": "独立使用",
+    "requires": [],
+    "use": "检查 projects 路径冲突，注册后保存一次固定链接",
+    "verify": "后台出现 Projects，发布项目后归档可访问",
+    "rollback": "先导出项目，再撤销注册并刷新固定链接",
+    "status": "语法通过",
+    "tested": true,
+    "record": "2026-12-29 · WordPress 6.8.3 / PHP 8.3.38 · 已抽测项目类型注册。",
+    "title": "注册 Projects 自定义文章类型",
+    "risk": "中风险",
+    "lang": "PHP",
+    "source": "snippets/04-cpt-taxonomy/04-01.php",
+    "badge": "基础",
+    "note": "CPT 适合管理案例、项目、产品资料、团队成员等独立内容。",
+    "related": [
+      "04-02",
+      "04-05",
+      "04-06",
+      "04-03",
+      "B1-01"
+    ]
+  },
+  "04-02": {
+    "where": "自定义功能插件",
+    "relation": "配套使用",
+    "requires": [
+      "04-01"
+    ],
+    "use": "创建 project_type 分类及子分类并分配给项目",
+    "verify": "项目编辑页可选择层级分类",
+    "rollback": "备份分类关联后移除注册并刷新固定链接",
+    "status": "语法通过",
+    "tested": true,
+    "record": "2026-12-29 · WordPress 6.8.3 / PHP 8.3.38 · 已抽测项目与分类关联。",
+    "title": "给 CPT 注册分类法",
+    "risk": "中风险",
+    "lang": "PHP",
+    "source": "snippets/04-cpt-taxonomy/04-02.php",
+    "badge": "基础",
+    "note": "hierarchical=true 更像分类；false 更像标签。",
+    "related": [
+      "04-01",
+      "04-05",
+      "04-06",
+      "04-03"
+    ]
+  },
+  "04-03": {
+    "where": "列表模板",
+    "relation": "配套使用",
+    "requires": [
+      "04-01"
+    ],
+    "use": "发布测试项目后放入列表区域",
+    "verify": "最多六条项目标题，列表后的文章上下文正常",
+    "rollback": "移除项目循环",
+    "status": "语法通过",
+    "tested": false,
+    "record": "2026-12-29 · PHP 语法通过，尚未在目标站点验证功能。",
+    "title": "查询 CPT 列表",
+    "risk": "低风险",
+    "lang": "PHP",
+    "source": "snippets/04-cpt-taxonomy/04-03.php",
+    "badge": "实用",
+    "note": "CPT 查询和普通文章查询类似，关键是 post_type。",
+    "related": [
+      "04-04",
+      "04-01",
+      "04-02"
+    ]
+  },
+  "04-04": {
+    "where": "列表模板",
+    "relation": "配套使用",
+    "requires": [
+      "04-01",
+      "04-02"
+    ],
+    "use": "建立 decking 分类并读取 $decking_projects->posts",
+    "verify": "只有分配到 decking 或其子分类的项目",
+    "rollback": "移除查询和对应输出",
+    "status": "语法通过",
+    "tested": false,
+    "record": "2026-12-29 · PHP 语法通过，尚未在目标站点验证功能。",
+    "title": "按自定义分类法查询 CPT",
+    "risk": "低风险",
+    "lang": "PHP",
+    "source": "snippets/04-cpt-taxonomy/04-04.php",
+    "badge": "实用",
+    "note": "tax_query 是项目筛选、案例分类、产品属性筛选的基础。",
+    "related": [
+      "04-03",
+      "04-01",
+      "04-02",
+      "B5-02"
+    ]
+  },
+  "04-05": {
+    "where": "插件主文件",
+    "relation": "配套使用",
+    "requires": [
+      "04-01",
+      "04-02"
+    ],
+    "use": "先载入两个注册函数，再停用并重新启用测试插件",
+    "verify": "项目及分类归档可访问，普通请求不重复刷新规则",
+    "rollback": "移除生命周期钩子，停用后重新保存固定链接",
+    "status": "语法通过",
+    "tested": false,
+    "record": "2026-12-29 · PHP 语法通过，尚未在目标站点验证功能。",
+    "title": "启用/停用插件时刷新 rewrite",
+    "risk": "中风险",
+    "lang": "PHP",
+    "source": "snippets/04-cpt-taxonomy/04-05.php",
+    "badge": "维护",
+    "note": "不要每次 init 都 flush_rewrite_rules，会影响性能。",
+    "related": [
+      "04-01",
+      "04-02",
+      "04-06"
+    ]
+  },
+  "04-06": {
+    "where": "自定义功能插件",
+    "relation": "配套使用",
+    "requires": [
+      "04-01"
+    ],
+    "use": "给一个项目设置特色图，另一个留空",
+    "verify": "项目列表新增缩略图列，仅有图的行显示图片",
+    "rollback": "撤销两处列表列钩子",
+    "status": "语法通过",
+    "tested": false,
+    "record": "2026-12-29 · PHP 语法通过，尚未在目标站点验证功能。",
+    "title": "给 CPT 后台列表增加缩略图列",
+    "risk": "中风险",
+    "lang": "PHP",
+    "source": "snippets/04-cpt-taxonomy/04-06.php",
+    "badge": "后台",
+    "note": "后台列表列可以提升内容维护效率。",
+    "related": [
+      "04-01",
+      "04-02",
+      "04-05"
+    ]
+  },
+  "05-01": {
+    "where": "子主题 functions.php",
+    "relation": "独立使用",
+    "requires": [],
+    "use": "调整裁剪尺寸后上传一张足够大的新图",
+    "verify": "附件元数据包含 hero-banner 和 product-card",
+    "rollback": "撤销尺寸注册，旧缩略图不会自动删除",
+    "status": "语法通过",
+    "tested": true,
+    "record": "2026-12-29 · WordPress 6.8.3 / PHP 8.3.38 · 已抽测两种图片尺寸注册。",
+    "title": "启用特色图和自定义图片尺寸",
+    "risk": "中风险",
+    "lang": "PHP",
+    "source": "snippets/05-media-images/05-01.php",
+    "badge": "基础",
+    "note": "新增图片尺寸后，旧图通常需要重新生成缩略图。",
+    "related": [
+      "02-01",
+      "06-01",
+      "05-02",
+      "05-03"
+    ]
+  },
+  "05-02": {
+    "where": "文章循环内",
+    "relation": "配套使用",
+    "requires": [
+      "05-01"
+    ],
+    "use": "选用包含特色图的文章并调用卡片尺寸",
+    "verify": "有图时输出 product-card__image，无图时无标签",
+    "rollback": "恢复卡片的原图片输出",
+    "status": "语法通过",
+    "tested": false,
+    "record": "2026-12-29 · PHP 语法通过，尚未在目标站点验证功能。",
+    "title": "输出特色图并添加 class",
+    "risk": "低风险",
+    "lang": "PHP",
+    "source": "snippets/05-media-images/05-02.php",
+    "badge": "基础",
+    "note": "the_post_thumbnail 可以传尺寸和属性数组。",
+    "related": [
+      "05-01",
+      "05-03",
+      "05-04"
+    ]
+  },
+  "05-03": {
+    "where": "文章模板",
+    "relation": "配套使用",
+    "requires": [
+      "05-01"
+    ],
+    "use": "在主视觉区域输出当前特色图",
+    "verify": "检查 hero__image 和实际加载尺寸",
+    "rollback": "还原主视觉模板",
+    "status": "语法通过",
+    "tested": false,
+    "record": "2026-12-29 · PHP 语法通过，尚未在目标站点验证功能。",
+    "title": "用 wp_get_attachment_image 输出图片",
+    "risk": "低风险",
+    "lang": "PHP",
+    "source": "snippets/05-media-images/05-03.php",
+    "badge": "实用",
+    "note": "wp_get_attachment_image 会生成更完整的图片 HTML。",
+    "related": [
+      "05-01",
+      "05-02",
+      "05-04",
+      "B1-04"
+    ]
+  },
+  "05-04": {
+    "where": "独立图片模板部分",
+    "relation": "局部示例",
+    "requires": [],
+    "use": "空图会提前返回，请单独引入本例。先确认有特色图，在媒体库填写含引号的替代文本",
+    "verify": "检查 alt 保留完整文本且没有多余属性",
+    "rollback": "恢复图片标签及原替代文本",
+    "status": "语法通过",
+    "tested": false,
+    "record": "2026-12-29 · PHP 语法通过，尚未在目标站点验证功能。",
+    "title": "获取图片 Alt 文本",
+    "risk": "低风险",
+    "lang": "PHP",
+    "source": "snippets/05-media-images/05-04.php",
+    "badge": "SEO",
+    "note": "Alt 文本输出在属性中，要用 esc_attr。",
+    "related": [
+      "05-01",
+      "05-02",
+      "05-03"
+    ]
+  },
+  "05-05": {
+    "where": "自定义功能插件",
+    "relation": "独立使用",
+    "requires": [],
+    "use": "修改上传建议值并打开媒体库列表",
+    "verify": "只有媒体库显示提示，不会阻止上传",
+    "rollback": "移除 admin_notices 回调",
+    "status": "语法通过",
+    "tested": false,
+    "record": "2026-12-29 · PHP 语法通过，尚未在目标站点验证功能。",
+    "title": "限制上传文件大小提示",
+    "risk": "低风险",
+    "lang": "PHP",
+    "source": "snippets/05-media-images/05-05.php",
+    "badge": "后台",
+    "note": "可以在媒体库后台给维护人员加提示。",
+    "related": [
+      "05-06",
+      "14-01"
+    ]
+  },
+  "05-06": {
+    "where": "自定义功能插件",
+    "relation": "局部示例",
+    "requires": [],
+    "use": "仅在隔离环境配好 SVG 清理器后比较角色的 MIME 列表",
+    "verify": "管理员列表新增 SVG，普通用户未因该例获准",
+    "rollback": "移除过滤器并复核已上传文件",
+    "status": "语法通过",
+    "tested": false,
+    "record": "2026-12-29 · PHP 语法通过，尚未在目标站点验证功能。",
+    "title": "允许上传 SVG 示例",
+    "risk": "高风险",
+    "lang": "PHP",
+    "source": "snippets/05-media-images/05-06.php",
+    "badge": "安全",
+    "note": "只演示 MIME 白名单，不清理 SVG 内容。未部署可信的 SVG 清理机制时，不要启用此例。",
+    "related": [
+      "05-05",
+      "14-01"
+    ]
+  },
+  "05-07": {
+    "where": "author.php 或 single.php",
+    "relation": "独立使用",
+    "requires": [],
+    "use": "替换作者 ID、头像及默认图片路径",
+    "verify": "作者归档和文章详情作者一致，空简介不显示",
+    "rollback": "还原模板及原头像映射",
+    "status": "语法通过",
+    "tested": false,
+    "record": "2026-12-29 · PHP 语法通过，尚未在目标站点验证功能。",
+    "title": "作者归档与博客详情页：自定义头像和简介",
+    "risk": "低风险",
+    "lang": "PHP",
+    "source": "snippets/05-media-images/05-07.php",
+    "badge": "实用",
+    "note": "适用于 author.php 和普通文章的 single.php。根据页面类型获取作者 ID；头像与简介分别独立判断，只有有效作者 ID 时才生成头像 URL。请根据实际站点修改头像映射及路径，并上传对应图片；未指定时使用默认头像。简介为空时不输出段落。若头像不在首屏，可将 eager 改为 lazy。此代码是独立模板片段，只在对应模板位置使用。简介的 CSS 类名为 author-profile__bio，使用时检查现有样式。",
+    "related": [
+      "15-05",
+      "15-06"
+    ]
+  },
+  "06-01": {
+    "where": "子主题 functions.php",
+    "relation": "独立使用",
+    "requires": [],
+    "use": "注册三个位置并在经典主题绑定不同菜单，与 02-01 重复项合并",
+    "verify": "后台可分别选择 primary、mobile、footer",
+    "rollback": "还原菜单位置与原绑定",
+    "status": "语法通过",
+    "tested": true,
+    "record": "2026-12-29 · WordPress 6.8.3 / PHP 8.3.38 · 已抽测移动菜单位置注册。",
+    "title": "注册多个菜单位置",
+    "risk": "中风险",
+    "lang": "PHP",
+    "source": "snippets/06-menus-widgets-sidebars/06-01.php",
+    "badge": "基础",
+    "note": "菜单位置 key 不要随意修改，否则后台分配可能失效。",
+    "related": [
+      "02-01",
+      "05-01",
+      "06-02",
+      "06-03"
+    ]
+  },
+  "06-02": {
+    "where": "header.php",
+    "relation": "配套使用",
+    "requires": [
+      "06-01"
+    ],
+    "use": "为 primary 分配菜单并调用一次",
+    "verify": "输出 site-nav，解绑后不回退到页面列表",
+    "rollback": "撤销菜单调用并恢复绑定",
+    "status": "语法通过",
+    "tested": false,
+    "record": "2026-12-29 · PHP 语法通过，尚未在目标站点验证功能。",
+    "title": "输出主导航菜单",
+    "risk": "低风险",
+    "lang": "PHP",
+    "source": "snippets/06-menus-widgets-sidebars/06-02.php",
+    "badge": "基础",
+    "note": "fallback_cb=false 可以避免未设置菜单时输出默认页面列表。",
+    "related": [
+      "06-01",
+      "06-03",
+      "06-06"
+    ]
+  },
+  "06-03": {
+    "where": "子主题 functions.php",
+    "relation": "配套使用",
+    "requires": [
+      "06-02"
+    ],
+    "use": "在渲染主菜单前注册过滤器",
+    "verify": "只有 primary 菜单项新增 primary-menu__item",
+    "rollback": "移除过滤器及配套样式",
+    "status": "语法通过",
+    "tested": false,
+    "record": "2026-12-29 · PHP 语法通过，尚未在目标站点验证功能。",
+    "title": "给菜单项添加自定义 class",
+    "risk": "中风险",
+    "lang": "PHP",
+    "source": "snippets/06-menus-widgets-sidebars/06-03.php",
+    "badge": "实用",
+    "note": "过滤菜单 class 可以方便统一前端命名。",
+    "related": [
+      "06-01",
+      "06-02",
+      "06-06"
+    ]
+  },
+  "06-04": {
+    "where": "子主题 functions.php",
+    "relation": "独立使用",
+    "requires": [],
+    "use": "确认 footer-1 未占用，注册后添加小工具",
+    "verify": "后台显示页脚区域，刷新后配置保留",
+    "rollback": "先转移小工具再注销区域",
+    "status": "语法通过",
+    "tested": true,
+    "record": "2026-12-29 · WordPress 6.8.3 / PHP 8.3.38 · 已抽测页脚侧栏注册。",
+    "title": "注册页脚小工具区域",
+    "risk": "中风险",
+    "lang": "PHP",
+    "source": "snippets/06-menus-widgets-sidebars/06-04.php",
+    "badge": "基础",
+    "note": "侧边栏不仅用于 sidebar，也常用于页脚模块。",
+    "related": [
+      "06-05"
+    ]
+  },
+  "06-05": {
+    "where": "footer.php",
+    "relation": "配套使用",
+    "requires": [
+      "06-04"
+    ],
+    "use": "分别放入和移除页脚小工具",
+    "verify": "有内容时出现 footer-widgets，空时不输出",
+    "rollback": "撤销页脚调用并恢复小工具",
+    "status": "语法通过",
+    "tested": false,
+    "record": "2026-12-29 · PHP 语法通过，尚未在目标站点验证功能。",
+    "title": "模板中输出小工具区域",
+    "risk": "低风险",
+    "lang": "PHP",
+    "source": "snippets/06-menus-widgets-sidebars/06-05.php",
+    "badge": "基础",
+    "note": "输出前先判断 is_active_sidebar，避免空容器。",
+    "related": [
+      "06-04"
+    ]
+  },
+  "06-06": {
+    "where": "header.php",
+    "relation": "配套使用",
+    "requires": [
+      "06-01"
+    ],
+    "use": "给 primary 和 mobile 分配不同菜单，替换原菜单调用",
+    "verify": "首页和内页菜单不同，切换依据是页面而非屏宽",
+    "rollback": "恢复原菜单调用",
+    "status": "语法通过",
+    "tested": false,
+    "record": "2026-12-29 · PHP 语法通过，尚未在目标站点验证功能。",
+    "title": "根据页面显示不同菜单",
+    "risk": "低风险",
+    "lang": "PHP",
+    "source": "snippets/06-menus-widgets-sidebars/06-06.php",
+    "badge": "实用",
+    "note": "条件输出适合活动页、落地页或多语言/多地区站点。",
+    "related": [
+      "06-01",
+      "06-02",
+      "06-03",
+      "B5-04"
+    ]
+  },
+  "07-01": {
+    "where": "自定义功能插件",
+    "relation": "配套使用",
+    "requires": [
+      "07-03"
+    ],
+    "use": "同时载入 07-02 支持保存，再以管理员进入设置",
+    "verify": "出现 My Site Settings 且点击不报缺少回调",
+    "rollback": "先移除菜单注册，再移除渲染函数",
+    "status": "语法通过",
+    "tested": true,
+    "record": "2026-12-29 · WordPress 6.8.3 / PHP 8.3.38 · 已抽测后台菜单回调挂载。",
+    "title": "添加后台设置页",
+    "risk": "中风险",
+    "lang": "PHP",
+    "source": "snippets/07-admin-ui-settings/07-01.php",
+    "badge": "基础",
+    "note": "与 07-02、07-03 一起加载。菜单引用 07-03 中唯一的页面渲染函数。",
+    "related": [
+      "07-02",
+      "07-03",
+      "07-06",
+      "07-04"
+    ]
+  },
+  "07-02": {
+    "where": "自定义功能插件",
+    "relation": "配套使用",
+    "requires": [
+      "07-01",
+      "07-03"
+    ],
+    "use": "记录原电话，使用 mysite_settings_group 提交",
+    "verify": "刷新后 mysite_phone 已保存且移除了标签",
+    "rollback": "先还原电话，再撤销注册",
+    "status": "语法通过",
+    "tested": true,
+    "record": "2026-12-29 · WordPress 6.8.3 / PHP 8.3.38 · 已抽测电话设置项注册。",
+    "title": "注册设置项",
+    "risk": "中风险",
+    "lang": "PHP",
+    "source": "snippets/07-admin-ui-settings/07-02.php",
+    "badge": "基础",
+    "note": "保存设置时必须 sanitize。",
+    "related": [
+      "07-01",
+      "07-03",
+      "07-06",
+      "12-05"
+    ]
+  },
+  "07-03": {
+    "where": "自定义功能插件",
+    "relation": "配套使用",
+    "requires": [
+      "07-01",
+      "07-02"
+    ],
+    "use": "将函数与菜单放在同一插件，只声明一次",
+    "verify": "管理员看到电话输入框，保存再打开值一致",
+    "rollback": "移除菜单与表单并恢复旧值",
+    "status": "语法通过",
+    "tested": true,
+    "record": "2026-12-29 · WordPress 6.8.3 / PHP 8.3.38 · 已抽测管理员表单字段及设置组。",
+    "title": "设置页表单",
+    "risk": "中风险",
+    "lang": "PHP",
+    "source": "snippets/07-admin-ui-settings/07-03.php",
+    "badge": "实用",
+    "note": "配套 07-01 菜单和 07-02 字段注册，三段代码放入同一插件。",
+    "related": [
+      "07-01",
+      "07-02",
+      "07-06"
+    ]
+  },
+  "07-04": {
+    "where": "自定义功能插件",
+    "relation": "独立使用",
+    "requires": [],
+    "use": "分别用管理员及非管理账号查看后台",
+    "verify": "仅有管理权限者可见备份提醒",
+    "rollback": "删除通知回调，关闭提示仅影响当前页",
+    "status": "语法通过",
+    "tested": false,
+    "record": "2026-12-29 · PHP 语法通过，尚未在目标站点验证功能。",
+    "title": "后台提醒 Admin Notice",
+    "risk": "低风险",
+    "lang": "PHP",
+    "source": "snippets/07-admin-ui-settings/07-04.php",
+    "badge": "实用",
+    "note": "后台提示适合维护提醒，但不要过度打扰。",
+    "related": [
+      "07-05",
+      "07-01",
+      "B6-04"
+    ]
+  },
+  "07-05": {
+    "where": "自定义功能插件",
+    "relation": "独立使用",
+    "requires": [],
+    "use": "替换维护清单文案，在仪表盘勾选显示",
+    "verify": "仪表盘出现网站维护清单",
+    "rollback": "移除仪表盘注册及输出函数",
+    "status": "语法通过",
+    "tested": false,
+    "record": "2026-12-29 · PHP 语法通过，尚未在目标站点验证功能。",
+    "title": "后台 Dashboard 小组件",
+    "risk": "低风险",
+    "lang": "PHP",
+    "source": "snippets/07-admin-ui-settings/07-05.php",
+    "badge": "实用",
+    "note": "适合给维护团队写后台操作手册。",
+    "related": [
+      "07-04",
+      "07-01"
+    ]
+  },
+  "07-06": {
+    "where": "插件主文件",
+    "relation": "配套使用",
+    "requires": [
+      "07-01",
+      "07-03"
+    ],
+    "use": "创建 assets/admin.css，保持菜单别名一致",
+    "verify": "仅在目标设置页加载 CSS",
+    "rollback": "移除后台加载钩子及专用文件",
+    "status": "语法通过",
+    "tested": false,
+    "record": "2026-12-29 · PHP 语法通过，尚未在目标站点验证功能。",
+    "title": "只在设置页加载后台 CSS",
+    "risk": "中风险",
+    "lang": "PHP",
+    "source": "snippets/07-admin-ui-settings/07-06.php",
+    "badge": "性能",
+    "note": "后台资源也应按页面加载，不要全后台加载。",
+    "related": [
+      "07-01",
+      "07-02",
+      "07-03"
+    ]
+  },
+  "08-01": {
+    "where": "插件主文件",
+    "relation": "独立使用",
+    "requires": [],
+    "use": "在 plugins 下创建 my-site-toolkit 及同名 PHP 主文件，填入示例",
+    "verify": "插件列表显示 My Site Toolkit，启用无错误",
+    "rollback": "停用并移出测试插件目录",
+    "status": "语法通过",
+    "tested": false,
+    "record": "2026-12-29 · PHP 语法通过，尚未在目标站点验证功能。",
+    "title": "最小插件文件",
+    "risk": "中风险",
+    "lang": "PHP",
+    "source": "snippets/08-plugin-architecture/08-01.php",
+    "badge": "基础",
+    "note": "插件头注释决定后台插件列表显示。",
+    "related": [
+      "08-02",
+      "08-03",
+      "08-06"
+    ]
+  },
+  "08-02": {
+    "where": "本地插件工作目录",
+    "relation": "参考资料",
+    "requires": [],
+    "use": "按目录树建文件，不要把树形文字放入 PHP",
+    "verify": "主文件与 includes、assets 同级",
+    "rollback": "删除新建的空骨架，保留已有业务文件",
+    "status": "资料核对",
+    "tested": false,
+    "record": "2026-12-29 · 说明资料，已核对页面与源文件，无运行测试。",
+    "title": "推荐插件目录结构",
+    "risk": "低风险",
+    "lang": "TXT",
+    "source": "snippets/08-plugin-architecture/08-02.txt",
+    "badge": "结构",
+    "note": "目录示意图，仅供规划文件结构。",
+    "related": [
+      "08-01",
+      "08-03",
+      "08-06"
+    ]
+  },
+  "08-03": {
+    "where": "插件主文件",
+    "relation": "配套使用",
+    "requires": [
+      "08-01",
+      "08-02"
+    ],
+    "use": "先建齐 includes 下三个 PHP 文件，再加载",
+    "verify": "启用无路径报错，三个文件各载入一次",
+    "rollback": "先移除 require_once 和常量再移走子文件",
+    "status": "语法通过",
+    "tested": false,
+    "record": "2026-12-29 · PHP 语法通过，尚未在目标站点验证功能。",
+    "title": "加载 includes 文件",
+    "risk": "中风险",
+    "lang": "PHP",
+    "source": "snippets/08-plugin-architecture/08-03.php",
+    "badge": "基础",
+    "note": "定义 PATH 和 URL 常量能让文件引用更清晰。",
+    "related": [
+      "08-01",
+      "08-02",
+      "08-06"
+    ]
+  },
+  "08-04": {
+    "where": "插件主文件",
+    "relation": "配套使用",
+    "requires": [
+      "08-01"
+    ],
+    "use": "在插件顶层注册两个钩子，停用后再启用",
+    "verify": "版本选项为 1.0.0，停用不会删除该值",
+    "rollback": "移除生命周期钩子并还原版本选项",
+    "status": "语法通过",
+    "tested": false,
+    "record": "2026-12-29 · PHP 语法通过，尚未在目标站点验证功能。",
+    "title": "激活和停用 hook",
+    "risk": "中风险",
+    "lang": "PHP",
+    "source": "snippets/08-plugin-architecture/08-04.php",
+    "badge": "维护",
+    "note": "激活不是每次加载，停用也不是卸载。",
+    "related": [
+      "08-05",
+      "20-05",
+      "20-04"
+    ]
+  },
+  "08-05": {
+    "where": "插件根目录 uninstall.php",
+    "relation": "配套使用",
+    "requires": [
+      "08-04"
+    ],
+    "use": "备份版本选项并在测试站后台删除示例插件",
+    "verify": "仅 mysite_toolkit_version 被清理，停用时不清理",
+    "rollback": "重新安装插件并从备份恢复选项",
+    "status": "语法通过",
+    "tested": false,
+    "record": "2026-12-29 · PHP 语法通过，尚未在目标站点验证功能。",
+    "title": "uninstall.php 清理数据",
+    "risk": "高风险",
+    "lang": "PHP",
+    "source": "snippets/08-plugin-architecture/08-05.php",
+    "badge": "维护",
+    "note": "仅放在插件根目录的 uninstall.php。只清理本插件拥有的数据。",
+    "related": [
+      "08-04",
+      "20-05"
+    ]
+  },
+  "08-06": {
+    "where": "插件主文件",
+    "relation": "局部示例",
+    "requires": [],
+    "use": "在类方法内实现初始化和资源逻辑，仅实例化一次",
+    "verify": "检查 init 和前台资源回调各注册一次",
+    "rollback": "移除实例化及类定义",
+    "status": "语法通过",
+    "tested": false,
+    "record": "2026-12-29 · PHP 语法通过，尚未在目标站点验证功能。",
+    "title": "类封装插件入口",
+    "risk": "中风险",
+    "lang": "PHP",
+    "source": "snippets/08-plugin-architecture/08-06.php",
+    "badge": "进阶",
+    "note": "类封装适合中大型插件，能减少全局函数冲突。",
+    "related": [
+      "08-01",
+      "08-02",
+      "08-03"
+    ]
+  },
+  "09-01": {
+    "where": "自定义功能插件",
+    "relation": "独立使用",
+    "requires": [],
+    "use": "插入 [mysite_button text=\"询价\" url=\"/contact/\"]",
+    "verify": "前台显示指向联系页的询价按钮",
+    "rollback": "删除正文短代码再取消注册",
+    "status": "语法通过",
+    "tested": true,
+    "record": "2026-12-29 · WordPress 6.8.3 / PHP 8.3.38 · 已抽测按钮文案。",
+    "title": "基础短代码",
+    "risk": "低风险",
+    "lang": "PHP",
+    "source": "snippets/09-shortcodes-content/09-01.php",
+    "badge": "基础",
+    "note": "短代码回调必须 return，不建议直接 echo。",
+    "related": [
+      "09-02",
+      "09-03",
+      "09-06",
+      "09-04"
+    ]
+  },
+  "09-02": {
+    "where": "自定义功能插件",
+    "relation": "独立使用",
+    "requires": [],
+    "use": "插入 [mysite_notice type=\"warning\"]提示[/mysite_notice]",
+    "verify": "提示位于 notice-warning 容器",
+    "rollback": "替换为普通段落后移除注册",
+    "status": "语法通过",
+    "tested": true,
+    "record": "2026-12-29 · WordPress 6.8.3 / PHP 8.3.38 · 已抽测通知容器类名。",
+    "title": "包裹内容短代码",
+    "risk": "中风险",
+    "lang": "PHP",
+    "source": "snippets/09-shortcodes-content/09-02.php",
+    "badge": "基础",
+    "note": "包裹内容要处理 do_shortcode，允许内部短代码继续执行。",
+    "related": [
+      "09-01",
+      "09-03",
+      "09-06"
+    ]
+  },
+  "09-03": {
+    "where": "自定义功能插件",
+    "relation": "独立使用",
+    "requires": [],
+    "use": "插入 [mysite_contact_card] 并设置 title 和 email",
+    "verify": "标题和邮箱在指定插入位置输出一次",
+    "rollback": "先移除正文标签再删除回调",
+    "status": "语法通过",
+    "tested": true,
+    "record": "2026-12-29 · WordPress 6.8.3 / PHP 8.3.38 · 已抽测联系卡默认邮箱。",
+    "title": "用 ob_start 写复杂 HTML",
+    "risk": "低风险",
+    "lang": "PHP",
+    "source": "snippets/09-shortcodes-content/09-03.php",
+    "badge": "实用",
+    "note": "复杂 HTML 用输出缓冲更容易维护。",
+    "related": [
+      "09-01",
+      "09-02",
+      "09-06"
+    ]
+  },
+  "09-04": {
+    "where": "插件主文件",
+    "relation": "配套使用",
+    "requires": [
+      "09-03"
+    ],
+    "use": "创建 assets/contact-card.css，直接在正文使用联系卡",
+    "verify": "含短代码的页面加载样式，对照页不加载",
+    "rollback": "撤销按需加载逻辑并清缓存",
+    "status": "语法通过",
+    "tested": false,
+    "record": "2026-12-29 · PHP 语法通过，尚未在目标站点验证功能。",
+    "title": "只在有短代码的页面加载 CSS",
+    "risk": "中风险",
+    "lang": "PHP",
+    "source": "snippets/09-shortcodes-content/09-04.php",
+    "badge": "性能",
+    "note": "短代码资源最好按需加载。",
+    "related": [
+      "09-05",
+      "09-01"
+    ]
+  },
+  "09-05": {
+    "where": "自定义功能插件",
+    "relation": "独立使用",
+    "requires": [],
+    "use": "在页面加入 [mysite_latest_posts]，准备已发布文章",
+    "verify": "列表最多三篇，后续模板上下文未改变",
+    "rollback": "删除页面标签及注册函数",
+    "status": "语法通过",
+    "tested": true,
+    "record": "2026-12-29 · WordPress 6.8.3 / PHP 8.3.38 · 已抽测文章列表容器。",
+    "title": "短代码输出查询结果",
+    "risk": "低风险",
+    "lang": "PHP",
+    "source": "snippets/09-shortcodes-content/09-05.php",
+    "badge": "进阶",
+    "note": "短代码中写 WP_Query 后也要 reset。",
+    "related": [
+      "09-04",
+      "09-01"
+    ]
+  },
+  "09-06": {
+    "where": "自定义功能插件",
+    "relation": "替换前例",
+    "requires": [
+      "09-01"
+    ],
+    "use": "保留原回调函数，仅用本例替换最后的注册语句",
+    "verify": "已有同名短代码时不会被本例覆盖",
+    "rollback": "移除条件分支，确认无冲突后还原原注册",
+    "status": "语法通过",
+    "tested": false,
+    "record": "2026-12-29 · PHP 语法通过，尚未在目标站点验证功能。",
+    "title": "判断短代码是否已存在",
+    "risk": "低风险",
+    "lang": "PHP",
+    "source": "snippets/09-shortcodes-content/09-06.php",
+    "badge": "兼容",
+    "note": "避免和其他插件短代码同名覆盖。",
+    "related": [
+      "09-01",
+      "09-02",
+      "09-03"
+    ]
+  },
+  "10-01": {
+    "where": "子主题 functions.php",
+    "relation": "独立使用",
+    "requires": [],
+    "use": "创建 assets/css/editor-style.css 并加入易辨认的段落样式",
+    "verify": "编辑器预览应用样式，并可选宽幅布局",
+    "rollback": "撤销主题支持及编辑器样式",
+    "status": "语法通过",
+    "tested": false,
+    "record": "2026-12-29 · PHP 语法通过，尚未在目标站点验证功能。",
+    "title": "添加区块编辑器主题支持",
+    "risk": "中风险",
+    "lang": "PHP",
+    "source": "snippets/10-gutenberg-blocks/10-01.php",
+    "badge": "基础",
+    "note": "让编辑器体验更接近前台。",
+    "related": [
+      "02-06",
+      "10-05",
+      "10-02",
+      "10-03"
+    ]
+  },
+  "10-02": {
+    "where": "自定义功能插件",
+    "relation": "独立使用",
+    "requires": [],
+    "use": "注册后为 .is-style-outline-dark 编写配套 CSS",
+    "verify": "按钮样式列表可选择深色描边按钮",
+    "rollback": "先取消文章中该样式，再撤销注册及 CSS",
+    "status": "语法通过",
+    "tested": true,
+    "record": "2026-12-29 · WordPress 6.8.3 / PHP 8.3.38 · 已抽测按钮样式注册。",
+    "title": "注册区块样式",
+    "risk": "中风险",
+    "lang": "PHP",
+    "source": "snippets/10-gutenberg-blocks/10-02.php",
+    "badge": "实用",
+    "note": "可给核心区块增加自定义样式选项。",
+    "related": [
+      "10-01",
+      "10-03",
+      "10-04",
+      "10-06"
+    ]
+  },
+  "10-03": {
+    "where": "自定义功能插件",
+    "relation": "独立使用",
+    "requires": [],
+    "use": "在编辑器搜索并插入 Simple Hero",
+    "verify": "版式包含标题及段落，重开文章不报损坏",
+    "rollback": "撤销版式注册，已插入的区块需另行编辑",
+    "status": "语法通过",
+    "tested": true,
+    "record": "2026-12-29 · WordPress 6.8.3 / PHP 8.3.38 · 已抽测Simple Hero 注册。",
+    "title": "注册区块 Pattern",
+    "risk": "低风险",
+    "lang": "PHP",
+    "source": "snippets/10-gutenberg-blocks/10-03.php",
+    "badge": "实用",
+    "note": "Pattern 适合给编辑人员提供可复用版式。",
+    "related": [
+      "10-01",
+      "10-02",
+      "10-04",
+      "10-06"
+    ]
+  },
+  "10-04": {
+    "where": "自定义功能插件",
+    "relation": "独立使用",
+    "requires": [],
+    "use": "在副本站点调整白名单，检查按钮和分栏所需子区块",
+    "verify": "插入器隐藏未列出类型，验证嵌套编辑可用",
+    "rollback": "移除 allowed_block_types_all 过滤器",
+    "status": "语法通过",
+    "tested": true,
+    "record": "2026-12-29 · WordPress 6.8.3 / PHP 8.3.38 · 已抽测禁用、交集、子区块及站点编辑器。",
+    "title": "限制可用区块",
+    "risk": "中风险",
+    "lang": "PHP",
+    "source": "snippets/10-gutenberg-blocks/10-04.php",
+    "badge": "维护",
+    "note": "只限制普通文章编辑器。保留上游禁用和更窄的白名单，父子区块需配套。",
+    "related": [
+      "10-01",
+      "10-02",
+      "10-03",
+      "10-06"
+    ]
+  },
+  "10-05": {
+    "where": "子主题 functions.php",
+    "relation": "独立使用",
+    "requires": [],
+    "use": "创建 assets/js/editor.js，加入测试标记",
+    "verify": "区块编辑器加载该文件，前台不加载",
+    "rollback": "撤销编辑器资源钩子",
+    "status": "语法通过",
+    "tested": false,
+    "record": "2026-12-29 · PHP 语法通过，尚未在目标站点验证功能。",
+    "title": "给编辑器加载 JS",
+    "risk": "中风险",
+    "lang": "PHP",
+    "source": "snippets/10-gutenberg-blocks/10-05.php",
+    "badge": "进阶",
+    "note": "编辑器资源和前台资源要区分加载。",
+    "related": [
+      "02-06",
+      "10-01"
+    ]
+  },
+  "10-06": {
+    "where": "主题根目录 theme.json",
+    "relation": "参考资料",
+    "requires": [],
+    "use": "备份原 JSON，合并调色板和间距单位",
+    "verify": "编辑器可选 Brand 和指定单位",
+    "rollback": "恢复整个原配置并清缓存",
+    "status": "语法通过",
+    "tested": false,
+    "record": "2026-12-29 · JSON 语法通过，尚未在目标站点验证功能。",
+    "title": "theme.json 示例结构",
+    "risk": "中风险",
+    "lang": "JSON",
+    "source": "snippets/10-gutenberg-blocks/10-06.json",
+    "badge": "结构",
+    "note": "示例用于主题根目录的 theme.json。已有配置时请合并字段。",
+    "related": [
+      "10-01",
+      "10-02",
+      "10-03",
+      "10-04"
+    ]
+  },
+  "11-01": {
+    "where": "自定义功能插件",
+    "relation": "独立使用",
+    "requires": [],
+    "use": "为 mysite_elementor_ready 添加观察回调，切换 Elementor 状态",
+    "verify": "仅插件激活时进入分支",
+    "rollback": "移除测试分支并恢复插件状态",
+    "status": "语法通过",
+    "tested": false,
+    "record": "2026-12-29 · PHP 语法通过，尚未在目标站点验证功能。",
+    "title": "判断 Elementor 是否启用",
+    "risk": "低风险",
+    "lang": "PHP",
+    "source": "snippets/11-elementor-integration/11-01.php",
+    "badge": "基础",
+    "note": "is_plugin_active 需要先引入 plugin.php。",
+    "related": [
+      "11-03",
+      "11-04",
+      "11-05"
+    ]
+  },
+  "11-02": {
+    "where": "自定义功能插件",
+    "relation": "独立使用",
+    "requires": [],
+    "use": "在 Elementor 短代码组件插入 [mysite_quote_box]",
+    "verify": "前台显示 Request a Quote",
+    "rollback": "移除组件内容后取消短代码",
+    "status": "语法通过",
+    "tested": true,
+    "record": "2026-12-29 · WordPress 6.8.3 / PHP 8.3.38 · 已抽测报价短代码输出，未安装 Elementor。",
+    "title": "给 Elementor 页面使用短代码",
+    "risk": "低风险",
+    "lang": "PHP",
+    "source": "snippets/11-elementor-integration/11-02.php",
+    "badge": "实用",
+    "note": "最稳定的集成方式之一：PHP 逻辑封装成 shortcode，Elementor 页面插入。",
+    "related": [
+      "11-06",
+      "09-01"
+    ]
+  },
+  "11-03": {
+    "where": "子主题 functions.php",
+    "relation": "独立使用",
+    "requires": [],
+    "use": "启用 Elementor，准备 assets/js/elementor-enhance.js",
+    "verify": "在触发 Elementor 前台钩子的页面检查资源加载",
+    "rollback": "移除加载回调与扩展脚本",
+    "status": "语法通过",
+    "tested": false,
+    "record": "2026-12-29 · PHP 语法通过，尚未在目标站点验证功能。",
+    "title": "Elementor 前台加载额外脚本",
+    "risk": "中风险",
+    "lang": "PHP",
+    "source": "snippets/11-elementor-integration/11-03.php",
+    "badge": "实用",
+    "note": "适合只在 Elementor 前台上下文添加增强脚本。",
+    "related": [
+      "11-01",
+      "11-04",
+      "11-05"
+    ]
+  },
+  "11-04": {
+    "where": "子主题 functions.php",
+    "relation": "独立使用",
+    "requires": [],
+    "use": "在启用 Elementor 的站点比较详情与归档页",
+    "verify": "详情页 body 含 has-elementor-support，该标记不判定具体编辑方式",
+    "rollback": "移除过滤器与依赖该类的样式",
+    "status": "语法通过",
+    "tested": false,
+    "record": "2026-12-29 · PHP 语法通过，尚未在目标站点验证功能。",
+    "title": "在 body class 中标记 Elementor 页面",
+    "risk": "低风险",
+    "lang": "PHP",
+    "source": "snippets/11-elementor-integration/11-04.php",
+    "badge": "实用",
+    "note": "可以给 Elementor 相关页面加样式标记。",
+    "related": [
+      "11-01",
+      "11-03",
+      "11-05"
+    ]
+  },
+  "11-05": {
+    "where": "子主题 functions.php",
+    "relation": "独立使用",
+    "requires": [],
+    "use": "配置 assets/js/slider.js，比较指定 Elementor 模板和普通页",
+    "verify": "elementor_header_footer 模板跳过轮播脚本",
+    "rollback": "移除条件加载并恢复原轮播逻辑",
+    "status": "语法通过",
+    "tested": false,
+    "record": "2026-12-29 · PHP 语法通过，尚未在目标站点验证功能。",
+    "title": "避免 Elementor 页面重复加载主题模块",
+    "risk": "中风险",
+    "lang": "PHP",
+    "source": "snippets/11-elementor-integration/11-05.php",
+    "badge": "性能",
+    "note": "减少 Elementor 页面中不必要的主题脚本。",
+    "related": [
+      "03-04",
+      "03-05",
+      "03-06",
+      "11-01"
+    ]
+  },
+  "11-06": {
+    "where": "自定义功能插件",
+    "relation": "独立使用",
+    "requires": [],
+    "use": "配置 mysite_phone，插入 [mysite_phone]",
+    "verify": "显示电话，tel 链接去掉空格和括号",
+    "rollback": "移除短代码并还原原电话",
+    "status": "语法通过",
+    "tested": true,
+    "record": "2026-12-29 · WordPress 6.8.3 / PHP 8.3.38 · 已抽测电话短代码输出，未安装 Elementor。",
+    "title": "Elementor 中输出动态联系信息",
+    "risk": "低风险",
+    "lang": "PHP",
+    "source": "snippets/11-elementor-integration/11-06.php",
+    "badge": "实用",
+    "note": "后台设置 + shortcode 是让 Elementor 内容动态化的实用组合。",
+    "related": [
+      "11-02",
+      "09-01",
+      "B4-04"
+    ]
+  },
+  "12-01": {
+    "where": "子主题 functions.php",
+    "relation": "独立使用",
+    "requires": [],
+    "use": "经典主题打开定制器站点身份，修改页脚文字并发布",
+    "verify": "重开定制器仍显示新值",
+    "rollback": "先恢复原值再删除设置与控件",
+    "status": "语法通过",
+    "tested": false,
+    "record": "2026-12-29 · PHP 语法通过，尚未在目标站点验证功能。",
+    "title": "添加 Customizer 文本设置",
+    "risk": "中风险",
+    "lang": "PHP",
+    "source": "snippets/12-customizer-settings-api/12-01.php",
+    "badge": "基础",
+    "note": "Customizer 适合主题外观相关设置。",
+    "related": [
+      "12-02",
+      "12-03",
+      "12-04"
+    ]
+  },
+  "12-02": {
+    "where": "footer.php",
+    "relation": "配套使用",
+    "requires": [
+      "12-01"
+    ],
+    "use": "将输出放在版权区域，发布定制器修改",
+    "verify": "前台版权文字同步更新，未设置时使用默认值",
+    "rollback": "还原页脚模板",
+    "status": "语法通过",
+    "tested": false,
+    "record": "2026-12-29 · PHP 语法通过，尚未在目标站点验证功能。",
+    "title": "前台输出 theme_mod",
+    "risk": "低风险",
+    "lang": "PHP",
+    "source": "snippets/12-customizer-settings-api/12-02.php",
+    "badge": "基础",
+    "note": "前台输出必须 escape。",
+    "related": [
+      "12-01",
+      "12-03",
+      "12-04"
+    ]
+  },
+  "12-03": {
+    "where": "子主题 functions.php",
+    "relation": "独立使用",
+    "requires": [],
+    "use": "确认定制器有 colors 区域，选择品牌色后发布",
+    "verify": "重新打开后仍为所选十六进制色值",
+    "rollback": "还原品牌色再移除控件",
+    "status": "语法通过",
+    "tested": false,
+    "record": "2026-12-29 · PHP 语法通过，尚未在目标站点验证功能。",
+    "title": "添加颜色设置",
+    "risk": "中风险",
+    "lang": "PHP",
+    "source": "snippets/12-customizer-settings-api/12-03.php",
+    "badge": "实用",
+    "note": "颜色值使用 sanitize_hex_color 更合适。",
+    "related": [
+      "12-01",
+      "12-02",
+      "12-04"
+    ]
+  },
+  "12-04": {
+    "where": "子主题 functions.php",
+    "relation": "配套使用",
+    "requires": [
+      "12-03"
+    ],
+    "use": "在样式中引用 var(--brand-color) 并更改品牌色",
+    "verify": "检查根元素计算样式和实际应用颜色",
+    "rollback": "先恢复引用该变量的 CSS 再删除输出钩子",
+    "status": "语法通过",
+    "tested": false,
+    "record": "2026-12-29 · PHP 语法通过，尚未在目标站点验证功能。",
+    "title": "输出动态 CSS",
+    "risk": "中风险",
+    "lang": "PHP",
+    "source": "snippets/12-customizer-settings-api/12-04.php",
+    "badge": "实用",
+    "note": "输出 CSS 时也要确保值经过合适清理。",
+    "related": [
+      "12-01",
+      "12-02",
+      "12-03"
+    ]
+  },
+  "12-05": {
+    "where": "自定义功能插件",
+    "relation": "局部示例",
+    "requires": [],
+    "use": "另建使用 mysite_options 分组的设置表单，勿与 07-02 重复注册",
+    "verify": "保存后 mysite_phone 为清理后的文本",
+    "rollback": "还原共享选项并删除对应分组注册",
+    "status": "语法通过",
+    "tested": false,
+    "record": "2026-12-29 · PHP 语法通过，尚未在目标站点验证功能。",
+    "title": "Settings API 保存 option",
+    "risk": "中风险",
+    "lang": "PHP",
+    "source": "snippets/12-customizer-settings-api/12-05.php",
+    "badge": "进阶",
+    "note": "option 更适合插件或功能设置；theme_mod 更偏主题外观。",
+    "related": [
+      "12-06",
+      "07-02"
+    ]
+  },
+  "12-06": {
+    "where": "联系区模板",
+    "relation": "独立使用",
+    "requires": [],
+    "use": "在设置页填写 mysite_phone，再测试空值",
+    "verify": "有值时显示电话链接，空值时不输出",
+    "rollback": "移除模板片段并恢复选项",
+    "status": "语法通过",
+    "tested": false,
+    "record": "2026-12-29 · PHP 语法通过，尚未在目标站点验证功能。",
+    "title": "读取 option 并输出",
+    "risk": "低风险",
+    "lang": "PHP",
+    "source": "snippets/12-customizer-settings-api/12-06.php",
+    "badge": "基础",
+    "note": "电话链接 href 和显示文本要分别处理。",
+    "related": [
+      "12-05",
+      "07-02"
+    ]
+  },
+  "13-01": {
+    "where": "联系页模板",
+    "relation": "配套使用",
+    "requires": [
+      "13-02",
+      "13-04"
+    ],
+    "use": "建立 thank-you 页面，在 HTML 区插入表单，排除页面缓存",
+    "verify": "登录和访客均能提交有效留言，成功后跳转",
+    "rollback": "先撤表单入口，再移除处理器",
+    "status": "语法通过",
+    "tested": false,
+    "record": "2026-12-29 · PHP 语法通过，尚未在目标站点验证功能。",
+    "title": "表单 HTML：nonce 和 action",
+    "risk": "中风险",
+    "lang": "PHP",
+    "source": "snippets/13-forms-email-ajax/13-01.php",
+    "badge": "基础",
+    "note": "放在页面模板的 HTML 区域，与 13-02 和 13-04 配套。先创建路径为 /thank-you/ 的页面，并排除表单页缓存。",
+    "related": [
+      "13-02",
+      "13-04",
+      "13-06",
+      "13-03",
+      "B2-01"
+    ]
+  },
+  "13-02": {
+    "where": "自定义功能插件",
+    "relation": "配套使用",
+    "requires": [
+      "13-01",
+      "13-04"
+    ],
+    "use": "同时启用存储函数，测试有效、缺字段和无效邮箱三种提交",
+    "verify": "有效询盘保存后跳转，错误输入返回 400，校验失败返回 403",
+    "rollback": "停止接收后撤销两个提交钩子，核查待跟进记录",
+    "status": "语法通过",
+    "tested": true,
+    "record": "2026-12-29 · WordPress 6.8.3 / PHP 8.3.38 · 已抽测请求校验、异常输入和两种模拟发信结果。",
+    "title": "处理 admin-post 表单",
+    "risk": "中风险",
+    "lang": "PHP",
+    "source": "snippets/13-forms-email-ajax/13-02.php",
+    "badge": "基础",
+    "note": "只有保存成功才通知。失败时触发 mysite_notification_failed，后台按通知状态跟进。",
+    "related": [
+      "13-01",
+      "13-04",
+      "13-06",
+      "13-05",
+      "B4-03"
+    ]
+  },
+  "13-03": {
+    "where": "自定义功能插件",
+    "relation": "配套使用",
+    "requires": [
+      "02-05"
+    ],
+    "use": "向 ajaxUrl 发送 action=mysite_contact、name 和 nonce，勿直接使用 16-02 的动作名",
+    "verify": "有效姓名收到 JSON 致谢，空值返回错误，不发送邮件",
+    "rollback": "删除前端请求与两类 AJAX 钩子",
+    "status": "语法通过",
+    "tested": false,
+    "record": "2026-12-29 · PHP 语法通过，尚未在目标站点验证功能。",
+    "title": "AJAX 表单校验与回显",
+    "risk": "中风险",
+    "lang": "PHP",
+    "source": "snippets/13-forms-email-ajax/13-03.php",
+    "badge": "进阶",
+    "note": "独立的 AJAX 姓名回显示例，不发送邮件、不保存数据。请求参数依赖 <a href=\"02-theme-setup-assets.html#case-02-05\">02-05</a>，渲染返回文本请使用 textContent。",
+    "related": [
+      "02-05",
+      "16-01",
+      "16-02",
+      "13-01"
+    ]
+  },
+  "13-04": {
+    "where": "自定义功能插件",
+    "relation": "配套使用",
+    "requires": [
+      "13-02"
+    ],
+    "use": "启用后提交测试表单，模拟邮件返回失败",
+    "verify": "邮箱、留言和通知状态写入后才受理，字段缺失时尝试删除新记录，删除失败触发 mysite_incomplete_submission",
+    "rollback": "先按留存策略导出或清除测试询盘，再撤销注册",
+    "status": "语法通过",
+    "tested": true,
+    "record": "2026-12-29 · WordPress 6.8.3 / PHP 8.3.38 · 已抽测私有记录、邮箱存储及访客读取权限。",
+    "title": "保存提交记录为 CPT",
+    "risk": "中风险",
+    "lang": "PHP",
+    "source": "snippets/13-forms-email-ajax/13-04.php",
+    "badge": "进阶",
+    "note": "与 13-02 一起加载。后台仅管理员可查看，记录包含个人信息，请限制留存期限并按需删除。",
+    "related": [
+      "13-01",
+      "13-02",
+      "13-06"
+    ]
+  },
+  "13-05": {
+    "where": "邮件处理回调",
+    "relation": "局部示例",
+    "requires": [],
+    "use": "加载函数，用拦截器测试传入收件人和纯文本",
+    "verify": "本次邮件格式为 HTML，其他邮件类型不变",
+    "rollback": "移除函数和调用，恢复原发信逻辑",
+    "status": "语法通过",
+    "tested": true,
+    "record": "2026-12-29 · WordPress 6.8.3 / PHP 8.3.38 · 已抽测无效收件人和模拟发信。",
+    "title": "设置 HTML 邮件内容类型",
+    "risk": "中风险",
+    "lang": "PHP",
+    "source": "snippets/13-forms-email-ajax/13-05.php",
+    "badge": "邮件",
+    "note": "在已验证的提交回调中调用，使用站点配置的收件人。仅本次发送使用 HTML，返回 false 时提示管理员核查。",
+    "related": [
+      "13-06",
+      "13-02"
+    ]
+  },
+  "13-06": {
+    "where": "邮件处理回调",
+    "relation": "局部示例",
+    "requires": [],
+    "use": "传入测试回复地址与留言，拦截实际发送",
+    "verify": "邮件头含 Reply-To，无效地址返回 false",
+    "rollback": "移除调用并恢复原邮件头",
+    "status": "语法通过",
+    "tested": true,
+    "record": "2026-12-29 · WordPress 6.8.3 / PHP 8.3.38 · 已抽测无效回复地址和模拟发信。",
+    "title": "邮件头 Reply-To",
+    "risk": "中风险",
+    "lang": "PHP",
+    "source": "snippets/13-forms-email-ajax/13-06.php",
+    "badge": "邮件",
+    "note": "在已验证的回调中传入客户邮箱和纯文本留言。检查返回值，发送失败时保留询盘记录供跟进。",
+    "related": [
+      "13-01",
+      "13-02",
+      "13-04",
+      "13-05"
+    ]
+  },
+  "14-01": {
+    "where": "后台敏感操作回调",
+    "relation": "局部示例",
+    "requires": [],
+    "use": "在读写操作前检查 manage_options",
+    "verify": "非管理员被拒绝，授权用户继续",
+    "rollback": "还原原授权逻辑，未替换前先关闭入口",
+    "status": "语法通过",
+    "tested": false,
+    "record": "2026-12-29 · PHP 语法通过，尚未在目标站点验证功能。",
+    "title": "权限检查",
+    "risk": "中风险",
+    "lang": "PHP",
+    "source": "snippets/14-security-permissions/14-01.php",
+    "badge": "基础",
+    "note": "仅放在需要管理员权限的操作回调内。不要在全局作用域拦截所有请求。",
+    "related": [
+      "05-05",
+      "05-06",
+      "14-02",
+      "14-07"
+    ]
+  },
+  "14-02": {
+    "where": "自定义功能插件",
+    "relation": "局部示例",
+    "requires": [],
+    "use": "渲染时输出 nonce 字段，处理时在写入前调用校验函数",
+    "verify": "合法管理员提交通过，缺少字段时拒绝",
+    "rollback": "同时恢复表单字段和原校验逻辑",
+    "status": "语法通过",
+    "tested": false,
+    "record": "2026-12-29 · PHP 语法通过，尚未在目标站点验证功能。",
+    "title": "创建和验证 nonce",
+    "risk": "中风险",
+    "lang": "PHP",
+    "source": "snippets/14-security-permissions/14-02.php",
+    "badge": "基础",
+    "note": "表单渲染时调用第一个函数，提交处理时调用第二个函数。Nonce 不能替代权限判断。",
+    "related": [
+      "13-03",
+      "13-01",
+      "14-01",
+      "14-07",
+      "B1-02"
+    ]
+  },
+  "14-03": {
+    "where": "后台提交处理函数",
+    "relation": "配套使用",
+    "requires": [
+      "14-02"
+    ],
+    "use": "渲染时调用 mysite_action_nonce_field()，处理时先验证权限和请求，再为四类字段传入测试数据",
+    "verify": "姓名去除标签，留言保留换行，空字段不警告",
+    "rollback": "还原原字段处理，撤销测试数据",
+    "status": "语法通过",
+    "tested": false,
+    "record": "2026-12-29 · PHP 语法通过，尚未在目标站点验证功能。",
+    "title": "sanitize 输入",
+    "risk": "中风险",
+    "lang": "PHP",
+    "source": "snippets/14-security-permissions/14-03.php",
+    "badge": "基础",
+    "note": "此例自带后台权限及请求校验，配合 14-02 的表单字段使用。清理后还要验证字段是否满足业务要求。",
+    "related": [
+      "14-04",
+      "14-05",
+      "14-06",
+      "B2-02"
+    ]
+  },
+  "14-04": {
+    "where": "模板输出点",
+    "relation": "配套使用",
+    "requires": [
+      "14-03"
+    ],
+    "use": "准备已清理变量和 $allowed_html_content，按输出上下文选用",
+    "verify": "文本与属性中的引号显示正常，允许的 HTML 保留",
+    "rollback": "恢复原安全输出，保留转义",
+    "status": "语法通过",
+    "tested": false,
+    "record": "2026-12-29 · PHP 语法通过，尚未在目标站点验证功能。",
+    "title": "escape 输出",
+    "risk": "低风险",
+    "lang": "PHP",
+    "source": "snippets/14-security-permissions/14-04.php",
+    "badge": "基础",
+    "note": "放在模板输出位置，先准备 14-03 的变量与允许显示的 HTML 内容。",
+    "related": [
+      "14-03",
+      "14-05",
+      "14-06"
+    ]
+  },
+  "14-05": {
+    "where": "查询参数回调",
+    "relation": "局部示例",
+    "requires": [],
+    "use": "传入 title 和不在列表内的排序名，使用校验结果构造查询",
+    "verify": "合法值保留，未知值回退到 date",
+    "rollback": "恢复固定排序并移除外部参数入口",
+    "status": "语法通过",
+    "tested": false,
+    "record": "2026-12-29 · PHP 语法通过，尚未在目标站点验证功能。",
+    "title": "验证白名单参数",
+    "risk": "低风险",
+    "lang": "PHP",
+    "source": "snippets/14-security-permissions/14-05.php",
+    "badge": "实用",
+    "note": "验证比清理更具体。白名单是很常用的安全方式。",
+    "related": [
+      "14-03",
+      "14-04",
+      "14-06",
+      "B4-02"
+    ]
+  },
+  "14-06": {
+    "where": "授权后台查询回调",
+    "relation": "局部示例",
+    "requires": [],
+    "use": "替换为测试账户邮箱，限定读取所需字段",
+    "verify": "匹配时取得用户 ID，未找到返回 0，不输出查询或用户数据",
+    "rollback": "移除查询和临时调试输出",
+    "status": "语法通过",
+    "tested": false,
+    "record": "2026-12-29 · PHP 语法通过，尚未在目标站点验证功能。",
+    "title": "按邮箱查用户与 prepare 占位符",
+    "risk": "中风险",
+    "lang": "PHP",
+    "source": "snippets/14-security-permissions/14-06.php",
+    "badge": "进阶",
+    "note": "业务读取使用 get_user_by。下方 prepare 只构建教学 SQL，不执行。",
+    "related": [
+      "14-03",
+      "14-04",
+      "14-05"
+    ]
+  },
+  "14-07": {
+    "where": "自定义功能插件",
+    "relation": "局部示例",
+    "requires": [],
+    "use": "使用测试文章，在后台构建携带对应 nonce 和 item_id 的 POST 表单",
+    "verify": "授权提交后文章进入回收站，无权限时保持原状",
+    "rollback": "从回收站恢复文章并移除操作入口",
+    "status": "语法通过",
+    "tested": false,
+    "record": "2026-12-29 · PHP 语法通过，尚未在目标站点验证功能。",
+    "title": "将文章移至回收站",
+    "risk": "高风险",
+    "lang": "PHP",
+    "source": "snippets/14-security-permissions/14-07.php",
+    "badge": "实用",
+    "note": "从后台表单 POST 至 admin-post.php。字段为 action=mysite_trash 和 item_id，渲染时调用 wp_nonce_field( 'mysite_trash_' . $id )。仅适用于普通文章，关闭回收站时拒绝操作。",
+    "related": [
+      "14-01",
+      "14-02"
+    ]
+  },
+  "15-01": {
+    "where": "插件主文件",
+    "relation": "独立使用",
+    "requires": [],
+    "use": "确认没有同名角色，启用插件后分配给测试账户",
+    "verify": "Sales Manager 可上传和编辑文章，不具有站点管理权限",
+    "rollback": "先重分配用户，再移除新增角色，停用不会自动撤销",
+    "status": "语法通过",
+    "tested": false,
+    "record": "2026-12-29 · PHP 语法通过，尚未在目标站点验证功能。",
+    "title": "创建自定义角色",
+    "risk": "高风险",
+    "lang": "PHP",
+    "source": "snippets/15-users-roles-capabilities/15-01.php",
+    "badge": "基础",
+    "note": "角色创建适合放插件激活时，避免每次加载重复执行。",
+    "related": [
+      "15-02",
+      "15-03",
+      "15-04"
+    ]
+  },
+  "15-02": {
+    "where": "插件激活回调",
+    "relation": "局部示例",
+    "requires": [],
+    "use": "记录 editor 原能力，仅在隔离站显式调用一次授权函数",
+    "verify": "重新读取角色确认 manage_woocommerce 能力状态",
+    "rollback": "先比对原权限，仅在本次新增时调用编辑角色的 remove_cap 移除该能力。",
+    "status": "语法通过",
+    "tested": false,
+    "record": "2026-12-29 · PHP 语法通过，尚未在目标站点验证功能。",
+    "title": "给角色添加能力",
+    "risk": "高风险",
+    "lang": "PHP",
+    "source": "snippets/15-users-roles-capabilities/15-02.php",
+    "badge": "实用",
+    "note": "给全部编辑授予 manage_woocommerce 会扩大商店管理权限，停用代码后授权仍保留。仅限隔离演示。",
+    "related": [
+      "15-01",
+      "15-03",
+      "15-04"
+    ]
+  },
+  "15-03": {
+    "where": "后台模板",
+    "relation": "局部示例",
+    "requires": [],
+    "use": "以不同角色打开同一页面，实际操作仍需独立授权",
+    "verify": "两段文案分别取决于编辑和设置权限",
+    "rollback": "撤销演示输出",
+    "status": "语法通过",
+    "tested": false,
+    "record": "2026-12-29 · PHP 语法通过，尚未在目标站点验证功能。",
+    "title": "检查用户能力",
+    "risk": "低风险",
+    "lang": "PHP",
+    "source": "snippets/15-users-roles-capabilities/15-03.php",
+    "badge": "基础",
+    "note": "不要只判断角色名，优先判断 capability。",
+    "related": [
+      "15-01",
+      "15-02",
+      "15-04",
+      "20-08"
+    ]
+  },
+  "15-04": {
+    "where": "自定义功能插件",
+    "relation": "独立使用",
+    "requires": [],
+    "use": "保留管理员恢复通道，用订阅者访问后台和前台表单",
+    "verify": "订阅者从后台跳至首页，AJAX 与 admin-post 不被此例拦截",
+    "rollback": "停用该回调并复查后台访问",
+    "status": "语法通过",
+    "tested": false,
+    "record": "2026-12-29 · PHP 语法通过，尚未在目标站点验证功能。",
+    "title": "限制无文章编辑权限的用户进入后台",
+    "risk": "高风险",
+    "lang": "PHP",
+    "source": "snippets/15-users-roles-capabilities/15-04.php",
+    "badge": "实用",
+    "note": "放行 AJAX 和 admin-post.php，避免阻断登录用户提交前台表单。按需为个人资料页添加例外。",
+    "related": [
+      "15-01",
+      "15-02",
+      "15-03"
+    ]
+  },
+  "15-05": {
+    "where": "自定义功能插件",
+    "relation": "配套使用",
+    "requires": [
+      "15-06"
+    ],
+    "use": "在个人资料与编辑用户页填写测试部门",
+    "verify": "字段可见，重新加载后显示已存部门",
+    "rollback": "还原字段值再移除显示钩子",
+    "status": "语法通过",
+    "tested": true,
+    "record": "2026-12-29 · WordPress 6.8.3 / PHP 8.3.38 · 已抽测用户资料表单校验字段。",
+    "title": "添加用户资料字段",
+    "risk": "中风险",
+    "lang": "PHP",
+    "source": "snippets/15-users-roles-capabilities/15-05.php",
+    "badge": "进阶",
+    "note": "用户字段显示和保存需要分别写。",
+    "related": [
+      "05-07",
+      "15-06"
+    ]
+  },
+  "15-06": {
+    "where": "自定义功能插件",
+    "relation": "配套使用",
+    "requires": [
+      "15-05"
+    ],
+    "use": "通过核心用户资料表单保存，保留原生校验和自定义 nonce",
+    "verify": "可编辑该用户时更新 department，否则不更新",
+    "rollback": "恢复原用户元数据并移除保存钩子",
+    "status": "语法通过",
+    "tested": true,
+    "record": "2026-12-29 · WordPress 6.8.3 / PHP 8.3.38 · 已抽测缺少校验字段时拒绝，合法请求更新部门。",
+    "title": "保存用户资料字段",
+    "risk": "中风险",
+    "lang": "PHP",
+    "source": "snippets/15-users-roles-capabilities/15-06.php",
+    "badge": "进阶",
+    "note": "保存用户字段时必须检查 edit_user 权限。",
+    "related": [
+      "05-07",
+      "15-05"
+    ]
+  },
+  "16-01": {
+    "where": "自定义功能插件",
+    "relation": "配套使用",
+    "requires": [
+      "02-05",
+      "16-02"
+    ],
+    "use": "分别以登录和访客身份触发前端请求",
+    "verify": "合法 nonce 返回成功 JSON，无效值被拒绝",
+    "rollback": "移除前端请求，再取消两个 AJAX 钩子",
+    "status": "语法通过",
+    "tested": false,
+    "record": "2026-12-29 · PHP 语法通过，尚未在目标站点验证功能。",
+    "title": "admin-ajax 基础回调",
+    "risk": "中风险",
+    "lang": "PHP",
+    "source": "snippets/16-rest-api-ajax/16-01.php",
+    "badge": "基础",
+    "note": "先加载 <a href=\"02-theme-setup-assets.html#case-02-05\">02-05</a>，再配合 16-02 测试访客和登录状态。",
+    "related": [
+      "02-05",
+      "16-02",
+      "13-03"
+    ]
+  },
+  "16-02": {
+    "where": "子主题 assets/js/ajax.js",
+    "relation": "配套使用",
+    "requires": [
+      "02-05",
+      "16-01"
+    ],
+    "use": "将本例保存为独立脚本，查看网络与控制台",
+    "verify": "POST 动作为 mysite_get_message，返回 Hello 消息",
+    "rollback": "还原原脚本并清浏览器缓存",
+    "status": "语法通过",
+    "tested": false,
+    "record": "2026-12-29 · JavaScript 语法通过，尚未在目标站点验证功能。",
+    "title": "前端 fetch 请求 admin-ajax",
+    "risk": "中风险",
+    "lang": "JavaScript",
+    "source": "snippets/16-rest-api-ajax/16-02.js",
+    "badge": "前端",
+    "note": "依赖 <a href=\"02-theme-setup-assets.html#case-02-05\">02-05</a> 和 16-01。保存为子主题 assets/js/ajax.js，查看浏览器控制台。",
+    "related": [
+      "02-05",
+      "16-01",
+      "13-03"
+    ]
+  },
+  "16-03": {
+    "where": "自定义功能插件",
+    "relation": "独立使用",
+    "requires": [],
+    "use": "加载后请求 mysite/v1/products 的 REST 地址",
+    "verify": "访客 GET 返回 items 数组及 Product 01",
+    "rollback": "移除路由回调与前端调用",
+    "status": "语法通过",
+    "tested": true,
+    "record": "2026-12-29 · WordPress 6.8.3 / PHP 8.3.38 · 已抽测产品 GET 路由响应。",
+    "title": "注册 REST API 路由",
+    "risk": "中风险",
+    "lang": "PHP",
+    "source": "snippets/16-rest-api-ajax/16-03.php",
+    "badge": "进阶",
+    "note": "公开 GET 接口可以 permission_callback 为 __return_true。",
+    "related": [
+      "16-06",
+      "16-04"
+    ]
+  },
+  "16-04": {
+    "where": "自定义功能插件",
+    "relation": "配套使用",
+    "requires": [
+      "16-05"
+    ],
+    "use": "使用管理员登录态和有效 REST nonce 提交 phone，并做访客对照",
+    "verify": "管理员可更新，访客被拒且原选项不变",
+    "rollback": "关闭路由并还原原电话",
+    "status": "语法通过",
+    "tested": true,
+    "record": "2026-12-29 · WordPress 6.8.3 / PHP 8.3.38 · 已抽测访客拒绝与管理员写入。",
+    "title": "REST 权限控制",
+    "risk": "高风险",
+    "lang": "PHP",
+    "source": "snippets/16-rest-api-ajax/16-04.php",
+    "badge": "安全",
+    "note": "与 16-05 一起加载。使用登录 Cookie 验证时还需发送有效的 X-WP-Nonce（wp_rest）。",
+    "related": [
+      "16-03",
+      "16-06",
+      "16-05",
+      "14-01"
+    ]
+  },
+  "16-05": {
+    "where": "自定义功能插件",
+    "relation": "配套使用",
+    "requires": [
+      "16-04"
+    ],
+    "use": "记录原值，提交含字母、合法号码和相同号码",
+    "verify": "非法输入返回 400，重复提交同一合法值仍成功",
+    "rollback": "先撤销路由再恢复选项并移除回调",
+    "status": "语法通过",
+    "tested": true,
+    "record": "2026-12-29 · WordPress 6.8.3 / PHP 8.3.38 · 已抽测非法号码拒绝及相同号码重复保存。",
+    "title": "REST 参数清理",
+    "risk": "高风险",
+    "lang": "PHP",
+    "source": "snippets/16-rest-api-ajax/16-05.php",
+    "badge": "安全",
+    "note": "配套 16-04。仅当输入有效且持久化结果与预期一致时报告成功。",
+    "related": [
+      "16-04",
+      "14-01"
+    ]
+  },
+  "16-06": {
+    "where": "前台独立 JS 文件",
+    "relation": "配套使用",
+    "requires": [
+      "16-03"
+    ],
+    "use": "在 REST 发现链接加载后执行，确认站点输出根地址",
+    "verify": "控制台列出产品，失败时显示错误",
+    "rollback": "停止加载该脚本并清缓存",
+    "status": "语法通过",
+    "tested": false,
+    "record": "2026-12-29 · JavaScript 语法通过，尚未在目标站点验证功能。",
+    "title": "前端请求 REST API",
+    "risk": "低风险",
+    "lang": "JavaScript",
+    "source": "snippets/16-rest-api-ajax/16-06.js",
+    "badge": "前端",
+    "note": "配合 16-03，在页面加载后运行。若主题未输出 REST 发现链接，使用后端 rest_url() 传入完整地址。",
+    "related": [
+      "16-03",
+      "16-04"
+    ]
+  },
+  "17-01": {
+    "where": "自定义功能插件",
+    "relation": "独立使用",
+    "requires": [],
+    "use": "确认 SEO 插件未输出同类标签，为文章填写摘要",
+    "verify": "查看详情页源码，只有一条 description 且无标签残留",
+    "rollback": "移除钩子并恢复原 SEO 设置",
+    "status": "语法通过",
+    "tested": false,
+    "record": "2026-12-29 · PHP 语法通过，尚未在目标站点验证功能。",
+    "title": "页面 meta description",
+    "risk": "中风险",
+    "lang": "PHP",
+    "source": "snippets/17-seo-schema-head/17-01.php",
+    "badge": "基础",
+    "note": "如果使用 SEO 插件，要避免重复输出。",
+    "related": [
+      "17-02",
+      "17-03",
+      "17-05"
+    ]
+  },
+  "17-02": {
+    "where": "自定义功能插件",
+    "relation": "替代方案",
+    "requires": [],
+    "use": "先检查核心和 SEO 插件，已有正确 canonical 则跳过本例",
+    "verify": "详情页仅有一条规范链接，地址指向预期页面",
+    "rollback": "移除本例并恢复原 canonical 输出方",
+    "status": "语法通过",
+    "tested": false,
+    "record": "2026-12-29 · PHP 语法通过，尚未在目标站点验证功能。",
+    "title": "Canonical URL",
+    "risk": "中风险",
+    "lang": "PHP",
+    "source": "snippets/17-seo-schema-head/17-02.php",
+    "badge": "SEO",
+    "note": "SEO 插件通常会处理 canonical，不要重复。",
+    "related": [
+      "17-01",
+      "17-03",
+      "17-05",
+      "B3-01"
+    ]
+  },
+  "17-03": {
+    "where": "自定义功能插件",
+    "relation": "独立使用",
+    "requires": [],
+    "use": "检查现有社交元数据，分别访问详情页和归档",
+    "verify": "详情页 og:title 与 og:url 各一份，归档不新增",
+    "rollback": "移除输出并清页面缓存",
+    "status": "语法通过",
+    "tested": false,
+    "record": "2026-12-29 · PHP 语法通过，尚未在目标站点验证功能。",
+    "title": "Open Graph 基础信息",
+    "risk": "中风险",
+    "lang": "PHP",
+    "source": "snippets/17-seo-schema-head/17-03.php",
+    "badge": "SEO",
+    "note": "社交分享信息可用 OG 标签控制。",
+    "related": [
+      "17-01",
+      "17-02",
+      "17-05",
+      "17-04",
+      "B3-03"
+    ]
+  },
+  "17-04": {
+    "where": "自定义功能插件",
+    "relation": "独立使用",
+    "requires": [],
+    "use": "确认站点名称及首页 URL，避免与已有组织实体重复",
+    "verify": "解析 JSON-LD，类型为 Organization，名称与 URL 正确",
+    "rollback": "撤销该钩子并清缓存",
+    "status": "语法通过",
+    "tested": true,
+    "record": "2026-12-29 · WordPress 6.8.3 / PHP 8.3.38 · 已抽测输出 JSON 可解析且类型为 Organization。",
+    "title": "JSON-LD Organization 示例",
+    "risk": "中风险",
+    "lang": "PHP",
+    "source": "snippets/17-seo-schema-head/17-04.php",
+    "badge": "Schema",
+    "note": "JSON-LD 建议用 wp_json_encode 生成。",
+    "related": [
+      "17-06",
+      "17-03",
+      "B3-02"
+    ]
+  },
+  "17-05": {
+    "where": "自定义功能插件",
+    "relation": "独立使用",
+    "requires": [],
+    "use": "启用主题标题支持并替换首页标语",
+    "verify": "首页文档标题包含新标语，内页不受影响",
+    "rollback": "撤销过滤器并恢复原标语",
+    "status": "语法通过",
+    "tested": false,
+    "record": "2026-12-29 · PHP 语法通过，尚未在目标站点验证功能。",
+    "title": "修改文档标题 parts",
+    "risk": "中风险",
+    "lang": "PHP",
+    "source": "snippets/17-seo-schema-head/17-05.php",
+    "badge": "SEO",
+    "note": "title-tag 主题支持开启后，可以过滤文档标题 parts。",
+    "related": [
+      "17-01",
+      "17-02",
+      "17-03"
+    ]
+  },
+  "17-06": {
+    "where": "自定义功能插件",
+    "relation": "局部示例",
+    "requires": [],
+    "use": "在模板正文前调用 mysite_breadcrumbs()",
+    "verify": "详情页包含首页链接和当前标题",
+    "rollback": "先删除模板调用，再删除函数",
+    "status": "语法通过",
+    "tested": false,
+    "record": "2026-12-29 · PHP 语法通过，尚未在目标站点验证功能。",
+    "title": "简单面包屑输出",
+    "risk": "低风险",
+    "lang": "PHP",
+    "source": "snippets/17-seo-schema-head/17-06.php",
+    "badge": "导航",
+    "note": "复杂项目建议用 SEO 插件或更完整的面包屑逻辑。",
+    "related": [
+      "17-04",
+      "17-03",
+      "B3-04"
+    ]
+  },
+  "18-01": {
+    "where": "自定义功能插件",
+    "relation": "独立使用",
+    "requires": [],
+    "use": "设置测试文章 _featured 为 1，连续调用缓存函数",
+    "verify": "第二次命中 mysite_featured_key() 对应的缓存，最多五篇",
+    "rollback": "停用读取逻辑和失效钩子，旧缓存一小时后到期",
+    "status": "语法通过",
+    "tested": true,
+    "record": "2026-12-29 · WordPress 6.8.3 / PHP 8.3.38 · 已抽测推荐文章命中及缓存写入。",
+    "title": "Transient 缓存查询结果",
+    "risk": "中风险",
+    "lang": "PHP",
+    "source": "snippets/18-performance-cache/18-01.php",
+    "badge": "缓存",
+    "note": "与 18-02 配合使用。按站点语言环境和版本分隔，个性化或会员内容需独立隔离。",
+    "related": [
+      "18-02",
+      "18-03",
+      "B6-01"
+    ]
+  },
+  "18-02": {
+    "where": "自定义功能插件",
+    "relation": "配套使用",
+    "requires": [
+      "18-01"
+    ],
+    "use": "缓存后修改文章或单独增删改 _featured，核对版本键",
+    "verify": "保存后缓存失效，下一次读取重新生成",
+    "rollback": "与 18-01 一起停用后清理 mysite_featured_rev 选项",
+    "status": "语法通过",
+    "tested": true,
+    "record": "2026-12-29 · WordPress 6.8.3 / PHP 8.3.38 · 已抽测更新文章后缓存清除。",
+    "title": "保存文章时清理缓存",
+    "risk": "中风险",
+    "lang": "PHP",
+    "source": "snippets/18-performance-cache/18-02.php",
+    "badge": "缓存",
+    "note": "有缓存就要考虑什么时候失效。",
+    "related": [
+      "18-01",
+      "18-03",
+      "B6-02"
+    ]
+  },
+  "18-03": {
+    "where": "列表模板",
+    "relation": "局部示例",
+    "requires": [],
+    "use": "仅在无需分页、分类及元数据的列表中使用 $q",
+    "verify": "最多六条，检查无总数查询及额外元数据开销",
+    "rollback": "恢复原查询和分页配置",
+    "status": "语法通过",
+    "tested": false,
+    "record": "2026-12-29 · PHP 语法通过，尚未在目标站点验证功能。",
+    "title": "优化 WP_Query 参数",
+    "risk": "低风险",
+    "lang": "PHP",
+    "source": "snippets/18-performance-cache/18-03.php",
+    "badge": "查询",
+    "note": "不需要分页、不需要 meta/term 时，可以减少查询负担。",
+    "related": [
+      "03-01",
+      "03-02",
+      "03-03",
+      "18-01"
+    ]
+  },
+  "18-04": {
+    "where": "子主题 functions.php",
+    "relation": "独立使用",
+    "requires": [],
+    "use": "创建 assets/js/map.js 并设置联系页别名",
+    "verify": "仅 contact 加载地图脚本",
+    "rollback": "撤销地图加载逻辑",
+    "status": "语法通过",
+    "tested": false,
+    "record": "2026-12-29 · PHP 语法通过，尚未在目标站点验证功能。",
+    "title": "只在需要页面加载重资源",
+    "risk": "中风险",
+    "lang": "PHP",
+    "source": "snippets/18-performance-cache/18-04.php",
+    "badge": "性能",
+    "note": "地图、轮播、动画脚本都适合按需加载。",
+    "related": [
+      "02-02",
+      "02-03",
+      "02-04"
+    ]
+  },
+  "18-05": {
+    "where": "自定义功能插件",
+    "relation": "独立使用",
+    "requires": [],
+    "use": "记录原页面资源并检查当前核心实际挂载的 emoji 回调",
+    "verify": "仅匹配的脚本或样式被移除，检查字符显示",
+    "rollback": "移除取消注册逻辑，恢复默认资源",
+    "status": "语法通过",
+    "tested": false,
+    "record": "2026-12-29 · PHP 语法通过，尚未在目标站点验证功能。",
+    "title": "移除 emoji 脚本",
+    "risk": "中风险",
+    "lang": "PHP",
+    "source": "snippets/18-performance-cache/18-05.php",
+    "badge": "性能",
+    "note": "适合不使用 emoji 功能的网站。",
+    "related": [
+      "18-06",
+      "02-06"
+    ]
+  },
+  "18-06": {
+    "where": "自定义功能插件",
+    "relation": "独立使用",
+    "requires": [],
+    "use": "记录原间隔，在编辑器保持活动并观察请求",
+    "verify": "设置目标为 60 秒，复查自动保存和锁定",
+    "rollback": "撤销过滤器，重开编辑器",
+    "status": "语法通过",
+    "tested": true,
+    "record": "2026-12-29 · WordPress 6.8.3 / PHP 8.3.38 · 已抽测心跳设置返回 60 秒。",
+    "title": "调整 Heartbeat 频率",
+    "risk": "中风险",
+    "lang": "PHP",
+    "source": "snippets/18-performance-cache/18-06.php",
+    "badge": "后台",
+    "note": "Heartbeat 影响后台自动保存、锁定等功能，不要盲目关闭。",
+    "related": [
+      "18-05",
+      "02-06"
+    ]
+  },
+  "19-01": {
+    "where": "wp-config.php · 加载 wp-settings.php 之前",
+    "relation": "局部示例",
+    "requires": [],
+    "use": "备份配置，使用测试库凭据替换占位符，保持已有字符集",
+    "verify": "连接到预期测试库，原文章和中文内容正常",
+    "rollback": "从站外安全副本恢复连接参数",
+    "status": "语法通过",
+    "tested": false,
+    "record": "2026-12-29 · PHP 语法通过，尚未在目标站点验证功能。",
+    "title": "数据库配置",
+    "risk": "高风险",
+    "lang": "PHP",
+    "source": "snippets/19-migration-config/19-01.php",
+    "badge": "配置",
+    "note": "不要把真实数据库密码提交到公开仓库。",
+    "related": [
+      "19-02",
+      "19-06"
+    ]
+  },
+  "19-02": {
+    "where": "wp-config.php · 加载 wp-settings.php 之前",
+    "relation": "局部示例",
+    "requires": [],
+    "use": "分别核对站点首页和核心目录，保留协议及必要子目录",
+    "verify": "前后台地址正确，无重定向循环",
+    "rollback": "恢复原常量及数据库中的站点地址",
+    "status": "语法通过",
+    "tested": false,
+    "record": "2026-12-29 · PHP 语法通过，尚未在目标站点验证功能。",
+    "title": "固定站点 URL",
+    "risk": "高风险",
+    "lang": "PHP",
+    "source": "snippets/19-migration-config/19-02.php",
+    "badge": "迁移",
+    "note": "迁移后后台进不去时，可临时在 wp-config.php 中指定 URL。",
+    "related": [
+      "19-01",
+      "19-06"
+    ]
+  },
+  "19-03": {
+    "where": "wp-config.php · 加载 wp-settings.php 之前",
+    "relation": "局部示例",
+    "requires": [],
+    "use": "明确设置环境值，删除冲突的调试定义，不与 20-01 重复",
+    "verify": "开发站写日志且页面不显示错误，生产分支不启用调试",
+    "rollback": "恢复原环境和调试常量，清理日志",
+    "status": "语法通过",
+    "tested": false,
+    "record": "2026-12-29 · PHP 语法通过，尚未在目标站点验证功能。",
+    "title": "环境类型",
+    "risk": "高风险",
+    "lang": "PHP",
+    "source": "snippets/19-migration-config/19-03.php",
+    "badge": "配置",
+    "note": "不同环境使用不同调试策略。",
+    "related": [
+      "19-04",
+      "19-05",
+      "20-01"
+    ]
+  },
+  "19-04": {
+    "where": "wp-config.php · 加载 wp-settings.php 之前",
+    "relation": "局部示例",
+    "requires": [],
+    "use": "记录主机上限及旧值，分别设置前后台内存目标",
+    "verify": "在站点健康中核对有效上限，注意主机限制",
+    "rollback": "恢复两项内存定义",
+    "status": "语法通过",
+    "tested": false,
+    "record": "2026-12-29 · PHP 语法通过，尚未在目标站点验证功能。",
+    "title": "提高内存限制",
+    "risk": "中风险",
+    "lang": "PHP",
+    "source": "snippets/19-migration-config/19-04.php",
+    "badge": "配置",
+    "note": "是否生效还取决于主机和 PHP 配置。",
+    "related": [
+      "19-03",
+      "19-05",
+      "20-01"
+    ]
+  },
+  "19-05": {
+    "where": "wp-config.php · 加载 wp-settings.php 之前",
+    "relation": "局部示例",
+    "requires": [],
+    "use": "检查已有定义和应急部署方式后设置常量",
+    "verify": "后台无法直接编辑主题或插件文件",
+    "rollback": "按原配置恢复常量并重新登录",
+    "status": "语法通过",
+    "tested": false,
+    "record": "2026-12-29 · PHP 语法通过，尚未在目标站点验证功能。",
+    "title": "禁用文件编辑器",
+    "risk": "中风险",
+    "lang": "PHP",
+    "source": "snippets/19-migration-config/19-05.php",
+    "badge": "安全",
+    "note": "生产站建议禁用后台主题/插件编辑器。",
+    "related": [
+      "19-03",
+      "19-04",
+      "20-01"
+    ]
+  },
+  "19-06": {
+    "where": "站点根目录终端",
+    "relation": "参考资料",
+    "requires": [],
+    "use": "完整备份后以 sh 调用脚本，依次传入旧、新 URL",
+    "verify": "输出预演统计，guid 被跳过，数据库保持原状",
+    "rollback": "预演无需恢复，若另行正式写入则按备份回滚",
+    "status": "语法通过",
+    "tested": false,
+    "record": "2026-12-29 · Shell 语法通过，尚未在目标站点验证功能。",
+    "title": "迁移后 WP-CLI 替换域名示例",
+    "risk": "高风险",
+    "lang": "Shell",
+    "source": "snippets/19-migration-config/19-06.sh",
+    "badge": "运维",
+    "note": "在已备份的测试站根目录运行。只执行预演，核对结果后再单独决定是否去掉 --dry-run。",
+    "related": [
+      "19-01",
+      "19-02"
+    ]
+  },
+  "19-07": {
+    "where": "站点根目录 .maintenance",
+    "relation": "参考资料",
+    "requires": [],
+    "use": "仅在副本站点观察，动态时间会使维护持续生效，预留文件管理入口",
+    "verify": "维护提示出现，移除测试文件后恢复",
+    "rollback": "确认没有更新进行，再删除本次创建的文件",
+    "status": "语法通过",
+    "tested": false,
+    "record": "2026-12-29 · PHP 语法通过，尚未在目标站点验证功能。",
+    "title": "维护模式文件",
+    "risk": "高风险",
+    "lang": "PHP",
+    "source": "snippets/19-migration-config/19-07.php",
+    "badge": "运维",
+    "note": "仅用于理解根目录 .maintenance 文件。动态 time() 会持续刷新时间，仅在确认更新结束后移除残留文件。",
+    "related": [
+      "20-06",
+      "20-07"
+    ]
+  },
+  "20-01": {
+    "where": "wp-config.php · 加载 wp-settings.php 之前",
+    "relation": "局部示例",
+    "requires": [],
+    "use": "只在测试站调整现有定义，保护日志文件访问",
+    "verify": "测试错误写入日志，页面不显示错误详情",
+    "rollback": "恢复原常量并安全清除测试日志",
+    "status": "语法通过",
+    "tested": false,
+    "record": "2026-12-29 · PHP 语法通过，尚未在目标站点验证功能。",
+    "title": "wp-config 调试配置",
+    "risk": "高风险",
+    "lang": "PHP",
+    "source": "snippets/20-debug-testing-maintenance/20-01.php",
+    "badge": "调试",
+    "note": "仅在测试环境修改 wp-config.php 中已有定义，放在加载 wp-settings.php 之前。限制日志访问，排查后恢复配置并清理日志。",
+    "related": [
+      "19-03",
+      "19-04",
+      "19-05",
+      "20-02"
+    ]
+  },
+  "20-02": {
+    "where": "待诊断回调",
+    "relation": "局部示例",
+    "requires": [
+      "13-02"
+    ],
+    "use": "仅在 development 环境开启 WP_DEBUG，模拟 13-02 的通知失败事件",
+    "verify": "只记录失败编号，关闭调试后无输出",
+    "rollback": "撤销日志语句并清理测试条目",
+    "status": "语法通过",
+    "tested": false,
+    "record": "2026-12-29 · PHP 语法通过，尚未在目标站点验证功能。",
+    "title": "写入调试日志",
+    "risk": "中风险",
+    "lang": "PHP",
+    "source": "snippets/20-debug-testing-maintenance/20-02.php",
+    "badge": "调试",
+    "note": "仅放在待排查的回调中。避免记录姓名、联系方式、密码或令牌，完成后删除。",
+    "related": [
+      "20-01",
+      "20-03",
+      "20-07"
+    ]
+  },
+  "20-03": {
+    "where": "接口调用函数",
+    "relation": "局部示例",
+    "requires": [],
+    "use": "替换为受控测试地址，模拟连接失败、非成功状态与成功响应",
+    "verify": "异常提前返回，成功分支得到正文",
+    "rollback": "恢复原请求和日志策略",
+    "status": "语法通过",
+    "tested": false,
+    "record": "2026-12-29 · PHP 语法通过，尚未在目标站点验证功能。",
+    "title": "处理 WP_Error",
+    "risk": "中风险",
+    "lang": "PHP",
+    "source": "snippets/20-debug-testing-maintenance/20-03.php",
+    "badge": "稳定",
+    "note": "监听 mysite_api_failure 收集服务名、分类和状态码。区分连接异常、429、其他 4xx 和 5xx，示例不自动重试。",
+    "related": [
+      "20-01",
+      "20-02",
+      "20-07"
+    ]
+  },
+  "20-04": {
+    "where": "插件主文件",
+    "relation": "配套使用",
+    "requires": [
+      "20-05"
+    ],
+    "use": "替换清理逻辑，连续访问前台两次",
+    "verify": "计划列表只有一个 mysite_daily_cleanup 事件",
+    "rollback": "停用插件并确认事件已清理",
+    "status": "语法通过",
+    "tested": true,
+    "record": "2026-12-29 · WordPress 6.8.3 / PHP 8.3.38 · 已抽测计划任务创建。",
+    "title": "注册计划任务",
+    "risk": "中风险",
+    "lang": "PHP",
+    "source": "snippets/20-debug-testing-maintenance/20-04.php",
+    "badge": "维护",
+    "note": "与 20-05 配套，放在插件主文件。替换清理回调中的注释，WP-Cron 依赖站点访问。",
+    "related": [
+      "20-05",
+      "08-04",
+      "B6-03"
+    ]
+  },
+  "20-05": {
+    "where": "插件主文件",
+    "relation": "配套使用",
+    "requires": [
+      "20-04"
+    ],
+    "use": "与注册代码同放插件主文件，待事件生成后停用插件",
+    "verify": "停用后 wp_next_scheduled 返回 false",
+    "rollback": "按需重新启用并访问前台重建事件",
+    "status": "语法通过",
+    "tested": true,
+    "record": "2026-12-29 · WordPress 6.8.3 / PHP 8.3.38 · 已抽测调用清理函数后事件消失。",
+    "title": "停用插件时清理计划任务",
+    "risk": "中风险",
+    "lang": "PHP",
+    "source": "snippets/20-debug-testing-maintenance/20-05.php",
+    "badge": "维护",
+    "note": "与 20-04 放在同一个插件主文件中，确保停用钩子指向正确文件。",
+    "related": [
+      "08-04",
+      "08-05",
+      "20-04"
+    ]
+  },
+  "20-06": {
+    "where": "自定义功能插件",
+    "relation": "独立使用",
+    "requires": [],
+    "use": "保留后台访问，将 mysite_maintenance_mode 设为 1",
+    "verify": "未登录前台返回 503，管理员仍能访问",
+    "rollback": "删除维护选项，撤销钩子并清页面缓存",
+    "status": "语法通过",
+    "tested": false,
+    "record": "2026-12-29 · PHP 语法通过，尚未在目标站点验证功能。",
+    "title": "维护模式短路输出",
+    "risk": "高风险",
+    "lang": "PHP",
+    "source": "snippets/20-debug-testing-maintenance/20-06.php",
+    "badge": "维护",
+    "note": "仅影响主题前台请求。将 mysite_maintenance_mode 选项置为 1 开启，删除选项关闭，随后清理页面缓存。",
+    "related": [
+      "19-07",
+      "20-07"
+    ]
+  },
+  "20-07": {
+    "where": "维护工单",
+    "relation": "参考资料",
+    "requires": [],
+    "use": "更新前记录版本和备份位置，在副本完成清单",
+    "verify": "核对关键页面、表单、登录与日志记录",
+    "rollback": "失败时暂停发布，按同一时间点恢复文件和数据库",
+    "status": "语法通过",
+    "tested": false,
+    "record": "2026-12-29 · PHP 语法通过，尚未在目标站点验证功能。",
+    "title": "基础维护检查清单代码注释",
+    "risk": "低风险",
+    "lang": "PHP",
+    "source": "snippets/20-debug-testing-maintenance/20-07.php",
+    "badge": "维护",
+    "note": "把维护流程写进项目文档，比只靠记忆更可靠。",
+    "related": [
+      "19-07",
+      "20-06",
+      "20-01",
+      "20-02"
+    ]
+  },
+  "20-08": {
+    "where": "授权恢复流程",
+    "relation": "参考资料",
+    "requires": [],
+    "use": "核实所有权，先走官方找回流程，再联系主机方",
+    "verify": "确认可登录、恢复邮箱正确且无异常会话",
+    "rollback": "凭据不可回滚，异常时重新走官方恢复并撤销会话",
+    "status": "资料核对",
+    "tested": false,
+    "record": "2026-12-29 · 说明资料，已核对页面与源文件，无运行测试。",
+    "title": "管理员账户恢复指南",
+    "risk": "高风险",
+    "lang": "Markdown",
+    "source": "snippets/20-debug-testing-maintenance/20-08.md",
+    "badge": "操作指南",
+    "note": "<a href=\"https://wordpress.org/documentation/article/reset-your-password/\">WordPress 官方恢复说明</a> · <a href=\"https://developer.wordpress.org/cli/commands/user/reset-password/\">WP-CLI 命令参考</a>",
+    "related": [
+      "20-07",
+      "15-03"
+    ]
+  },
+  "B1-01": {
+    "title": "产品类型与系列分类",
+    "source": "snippets/B1-products/b1-01.php",
+    "risk": "中风险",
+    "lang": "PHP",
+    "badge": "业务示例",
+    "note": "启用插件，确认 b2b-products 和 b2b-series 未被占用",
+    "where": "示例插件 wpl-business/b1-01.php",
+    "relation": "插件模块",
+    "requires": [],
+    "use": "发布第一件产品并创建分层系列",
+    "verify": "后台可选择产品系列，公开产品支持文章编辑器",
+    "rollback": "先导出产品和分类关系，再停用并刷新固定链接",
+    "status": "WP 已抽测",
+    "tested": true,
+    "record": "2026-12-29 · WordPress 6.8.3 / PHP 8.3.38 · 产品与系列注册。",
+    "related": [
+      "04-01",
+      "B1-02"
+    ]
+  },
+  "B1-02": {
+    "title": "型号、表面、结构与技术资料",
+    "source": "snippets/B1-products/b1-02.php",
+    "risk": "中风险",
+    "lang": "PHP",
+    "badge": "业务示例",
+    "note": "使用受信任的 HTTPS 资料地址，示例不上传文件",
+    "where": "示例插件 wpl-business/b1-02.php",
+    "relation": "配套使用",
+    "requires": [
+      "B1-01"
+    ],
+    "use": "保存规格后刷新产品编辑页",
+    "verify": "型号字段保留，快速编辑未提交规格时不清空数据",
+    "rollback": "还原四个 _wpl_ 元数据值，撤销编辑框",
+    "status": "WP 已抽测",
+    "tested": true,
+    "record": "2026-12-29 · WordPress 6.8.3 / PHP 8.3.38 · 规格保存。",
+    "related": [
+      "14-02",
+      "B1-01",
+      "B1-03"
+    ]
+  },
+  "B1-03": {
+    "title": "按系列和市场筛选目录",
+    "source": "snippets/B1-products/b1-03.php",
+    "risk": "低风险",
+    "lang": "PHP",
+    "badge": "业务示例",
+    "note": "默认 12 条，最多 48 条。指定市场时需要 B5-01，未知市场返回空结果。",
+    "where": "示例插件 wpl-business/b1-03.php",
+    "relation": "配套使用",
+    "requires": [
+      "B1-01"
+    ],
+    "use": "用 [wpl_catalog series=\"decking\" market=\"en-AU\"] 调用，先按 B5-01 绑定市场",
+    "verify": "只列出该系列下澳洲市场的公开非加密产品",
+    "rollback": "移除列表短代码，清理页面缓存",
+    "status": "WP 已抽测",
+    "tested": true,
+    "record": "2026-12-29 · WordPress 6.8.3 / PHP 8.3.38 · 区域目录筛选。",
+    "related": [
+      "B6-01",
+      "B1-01",
+      "B1-04",
+      "B5-01"
+    ]
+  },
+  "B1-04": {
+    "title": "规格表与 PDF 下载入口",
+    "source": "snippets/B1-products/b1-04.php",
+    "risk": "低风险",
+    "lang": "PHP",
+    "badge": "业务示例",
+    "note": "请将下载地址指向实际可访问的文件",
+    "where": "示例插件 wpl-business/b1-04.php",
+    "relation": "配套使用",
+    "requires": [
+      "B1-02",
+      "B5-05"
+    ],
+    "use": "在产品正文加入 [wpl_specs]，清空一项再刷新",
+    "verify": "仅有值的参数生成行，空链接不显示下载按钮",
+    "rollback": "移除模板或正文中的短代码",
+    "status": "WP 已抽测",
+    "tested": true,
+    "record": "2026-12-29 · WordPress 6.8.3 / PHP 8.3.38 · 型号输出。",
+    "related": [
+      "05-03",
+      "B1-02",
+      "B1-01"
+    ]
+  },
+  "B2-01": {
+    "title": "产品询盘表单与联系授权",
+    "source": "snippets/B2-enquiries/b2-01.php",
+    "risk": "中风险",
+    "lang": "PHP",
+    "badge": "业务示例",
+    "note": "表单只在公开非加密产品页使用，排除长期整页缓存",
+    "where": "示例插件 wpl-business/b2-01.php",
+    "relation": "配套使用",
+    "requires": [
+      "B1-01",
+      "B2-02",
+      "B2-04",
+      "B2-06",
+      "B5-05"
+    ],
+    "use": "插入 [wpl_enquiry]，设置隐私政策页，选择 Sample",
+    "verify": "隐藏产品编号正确，必填字段与联系授权缺失时无法正常提交",
+    "rollback": "删除表单短代码并清理页面缓存",
+    "status": "WP 已抽测",
+    "tested": true,
+    "record": "2026-12-29 · WordPress 6.8.3 / PHP 8.3.38 · 表单动作。",
+    "related": [
+      "13-01",
+      "B1-01",
+      "B2-02",
+      "B2-04"
+    ]
+  },
+  "B2-02": {
+    "title": "请求验证与一分钟重复检查",
+    "source": "snippets/B2-enquiries/b2-02.php",
+    "risk": "高风险",
+    "lang": "PHP",
+    "badge": "业务示例",
+    "note": "相同内容使用散列键、短时互斥和一分钟去重。缓存提前失效可能缩短窗口。进程强制退出后需核实是否残留 guard_wpl_once_ 选项。",
+    "where": "示例插件 wpl-business/b2-02.php",
+    "relation": "配套使用",
+    "requires": [
+      "B2-03",
+      "B4-06"
+    ],
+    "use": "对照提交有效、错误邮箱和重复表单",
+    "verify": "非法字段返回 400，重复返回 409，有效请求返回唯一事件编号",
+    "rollback": "先撤表单再关闭两个 AJAX 动作，缓存自动过期",
+    "status": "WP 已抽测",
+    "tested": true,
+    "record": "2026-12-29 · WordPress 6.8.3 / PHP 8.3.38 · 错误邮箱、有效询盘及短时重复。",
+    "related": [
+      "14-03",
+      "B2-03"
+    ]
+  },
+  "B2-03": {
+    "title": "私有询盘存储与通知状态",
+    "source": "snippets/B2-enquiries/b2-03.php",
+    "risk": "高风险",
+    "lang": "PHP",
+    "badge": "业务示例",
+    "note": "逐项核对产品、意向、邮箱、正文、联系授权时间、事件 ID 和通知状态。残缺记录尝试删除，清理失败触发 wpl_incomplete_lead。",
+    "where": "示例插件 wpl-business/b2-03.php",
+    "relation": "配套使用",
+    "requires": [
+      "B1-01"
+    ],
+    "use": "用测试邮箱提交，拦截发信后核对企业询盘列表",
+    "verify": "模拟邮箱写入失败时返回 503，无事件和发信，可重试。邮件失败仍保留完整记录。",
+    "rollback": "先处理未跟进询盘，按留存政策导出或清理，再停用存储",
+    "status": "WP 已抽测",
+    "tested": true,
+    "record": "2026-12-29 · WordPress 6.8.3 / PHP 8.3.38 · 邮件失败后保留私有记录。",
+    "related": [
+      "B6-03",
+      "B1-01",
+      "B2-04",
+      "B2-05",
+      "B2-06"
+    ]
+  },
+  "B2-04": {
+    "title": "提交反馈与成功事件",
+    "source": "snippets/B2-enquiries/b2-04.js",
+    "risk": "中风险",
+    "lang": "JavaScript",
+    "badge": "业务示例",
+    "note": "提交时附加获准的来源和授权快照。仅成功保存并取得事件编号才触发 wpl:saved。",
+    "where": "示例插件 wpl-business/b2-04.js",
+    "relation": "配套使用",
+    "requires": [
+      "B2-01",
+      "B2-02"
+    ],
+    "use": "通过表单发送一次，在浏览器观察响应和 wpl:saved",
+    "verify": "只有成功且含 event_id 时清空表单并发出事件",
+    "rollback": "停用监听和表单入口，清理脚本缓存",
+    "status": "浏览器模拟",
+    "tested": false,
+    "record": "2026-12-29 · Firefox · 模拟请求 · 提交失败与成功回调。",
+    "related": [
+      "B4-03",
+      "B2-01",
+      "B2-02"
+    ]
+  },
+  "B2-05": {
+    "title": "询盘工作台、负责人和跟进历史",
+    "source": "snippets/B2-enquiries/b2-05.php",
+    "risk": "高风险",
+    "lang": "PHP",
+    "badge": "业务示例",
+    "note": "后台列表支持按阶段筛选。旧记录无阶段时计入待联系。负责人为文本标签，不会授予站点权限。",
+    "where": "示例插件 wpl-business/b2-05.php",
+    "relation": "配套使用",
+    "requires": [
+      "B2-03",
+      "B2-06",
+      "B4-06"
+    ],
+    "use": "用管理员打开企业询盘，编辑私有记录，选择阶段、填写负责人和跟进日期，追加备注后更新。",
+    "verify": "重开后核对时间线、操作人编号和阶段。过去日期的未关闭记录在列表提示逾期。",
+    "rollback": "停用前保留私有记录备份，按需清理跟进字段，停用插件不会删除资料。",
+    "status": "WP 已抽测",
+    "tested": true,
+    "record": "2026-12-29 · WordPress 6.8.3 · PHP 8.1 / 8.3 / 8.4 · 测试管理员修改、非法日期、错误 nonce 和访客拒绝。",
+    "related": [
+      "B2-03",
+      "B2-06",
+      "B4-06"
+    ]
+  },
+  "B2-06": {
+    "title": "CRM Webhook 同步、重试与去重",
+    "source": "snippets/B2-enquiries/b2-06.php",
+    "risk": "高风险",
+    "lang": "PHP",
+    "badge": "业务示例",
+    "note": "仅对同意 CRM 传输的私有记录异步投递。接收端按 event 更新，按 Idempotency-Key 识别同一快照，正文及邮箱属于敏感数据。",
+    "where": "示例插件 wpl-business/b2-06.php",
+    "relation": "配套使用",
+    "requires": [
+      "B2-03",
+      "B4-06"
+    ],
+    "use": "在测试站 wp-config.php 配置 WPL_CRM_URL 和 WPL_CRM_TOKEN，使用自己的 HTTPS 测试接收端。勾选 CRM 后提交，检查 WP-Cron。",
+    "verify": "模拟 503 后成功、400 终止和 429 达上限。编辑记录可手动重排。响应 2xx 仅表示接口受理。",
+    "rollback": "先移除配置并停用插件取消队列，轮换令牌，检查外部接收端已留存的数据。",
+    "status": "WP 已抽测",
+    "tested": true,
+    "record": "2026-12-29 · WordPress 6.8.3 · PHP 8.1 / 8.3 / 8.4 · 拦截 HTTP 请求，验证授权、字段、幂等键、重试、受理与停用清理。",
+    "related": [
+      "B2-03",
+      "B4-06"
+    ]
+  },
+  "B3-01": {
+    "title": "描述与规范链接冲突检查",
+    "source": "snippets/B3-seo/b3-01.php",
+    "risk": "中风险",
+    "lang": "PHP",
+    "badge": "业务示例",
+    "note": "核心已挂载 rel_canonical 时交给核心输出",
+    "where": "示例插件 wpl-business/b3-01.php",
+    "relation": "配套使用",
+    "requires": [
+      "B1-01",
+      "B3-05"
+    ],
+    "use": "测试有摘要与无摘要的产品，并检查 SEO 插件状态",
+    "verify": "描述与正文一致，规范链接只出现一次",
+    "rollback": "关闭 wpl_emit_seo 自定义输出并清缓存",
+    "status": "WP 已抽测",
+    "tested": true,
+    "record": "2026-12-29 · WordPress 6.8.3 / PHP 8.3.38 · 描述和单条 canonical。",
+    "related": [
+      "17-02",
+      "B1-01",
+      "B3-02",
+      "B5-03"
+    ]
+  },
+  "B3-02": {
+    "title": "组织实体与 JSON-LD 序列化",
+    "source": "snippets/B3-seo/b3-02.php",
+    "risk": "中风险",
+    "lang": "PHP",
+    "badge": "业务示例",
+    "note": "适用于站点名称与真实组织一致的示例站",
+    "where": "示例插件 wpl-business/b3-02.php",
+    "relation": "配套使用",
+    "requires": [
+      "B3-01"
+    ],
+    "use": "核对常规设置中的标题及网址",
+    "verify": "组织对象包含站点名称、首页和稳定的实体标识",
+    "rollback": "关闭整个 SEO 模块，避免单独移除共用输出函数",
+    "status": "WP 已抽测",
+    "tested": true,
+    "record": "2026-12-29 · WordPress 6.8.3 / PHP 8.3.38 · 组织 JSON-LD。",
+    "related": [
+      "17-04",
+      "B3-01",
+      "B3-03"
+    ]
+  },
+  "B3-03": {
+    "title": "产品型号与图片结构化数据",
+    "source": "snippets/B3-seo/b3-03.php",
+    "risk": "中风险",
+    "lang": "PHP",
+    "badge": "业务示例",
+    "note": "产品对象不自动编造报价和星级",
+    "where": "示例插件 wpl-business/b3-03.php",
+    "relation": "配套使用",
+    "requires": [
+      "B3-02",
+      "B1-02"
+    ],
+    "use": "填写摘要及型号，对比有图和无图的产品",
+    "verify": "Product 有正确 SKU、URL，无图时略去 image",
+    "rollback": "移除产品输出并恢复原插件配置",
+    "status": "WP 已抽测",
+    "tested": true,
+    "record": "2026-12-29 · WordPress 6.8.3 / PHP 8.3.38 · 产品 JSON-LD。",
+    "related": [
+      "17-03",
+      "B3-02",
+      "B1-02",
+      "B3-04"
+    ]
+  },
+  "B3-04": {
+    "title": "面包屑导航与有序列表",
+    "source": "snippets/B3-seo/b3-04.php",
+    "risk": "低风险",
+    "lang": "PHP",
+    "badge": "业务示例",
+    "note": "将短代码直接放入产品正文，模板调用不会触发此处检测",
+    "where": "示例插件 wpl-business/b3-04.php",
+    "relation": "配套使用",
+    "requires": [
+      "B3-02",
+      "B5-05"
+    ],
+    "use": "插入 [wpl_breadcrumbs] 并检查前台导航",
+    "verify": "可见路径和结构化数据均为首页、产品归档、当前产品",
+    "rollback": "先移除正文标签，再移除导航和结构化数据输出",
+    "status": "WP 已抽测",
+    "tested": true,
+    "record": "2026-12-29 · WordPress 6.8.3 / PHP 8.3.38 · 面包屑标记。",
+    "related": [
+      "17-06",
+      "B3-02",
+      "B3-01"
+    ]
+  },
+  "B3-05": {
+    "title": "产品 SEO 标题、描述、Open Graph 与分享卡片",
+    "source": "snippets/B3-seo/b3-05.php",
+    "risk": "中风险",
+    "lang": "PHP",
+    "badge": "业务示例",
+    "note": "公开无密码产品页输出。标题需要主题支持 title-tag。分享图使用特色图，留空不会生成虚构图片。",
+    "where": "示例插件 wpl-business/b3-05.php",
+    "relation": "配套使用",
+    "requires": [
+      "B5-05"
+    ],
+    "use": "在产品编辑页「搜索与分享」填写标题和描述。为各市场编写独立文案，设置特色图后更新。",
+    "verify": "查看源代码或导入离线诊断。标题、描述、canonical 应唯一，分享卡片指向当前产品。",
+    "rollback": "用 wpl_emit_seo 返回 false 关闭本套输出，再切换至目标 SEO 插件。",
+    "status": "WP 已抽测",
+    "tested": true,
+    "record": "2026-12-29 · WordPress 6.8.3 · PHP 8.1 / 8.3 / 8.4 · 检查标题编辑、分享标签、关闭过滤器。",
+    "related": [
+      "B3-01",
+      "B5-05"
+    ]
+  },
+  "B3-06": {
+    "title": "WebPage 与 Product、组织及面包屑关联",
+    "source": "snippets/B3-seo/b3-06.php",
+    "risk": "中风险",
+    "lang": "PHP",
+    "badge": "业务示例",
+    "note": "使用同一页面的稳定 @id 连接实体。没有实际报价、评论或库存时不补造对应字段。",
+    "where": "示例插件 wpl-business/b3-06.php",
+    "relation": "配套使用",
+    "requires": [
+      "B3-02",
+      "B3-03",
+      "B3-04",
+      "B5-05"
+    ],
+    "use": "产品正文添加 [wpl_breadcrumbs]，检查 WebPage 的 mainEntity、publisher、breadcrumb 及 inLanguage。",
+    "verify": "导入产品 HTML，核对各引用与已输出实体一致。无面包屑短代码时不创建引用。",
+    "rollback": "接管前关闭原标记组，保持可见内容和实体同步。",
+    "status": "WP 已抽测",
+    "tested": true,
+    "record": "2026-12-29 · WordPress 6.8.3 · PHP 8.1 / 8.3 / 8.4 · 检查页面实体、语言、面包屑和产品引用。",
+    "related": [
+      "B3-02",
+      "B3-03",
+      "B3-04",
+      "B5-05"
+    ]
+  },
+  "B4-01": {
+    "title": "产品页分析与广告独立授权",
+    "source": "snippets/B4-attribution/b4-01.php",
+    "risk": "中风险",
+    "lang": "PHP",
+    "badge": "业务示例",
+    "note": "在产品页实际渲染授权短代码时才加载追踪脚本，未授权时不发送事件。",
+    "where": "示例插件 wpl-business/b4-01.php",
+    "relation": "配套使用",
+    "requires": [
+      "B1-01",
+      "B5-05"
+    ],
+    "use": "插入 [wpl_tracking] 并检查产品页底部脚本",
+    "verify": "首次访问均未勾选，分析可随当前标签页记忆，广告需单页勾选。",
+    "rollback": "删除开关与加载钩子并撤销关联标签",
+    "status": "WP 已抽测",
+    "tested": true,
+    "record": "2026-12-29 · WordPress 6.8.3 / PHP 8.3.38 · 分析复选框输出。",
+    "related": [
+      "02-04",
+      "B1-01",
+      "B4-02"
+    ]
+  },
+  "B4-02": {
+    "title": "UTM 首末触点与会话撤回",
+    "source": "snippets/B4-attribution/b4-02.js",
+    "risk": "中风险",
+    "lang": "JavaScript",
+    "badge": "业务示例",
+    "note": "只记录含白名单参数的已授权产品页。直接访问不覆盖上一次有效来源。",
+    "where": "示例插件 wpl-business/b4-02.js",
+    "relation": "配套使用",
+    "requires": [
+      "B4-01"
+    ],
+    "use": "用示例参数进入产品页，勾选分析选项后触发联系点击",
+    "verify": "只出现允许的 UTM 值，撤回后不再追加",
+    "rollback": "取消分析勾选清除当前标签页来源。已保存的历史资料需单独处理。",
+    "status": "浏览器模拟",
+    "tested": false,
+    "record": "2026-12-29 · Firefox · 模拟请求 · 授权与撤回。",
+    "related": [
+      "B4-01",
+      "B4-05",
+      "B4-06"
+    ]
+  },
+  "B4-03": {
+    "title": "成功询盘去重与 dataLayer 映射",
+    "source": "snippets/B4-attribution/b4-03.js",
+    "risk": "中风险",
+    "lang": "JavaScript",
+    "badge": "业务示例",
+    "note": "同一页面根据服务端事件编号去重",
+    "where": "示例插件 wpl-business/b4-03.js",
+    "relation": "配套使用",
+    "requires": [
+      "B4-02",
+      "B2-04"
+    ],
+    "use": "对同一事件编号重复派发 wpl:saved，检查数据层",
+    "verify": "只有一次 generate_lead，字段不含客户邮箱及正文",
+    "rollback": "先停用 GTM 中相应触发器，再撤销事件监听",
+    "status": "浏览器模拟",
+    "tested": false,
+    "record": "2026-12-29 · Firefox · 模拟请求 · 事件去重与字段筛选。",
+    "related": [
+      "13-02",
+      "B4-02",
+      "B2-04",
+      "B4-04",
+      "B4-05"
+    ]
+  },
+  "B4-04": {
+    "title": "电话、邮件与 WhatsApp 点击",
+    "source": "snippets/B4-attribution/b4-04.js",
+    "risk": "低风险",
+    "lang": "JavaScript",
+    "badge": "业务示例",
+    "note": "统计联系动作，不读取电话号码或邮箱地址",
+    "where": "示例插件 wpl-business/b4-04.js",
+    "relation": "配套使用",
+    "requires": [
+      "B4-02"
+    ],
+    "use": "分别点击 tel、mailto 和 wa.me 链接",
+    "verify": "只上报 channel 与事件名及已允许的 UTM，普通链接不触发",
+    "rollback": "移除点击监听及对应分析触发器",
+    "status": "浏览器模拟",
+    "tested": false,
+    "record": "2026-12-29 · Firefox · 模拟请求 · 邮件点击分类。",
+    "related": [
+      "11-06",
+      "B4-02",
+      "B4-01"
+    ]
+  },
+  "B4-05": {
+    "title": "GA4 与 Meta Pixel 分渠道转化适配",
+    "source": "snippets/B4-attribution/b4-05.js",
+    "risk": "中风险",
+    "lang": "JavaScript",
+    "badge": "业务示例",
+    "note": "默认不加载 SDK，不配渠道 ID 不直发。GA4 需要分析授权，Meta 需要广告授权。直接适配与 GTM 触发器择一配置。",
+    "where": "示例插件 wpl-business/b4-05.js",
+    "relation": "配套使用",
+    "requires": [
+      "B4-02",
+      "B4-03",
+      "B4-04"
+    ],
+    "use": "由站点在脚本前提供 window.WPLChannels 的 ga4 和 pixel，并通过同意管理工具按需加载标签。先在离线演练页测试。",
+    "verify": "生成询盘后 GA4 收到 generate_lead，Meta 收到 Lead。联系点击分别为 contact_click 和 Contact，检查无邮箱及留言。",
+    "rollback": "移除渠道配置和标签触发器，检查撤回后无新事件。",
+    "status": "浏览器模拟",
+    "tested": false,
+    "record": "2026-12-29 · Firefox / WebKit · 模拟标签 · 分别测试单独授权、双重授权、重复事件以及撤回。",
+    "related": [
+      "B4-02",
+      "B4-03",
+      "B4-04"
+    ]
+  },
+  "B4-06": {
+    "title": "首次与末次 UTM 入库及授权时间",
+    "source": "snippets/B4-attribution/b4-06.php",
+    "risk": "高风险",
+    "lang": "PHP",
+    "badge": "业务示例",
+    "note": "服务端再次校验来源、媒介与活动代码。仅保留已授权字段，分析、广告及 CRM 授权时间分别记为 UTC。",
+    "where": "示例插件 wpl-business/b4-06.php",
+    "relation": "配套使用",
+    "requires": [
+      "B4-02",
+      "B2-04"
+    ],
+    "use": "在同一标签页从 facebook 和 google 依次访问带活动参数的产品页，授权分析并提交。",
+    "verify": "后台来源列展示首次与末次，任意未列入白名单的输入均不保存。",
+    "rollback": "撤回或关闭采集后另按留存政策处理已保存的元数据。",
+    "status": "WP 已抽测",
+    "tested": true,
+    "record": "2026-12-29 · WordPress 6.8.3 · PHP 8.1 / 8.3 / 8.4 · 验证拒绝未授权参数、数组和未知值，核对双触点保存。",
+    "related": [
+      "B4-02",
+      "B2-04"
+    ]
+  },
+  "B5-01": {
+    "title": "市场代码与翻译组编辑",
+    "source": "snippets/B5-regions/b5-01.php",
+    "risk": "中风险",
+    "lang": "PHP",
+    "badge": "业务示例",
+    "note": "默认美国、澳洲、德国、波兰，翻译组使用英文数字及连字符",
+    "where": "示例插件 wpl-business/b5-01.php",
+    "relation": "配套使用",
+    "requires": [
+      "B1-01"
+    ],
+    "use": "给同型号的不同语言页面分配同一组和不同市场",
+    "verify": "保存后市场及组名保留，未指定市场时不显示切换器",
+    "rollback": "备份并还原市场和分组元数据",
+    "status": "WP 已抽测",
+    "tested": true,
+    "record": "2026-12-29 · WordPress 6.8.3 / PHP 8.3.38 · 市场信息保存。",
+    "related": [
+      "B1-03",
+      "B1-01",
+      "B5-02"
+    ]
+  },
+  "B5-02": {
+    "title": "查找已发布的唯一译本",
+    "source": "snippets/B5-regions/b5-02.php",
+    "risk": "低风险",
+    "lang": "PHP",
+    "badge": "业务示例",
+    "note": "同组市场重复或不足两篇时返回空映射",
+    "where": "示例插件 wpl-business/b5-02.php",
+    "relation": "配套使用",
+    "requires": [
+      "B5-01",
+      "B5-06"
+    ],
+    "use": "分别测试发布、草稿、同市场重复三个状态",
+    "verify": "有效组来自同一产品且每个市场只返回一次",
+    "rollback": "恢复正确组名，先移除依赖映射的输出",
+    "status": "WP 已抽测",
+    "tested": true,
+    "record": "2026-12-29 · WordPress 6.8.3 / PHP 8.3.38 · 译本关联与草稿排除。",
+    "related": [
+      "04-04",
+      "B5-01",
+      "B5-03"
+    ]
+  },
+  "B5-03": {
+    "title": "双向 hreflang 标签",
+    "source": "snippets/B5-regions/b5-03.php",
+    "risk": "中风险",
+    "lang": "PHP",
+    "badge": "业务示例",
+    "note": "默认使用组内 en-US 作为 x-default，缺少时不输出。wpl_default_market 可修改，wpl_emit_alternates 可关闭。",
+    "where": "示例插件 wpl-business/b5-03.php",
+    "relation": "配套使用",
+    "requires": [
+      "B5-02"
+    ],
+    "use": "在两个产品源代码查找 rel=\"alternate\"",
+    "verify": "两端均输出自身和对方的完整地址，无草稿链接",
+    "rollback": "停用标签并恢复原多语言插件输出",
+    "status": "WP 已抽测",
+    "tested": true,
+    "record": "2026-12-29 · WordPress 6.8.3 / PHP 8.3.38 · 语言标签。",
+    "related": [
+      "B3-01",
+      "B5-02",
+      "B5-04"
+    ]
+  },
+  "B5-04": {
+    "title": "地区切换与本地联系入口",
+    "source": "snippets/B5-regions/b5-04.php",
+    "risk": "低风险",
+    "lang": "PHP",
+    "badge": "业务示例",
+    "note": "地区路径均为示例，发布前替换或建立对应页面",
+    "where": "示例插件 wpl-business/b5-04.php",
+    "relation": "配套使用",
+    "requires": [
+      "B5-02",
+      "B5-05"
+    ],
+    "use": "在已标记市场的产品内插入 [wpl_regions]",
+    "verify": "其他已发布译本与当前市场联系方式均可访问",
+    "rollback": "撤销短代码并还原地区路径",
+    "status": "WP 已抽测",
+    "tested": true,
+    "record": "2026-12-29 · WordPress 6.8.3 / PHP 8.3.38 · 地区切换。",
+    "related": [
+      "06-06",
+      "B5-02",
+      "B5-01"
+    ]
+  },
+  "B5-05": {
+    "title": "产品语言标记与英德波界面本地化",
+    "source": "snippets/B5-regions/b5-05.php",
+    "risk": "中风险",
+    "lang": "PHP",
+    "badge": "业务示例",
+    "note": "英语覆盖美国和澳洲。德语和波兰语覆盖规格、面包屑、地区导航、询盘及授权控件。标题、正文、隐私政策和第三方组件由站点翻译。",
+    "where": "示例插件 wpl-business/b5-05.php",
+    "relation": "配套使用",
+    "requires": [
+      "B5-01"
+    ],
+    "use": "在产品上选择 de-DE 或 pl-PL，加入 [wpl_specs]、[wpl_enquiry] 和 [wpl_tracking]。主题必须调用 language_attributes。",
+    "verify": "检查 lang、按钮、授权文案和提交反馈，后台语言保持不变。",
+    "rollback": "wpl_local_language 返回 false 可停用 lang 改写。用 wpl_label 调整文字，移除模块前先替换依赖它的调用。",
+    "status": "WP 已抽测",
+    "tested": true,
+    "record": "2026-12-29 · WordPress 6.8.3 · PHP 8.1 / 8.3 / 8.4 · 检查德语 lang、表单、授权、导航和波兰语按钮。",
+    "related": [
+      "B5-01"
+    ]
+  },
+  "B5-06": {
+    "title": "翻译组检查和请求内复用",
+    "source": "snippets/B5-regions/b5-06.php",
+    "risk": "中风险",
+    "lang": "PHP",
+    "badge": "业务示例",
+    "note": "编辑页提示缺少译本、重复市场的可能原因、特色图和型号缺项。缺少可选市场不阻止有效互链。",
+    "where": "示例插件 wpl-business/b5-06.php",
+    "relation": "配套使用",
+    "requires": [
+      "B5-01",
+      "B6-02"
+    ],
+    "use": "编辑产品并查看「译本与发布检查」，在测试站改动翻译组和市场后重新打开。",
+    "verify": "同组多次读取复用结果，重复市场抑制错误互链。换组或撤稿后再次检查。",
+    "rollback": "撤回本模块时同步恢复 B5-02 的查询实现。",
+    "status": "WP 已抽测",
+    "tested": true,
+    "record": "2026-12-29 · WordPress 6.8.3 · PHP 8.1 / 8.3 / 8.4 · 四市场映射、重复阻断、改组刷新和重复读取 SQL 次数。",
+    "related": [
+      "B5-01",
+      "B5-02",
+      "B6-02"
+    ]
+  },
+  "B6-01": {
+    "title": "按条件隔离访客目录缓存",
+    "source": "snippets/B6-operations/b6-01.php",
+    "risk": "中风险",
+    "lang": "PHP",
+    "badge": "业务示例",
+    "note": "访客目录缓存默认 10 分钟，wpl_catalog_ttl 限制为 30–3600 秒。按需用 wpl_cache_context 补充语言或市场，个性化目录应关闭 wpl_public_cache。",
+    "where": "示例插件 wpl-business/b6-01.php",
+    "relation": "配套使用",
+    "requires": [
+      "B1-03",
+      "B6-02"
+    ],
+    "use": "匿名访问两个市场及不同系列的目录",
+    "verify": "同条件复用列表，市场切换不串用产品",
+    "rollback": "关闭过滤器并清理外层页面缓存",
+    "status": "WP 已抽测",
+    "tested": true,
+    "record": "2026-12-29 · WordPress 6.8.3 / PHP 8.3.38 · 访客列表缓存。",
+    "related": [
+      "18-01",
+      "B1-03",
+      "B6-02"
+    ]
+  },
+  "B6-02": {
+    "title": "产品、分类及市场变更失效",
+    "source": "snippets/B6-operations/b6-02.php",
+    "risk": "中风险",
+    "lang": "PHP",
+    "badge": "业务示例",
+    "note": "通过更新版本值使旧键失效，旧 transient 等待到期",
+    "where": "示例插件 wpl-business/b6-02.php",
+    "relation": "配套使用",
+    "requires": [
+      "B1-01"
+    ],
+    "use": "更新产品或系列，检查 wpl_revision 的变化",
+    "verify": "匿名访问预热后移除产品的系列关系，刷新目录应立即移除该产品。",
+    "rollback": "先关闭目录缓存，再撤销更新钩子",
+    "status": "WP 已抽测",
+    "tested": true,
+    "record": "2026-12-29 · WordPress 6.8.3 / PHP 8.3.38 · 产品状态变更后重新查询。",
+    "related": [
+      "18-02",
+      "B1-01",
+      "B6-03"
+    ]
+  },
+  "B6-03": {
+    "title": "每日通知巡检与汇总",
+    "source": "snippets/B6-operations/b6-03.php",
+    "risk": "中风险",
+    "lang": "PHP",
+    "badge": "业务示例",
+    "note": "依赖站点计划任务，统计私有记录的邮件状态",
+    "where": "示例插件 wpl-business/b6-03.php",
+    "relation": "配套使用",
+    "requires": [
+      "B2-03"
+    ],
+    "use": "模拟失败后在受控测试环境执行 wpl_daily_review",
+    "verify": "wpl_review 保存时间和数量，不含邮箱或留言",
+    "rollback": "停用插件清除事件和巡检选项，询盘记录保留",
+    "status": "WP 已抽测",
+    "tested": true,
+    "record": "2026-12-29 · WordPress 6.8.3 / PHP 8.3.38 · 待核查通知汇总和事件调度。",
+    "related": [
+      "20-04",
+      "B2-03",
+      "B6-04"
+    ]
+  },
+  "B6-04": {
+    "title": "仪表盘异常提醒与人工复核",
+    "source": "snippets/B6-operations/b6-04.php",
+    "risk": "低风险",
+    "lang": "PHP",
+    "badge": "业务示例",
+    "note": "只向有管理权限的仪表盘用户显示",
+    "where": "示例插件 wpl-business/b6-04.php",
+    "relation": "配套使用",
+    "requires": [
+      "B6-03"
+    ],
+    "use": "对比首次运行前、运行后和超过两天未更新的状态",
+    "verify": "过期时提示检查 Cron，正常时显示数量和后台入口",
+    "rollback": "移除提示回调，保留原始询盘记录",
+    "status": "WP 已抽测",
+    "tested": true,
+    "record": "2026-12-29 · WordPress 6.8.3 / PHP 8.3.38 · 管理员仪表盘状态。",
+    "related": [
+      "07-04",
+      "B6-03",
+      "B6-01"
+    ]
+  },
+  "B6-05": {
+    "title": "首屏产品主图与加载优先级",
+    "source": "snippets/B6-operations/b6-05.php",
+    "risk": "中风险",
+    "lang": "PHP",
+    "badge": "业务示例",
+    "note": "只为首屏主视觉使用。通过 WordPress 特色图输出尺寸和可用的响应式来源。主题已展示主图时不用添加。",
+    "where": "示例插件 wpl-business/b6-05.php",
+    "relation": "配套使用",
+    "requires": [
+      "B1-01"
+    ],
+    "use": "为特色图补好替代文本，在产品正文顶部放一次 [wpl_hero]。",
+    "verify": "检查首张图的 eager 与 high 属性，移动端检查显示尺寸。无图片时不输出占位图。",
+    "rollback": "移除短代码并恢复原主题主图。",
+    "status": "WP 已抽测",
+    "tested": true,
+    "record": "2026-12-29 · WordPress 6.8.3 · PHP 8.1 / 8.3 / 8.4 · 测试缺图回退与一次输出，图片 HTML 由过滤器模拟。",
+    "related": [
+      "B1-01"
+    ]
+  },
+  "B6-06": {
+    "title": "目录查询与缓存命中对照测试",
+    "source": "snippets/B6-operations/b6-06.php",
+    "risk": "中风险",
+    "lang": "PHP",
+    "badge": "业务示例",
+    "note": "管理员专用。独立临时键隔离访客缓存，测试完成即删除。SQL 次数含临时缓存操作，不能等同于整页体验。",
+    "where": "示例插件 wpl-business/b6-06.php",
+    "relation": "配套使用",
+    "requires": [
+      "B1-03",
+      "B5-01",
+      "B6-01"
+    ],
+    "use": "在 WordPress「工具 → 产品目录性能」输入系列 slug 和市场，分别测试无筛选、系列、市场及组合条件。",
+    "verify": "比较三次耗时、SQL 次数和条数。首次未命中，后续应命中且条数一致；第二次仍可能受数据库及对象缓存影响。",
+    "rollback": "移除管理工具注册。异常中断的测试键 60 秒后过期。",
+    "status": "WP 已抽测",
+    "tested": true,
+    "record": "2026-12-29 · WordPress 6.8.3 · PHP 8.1 / 8.3 / 8.4 · 检查访客拒绝、无效市场、首次填充和两次命中。",
+    "related": [
+      "B1-03",
+      "B5-01",
+      "B6-01"
+    ]
+  }
+}

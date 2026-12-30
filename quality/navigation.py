@@ -1,0 +1,70 @@
+from playwright.sync_api import sync_playwright
+from pathlib import Path
+import sys
+root=Path(sys.argv[1]).resolve()
+with sync_playwright() as p:
+ b=getattr(p,sys.argv[2]).launch()
+ t=b.new_page(offline=sys.argv[2]=='firefox',viewport={'width':390,'height':844})
+ t.set_default_timeout(9000)
+ if sys.argv[2]=='webkit': t.route('http**',lambda r:r.abort())
+ errors=[]
+ t.on("pageerror",lambda e:errors.append(str(e)))
+ t.on("request",lambda r:errors.append(r.url) if r.url.startswith('http') else None)
+ t.goto((root/'index.html').as_uri())
+ t.click('#quick')
+ assert t.locator('.hit').count()==159
+ t.fill("#q","已抽测")
+ assert t.locator(".hit").count()==63
+ t.fill("#q","")
+ t.select_option('#cat','13')
+ assert t.locator('.hit').count()==6
+ t.select_option('#lang','PHP')
+ t.select_option('#risk','中风险')
+ t.fill('#q','wp_mail 询盘')
+ assert '13-02' in t.inner_text('.hits')
+ t.locator('.hit').first.click()
+ t.wait_for_selector('#case-13-02:target')
+ assert t.locator('body.quick').count()
+ a=t.locator('#case-13-02')
+ a.locator(".manual summary").click()
+ assert "13-04" in a.locator(".manual dl").inner_text()
+ a.locator(".manual summary").click()
+ a.locator('[data-op=source]').click()
+ assert t.input_value('#source textarea')==a.locator('code').text_content()
+ t.click('#source button')
+ for act in ['wrap','lines','fold','fold']:
+  a.locator('[data-op='+act+']').click()
+ assert a.locator('.code.lines:not(.folded)').count()
+ t.evaluate("Object.defineProperty(navigator,'clipboard',{value:{writeText:async s=>window.copied=s},configurable:true})")
+ for op in ['copy','link']:
+  a.locator('[data-op='+op+']').click()
+  val=t.evaluate('window.copied')
+  assert (val==a.locator('code').text_content() if op=='copy' else val==t.url),str(val)[:120]
+ t.evaluate('navigator.clipboard.writeText=()=>Promise.reject();document.execCommand=()=>false')
+ a.locator('[data-op=copy]').click()
+ assert t.is_visible('#manual') and t.input_value('#manual textarea')==a.locator('code').text_content()
+ t.click('#manual button')
+ a.locator('.related a').first.click()
+ t.wait_for_selector('#case-13-01:target')
+ t.click('#learn')
+ t.click('.toc a:last-child')
+ assert t.url.endswith('#case-13-06')
+ t.fill('#q','找不到任何匹配的代码')
+ assert '没有匹配' in t.inner_text('.count')
+ t.click('#reset')
+ t.keyboard.press('Escape')
+ t.click('.chapter details:first-child summary')
+ t.click('.chapter details:first-child nav a:last-child')
+ t.wait_for_selector('#case-20-08')
+ assert not t.locator('#case-20-08 [data-op=copy]').count()
+ t.click(".chapter details:nth-child(2) summary")
+ t.click(".chapter details:nth-child(2) nav a:first-child")
+ t.wait_for_selector("#case-B1-01")
+ t.select_option("#cat","B4")
+ assert t.locator(".hit").count()==6
+ t.fill("#q","generate_lead")
+ t.locator(".hit").first.click()
+ t.wait_for_selector("#case-B4-03:target")
+ assert t.locator("#case-B4-03 code").text_content().strip()==(root/"snippets/B4-attribution/b4-03.js").read_text().strip()
+ assert not errors,errors
+ print('PASS',sys.argv[2])

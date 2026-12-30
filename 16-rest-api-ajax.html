@@ -5,40 +5,40 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>16 REST API 与 AJAX</title>
   <link rel="stylesheet" href="css/common.css">
+<script defer src="js/catalog.js"></script>
+  <script defer data-manual src="js/prism.min.js"></script>
+  <script defer src="js/views.js"></script>
+  <script defer src="js/personal.js"></script>
+  <script defer src="js/library.js"></script>
 </head>
 <body>
-  <main class="page">
-    <section class="hero">
+  <main class="page"><header id="top"><a class="brand" href="index.html"><b>WP</b> 实用代码知识库 <small>V2.3</small></a>
+ <div class="switch"><button id="learn" aria-pressed="true">学习</button><button id="quick" aria-pressed="false">速查</button></div></header>
+ <section class="finder" aria-label="全库搜索">
+ <div class="fields"><label class="search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg>
+ <input type="search" id="q" aria-label="搜索全库" placeholder="搜索业务、函数或案例编号" autocomplete="off"><kbd>/</kbd></label>
+ <select aria-label="专题分类" id="cat"><option value="">全部分类与业务</option><optgroup label="技术分类"><option value="01">01 Hooks 与 functions.php</option><option value="02">02 主题初始化与资源加载</option><option value="03">03 模板、Loop 与条件判断</option><option value="04">04 自定义文章类型与分类法</option><option value="05">05 媒体、图片与文件</option><option value="06">06 菜单、小工具与侧边栏</option><option value="07">07 后台 UI 与设置页</option><option value="08">08 插件结构与模块化</option><option value="09">09 短代码与内容组件</option><option value="10">10 Gutenberg 与区块支持</option><option value="11">11 Elementor 代码集成</option><option value="12">12 Customizer 与 Settings API</option><option value="13">13 表单、邮件与 AJAX</option><option value="14">14 安全、权限与数据处理</option><option value="15">15 用户、角色与权限</option><option value="16">16 REST API 与 AJAX</option><option value="17">17 SEO、Schema 与 wp_head</option><option value="18">18 性能、缓存与查询优化</option><option value="19">19 迁移、配置与环境</option><option value="20">20 调试、测试与维护</option></optgroup><optgroup label="业务专题"><option value="B1">B1 B2B 产品管理</option><option value="B2">B2 B2B 询盘管理</option><option value="B3">B3 SEO 与结构化数据</option><option value="B4">B4 广告追踪与转化分析</option><option value="B5">B5 多语言与海外站点</option><option value="B6">B6 网站性能与故障维护</option></optgroup></select>
+ <select aria-label="语言类型" id="lang"><option value="">全部类型</option><option>PHP</option><option>JavaScript</option><option>Shell</option><option>JSON</option><option>TXT</option><option>Markdown</option></select>
+ <select aria-label="风险等级" id="risk"><option value="">全部风险</option><option>低风险</option><option>中风险</option><option>高风险</option></select>
+ <button id="reset">重置</button></div>
+ <div class="facets">
+ <select id="place" aria-label="安装位置"><option value="">全部安装位置</option></select>
+ <select id="proof" aria-label="验证状态"><option value="">全部验证状态</option></select>
+ <select id="issue" aria-label="按故障现象查找"><option value="">按故障现象查找</option></select>
+ <button id="mine">☆ 我的资料</button><button id="coverage">兼容性与覆盖率</button>
+ </div>
+ <div id="storageHint" hidden role="status"></div><div id="diagnosis" hidden></div>
+ <div class="hot">常用搜索 <button>询盘</button><button>自定义文章类型</button><button>缓存</button><button>SEO</button><button>权限</button></div>
+ <div id="results" hidden><div class="count" role="status"></div><div class="hits"></div></div></section>
+ <div class="chapter"><details><summary>技术分类 · 20</summary><nav><a href="01-hooks-functions.html">01 Hooks 与 functions.php</a><a href="02-theme-setup-assets.html">02 主题初始化与资源加载</a><a href="03-template-loop-conditions.html">03 模板、Loop 与条件判断</a><a href="04-cpt-taxonomy.html">04 自定义文章类型与分类法</a><a href="05-media-images.html">05 媒体、图片与文件</a><a href="06-menus-widgets-sidebars.html">06 菜单、小工具与侧边栏</a><a href="07-admin-ui-settings.html">07 后台 UI 与设置页</a><a href="08-plugin-architecture.html">08 插件结构与模块化</a><a href="09-shortcodes-content.html">09 短代码与内容组件</a><a href="10-gutenberg-blocks.html">10 Gutenberg 与区块支持</a><a href="11-elementor-integration.html">11 Elementor 代码集成</a><a href="12-customizer-settings-api.html">12 Customizer 与 Settings API</a><a href="13-forms-email-ajax.html">13 表单、邮件与 AJAX</a><a href="14-security-permissions.html">14 安全、权限与数据处理</a><a href="15-users-roles-capabilities.html">15 用户、角色与权限</a><a href="16-rest-api-ajax.html" aria-current="page">16 REST API 与 AJAX</a><a href="17-seo-schema-head.html">17 SEO、Schema 与 wp_head</a><a href="18-performance-cache.html">18 性能、缓存与查询优化</a><a href="19-migration-config.html">19 迁移、配置与环境</a><a href="20-debug-testing-maintenance.html">20 调试、测试与维护</a></nav></details><details><summary>业务专题 · 6</summary><nav><a href="B1-products.html">B1 B2B 产品管理</a><a href="B2-enquiries.html">B2 B2B 询盘管理</a><a href="B3-seo.html">B3 SEO 与结构化数据</a><a href="B4-attribution.html">B4 广告追踪与转化分析</a><a href="B5-regions.html">B5 多语言与海外站点</a><a href="B6-operations.html">B6 网站性能与故障维护</a></nav></details><a href="#directory">本页目录</a><a href="#cases">直接看代码 ↓</a><a href="examples/lab.html" class="lab">询盘与转化演练 →</a><a href="examples/audit.html" class="audit">产品页离线诊断 →</a></div><div id="reading"><section class="hero">
       <div class="hero-card">
-        <h1>16 REST API 与 AJAX</h1>
+        <h1 id="heading">16 REST API 与 AJAX</h1>
         <p>整理 admin-ajax、REST 路由、权限回调、nonce 和前端请求场景。</p>
       </div>
       <img src="assets/16-rest-api-ajax.svg" alt="16 REST API 与 AJAX">
     </section>
 
-    <nav class="nav">
-      <a href="index.html">首页</a>
-      <a href="01-hooks-functions.html">01</a>
-      <a href="02-theme-setup-assets.html">02</a>
-      <a href="03-template-loop-conditions.html">03</a>
-      <a href="04-cpt-taxonomy.html">04</a>
-      <a href="05-media-images.html">05</a>
-      <a href="06-menus-widgets-sidebars.html">06</a>
-      <a href="07-admin-ui-settings.html">07</a>
-      <a href="08-plugin-architecture.html">08</a>
-      <a href="09-shortcodes-content.html">09</a>
-      <a href="10-gutenberg-blocks.html">10</a>
-      <a href="11-elementor-integration.html">11</a>
-      <a href="12-customizer-settings-api.html">12</a>
-      <a href="13-forms-email-ajax.html">13</a>
-      <a href="14-security-permissions.html">14</a>
-      <a href="15-users-roles-capabilities.html">15</a>
-      <a href="16-rest-api-ajax.html">16</a>
-      <a href="17-seo-schema-head.html">17</a>
-      <a href="18-performance-cache.html">18</a>
-      <a href="19-migration-config.html">19</a>
-      <a href="20-debug-testing-maintenance.html">20</a>
-    </nav>
+    
 
     <section class="card">
       <h2>本页关键词</h2>
@@ -66,35 +66,36 @@
       <h2>代码使用提醒</h2>
       <p>本页代码适合用于学习和研究。复制到正式网站前，请先备份，并优先在测试环境验证。</p>
       <p>涉及用户输入、后台保存、接口请求、删除操作和邮件发送时，要同时考虑权限、nonce、sanitize、validate 和 escape。</p>
-    </section>
+    </section><section id="directory" class="card"><h2>本页目录</h2><div class="toc"><a href="#case-16-01"><b>16-01</b> admin-ajax 基础回调</a><a href="#case-16-02"><b>16-02</b> 前端 fetch 请求 admin-ajax</a><a href="#case-16-03"><b>16-03</b> 注册 REST API 路由</a><a href="#case-16-04"><b>16-04</b> REST 权限控制</a><a href="#case-16-05"><b>16-05</b> REST 参数清理</a><a href="#case-16-06"><b>16-06</b> 前端请求 REST API</a></div></section><section id="cases" class="code-grid"><article class="code-card" id="case-16-01">
+<div class="code-title"><h3>1. admin-ajax 基础回调</h3><span class="risk r中">中风险</span><span class="badge">基础</span></div>
+<details class="manual"><summary><strong>使用与验证</strong><span>配套使用</span><span>语法通过</span></summary><dl><dt>放置位置</dt><dd>自定义功能插件</dd><dt>使用关系</dt><dd>配套使用 · <a href="02-theme-setup-assets.html#case-02-05">02-05</a>、<a href="16-rest-api-ajax.html#case-16-02">16-02</a></dd><dt>使用步骤</dt><dd>分别以登录和访客身份触发前端请求</dd><dt>验证方法</dt><dd>合法 nonce 返回成功 JSON，无效值被拒绝</dd><dt>回滚方法</dt><dd>移除前端请求，再取消两个 AJAX 钩子</dd><dt>验证记录</dt><dd>2026-12-29 · PHP 语法通过，尚未在目标站点验证功能。</dd></dl></details>
+<div class="bar"><span class="kind">16-01 · PHP</span><button data-op="source">源码</button><button data-op="link">复制链接</button><button data-op="wrap" aria-pressed="false">换行</button><button data-op="lines" aria-pressed="false">行号</button><button data-op="fold" aria-expanded="true">收起</button><button data-op="copy">复制代码</button></div><pre class="code" tabindex="0"><code>&lt;?php
+/**
+ * 16-01 · admin-ajax 基础回调.
+ *
+ * @package PracticalCodeLibrary
+ */
 
-    <section class="code-grid">
-      
-    <article class="code-card">
-      <div class="code-title">
-        <h3>1. admin-ajax 基础回调</h3>
-        <span class="badge">基础</span>
-      </div>
-      <div class="code">&lt;?php
+/**
+ * Admin-ajax 基础回调.
+ */
 function mysite_ajax_get_message() {
-    check_ajax_referer( 'mysite_ajax_nonce', 'nonce' );
+	check_ajax_referer( 'mysite_ajax_nonce', 'nonce' );
 
-    wp_send_json_success( array(
-        'message' =&gt; 'Hello from WordPress AJAX.',
-    ) );
+	wp_send_json_success(
+		array(
+			'message' =&gt; 'Hello from WordPress AJAX.',
+		)
+	);
 }
 add_action( 'wp_ajax_mysite_get_message', 'mysite_ajax_get_message' );
-add_action( 'wp_ajax_nopriv_mysite_get_message', 'mysite_ajax_get_message' );</div>
-      <div class="code-note">admin-ajax 适合传统 WordPress AJAX。</div>
-    </article>
-
-
-    <article class="code-card">
-      <div class="code-title">
-        <h3>2. 前端 fetch 请求 admin-ajax</h3>
-        <span class="badge">前端</span>
-      </div>
-      <div class="code">fetch(mysiteAjax.ajaxUrl, {
+add_action( 'wp_ajax_nopriv_mysite_get_message', 'mysite_ajax_get_message' );</code></pre>
+<div class="code-note">先加载 <a href="02-theme-setup-assets.html#case-02-05">02-05</a>，再配合 16-02 测试访客和登录状态。<small>源文件 · snippets/16-rest-api-ajax/16-01.php</small></div>
+<div class="related">相关案例 <a href="02-theme-setup-assets.html#case-02-05">02-05 给 JavaScript 传递 ajax_url 和 nonce</a><a href="16-rest-api-ajax.html#case-16-02">16-02 前端 fetch 请求 admin-ajax</a><a href="13-forms-email-ajax.html#case-13-03">13-03 AJAX 表单校验与回显</a></div></article>
+<article class="code-card" id="case-16-02">
+<div class="code-title"><h3>2. 前端 fetch 请求 admin-ajax</h3><span class="risk r中">中风险</span><span class="badge">前端</span></div>
+<details class="manual"><summary><strong>使用与验证</strong><span>配套使用</span><span>语法通过</span></summary><dl><dt>放置位置</dt><dd>子主题 assets/js/ajax.js</dd><dt>使用关系</dt><dd>配套使用 · <a href="02-theme-setup-assets.html#case-02-05">02-05</a>、<a href="16-rest-api-ajax.html#case-16-01">16-01</a></dd><dt>使用步骤</dt><dd>将本例保存为独立脚本，查看网络与控制台</dd><dt>验证方法</dt><dd>POST 动作为 mysite_get_message，返回 Hello 消息</dd><dt>回滚方法</dt><dd>还原原脚本并清浏览器缓存</dd><dt>验证记录</dt><dd>2026-12-29 · JavaScript 语法通过，尚未在目标站点验证功能。</dd></dl></details>
+<div class="bar"><span class="kind">16-02 · JavaScript</span><button data-op="source">源码</button><button data-op="link">复制链接</button><button data-op="wrap" aria-pressed="false">换行</button><button data-op="lines" aria-pressed="false">行号</button><button data-op="copy">复制代码</button></div><pre class="code" tabindex="0"><code>fetch(mysiteAjax.ajaxUrl, {
   method: 'POST',
   headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
   body: new URLSearchParams({
@@ -103,92 +104,138 @@ add_action( 'wp_ajax_nopriv_mysite_get_message', 'mysite_ajax_get_message' );</d
   })
 })
 .then(response =&gt; response.json())
-.then(data =&gt; console.log(data));</div>
-      <div class="code-note">ajaxUrl 和 nonce 可通过 wp_localize_script 传递。</div>
-    </article>
+.then(data =&gt; console.log(data));</code></pre>
+<div class="code-note">依赖 <a href="02-theme-setup-assets.html#case-02-05">02-05</a> 和 16-01。保存为子主题 assets/js/ajax.js，查看浏览器控制台。<small>源文件 · snippets/16-rest-api-ajax/16-02.js</small></div>
+<div class="related">相关案例 <a href="02-theme-setup-assets.html#case-02-05">02-05 给 JavaScript 传递 ajax_url 和 nonce</a><a href="16-rest-api-ajax.html#case-16-01">16-01 admin-ajax 基础回调</a><a href="13-forms-email-ajax.html#case-13-03">13-03 AJAX 表单校验与回显</a></div></article>
+<article class="code-card" id="case-16-03">
+<div class="code-title"><h3>3. 注册 REST API 路由</h3><span class="risk r中">中风险</span><span class="badge">进阶</span></div>
+<details class="manual"><summary><strong>使用与验证</strong><span>独立使用</span><span>WP 已抽测</span></summary><dl><dt>放置位置</dt><dd>自定义功能插件</dd><dt>使用关系</dt><dd>独立使用</dd><dt>使用步骤</dt><dd>加载后请求 mysite/v1/products 的 REST 地址</dd><dt>验证方法</dt><dd>访客 GET 返回 items 数组及 Product 01</dd><dt>回滚方法</dt><dd>移除路由回调与前端调用</dd><dt>验证记录</dt><dd>2026-12-29 · WordPress 6.8.3 / PHP 8.3.38 · 已抽测产品 GET 路由响应。</dd></dl></details>
+<div class="bar"><span class="kind">16-03 · PHP</span><button data-op="source">源码</button><button data-op="link">复制链接</button><button data-op="wrap" aria-pressed="false">换行</button><button data-op="lines" aria-pressed="false">行号</button><button data-op="fold" aria-expanded="true">收起</button><button data-op="copy">复制代码</button></div><pre class="code" tabindex="0"><code>&lt;?php
+/**
+ * 16-03 · 注册 REST API 路由.
+ *
+ * @package PracticalCodeLibrary
+ */
 
-
-    <article class="code-card">
-      <div class="code-title">
-        <h3>3. 注册 REST API 路由</h3>
-        <span class="badge">进阶</span>
-      </div>
-      <div class="code">&lt;?php
+/**
+ * 注册 REST API 路由.
+ */
 function mysite_register_rest_routes() {
-    register_rest_route( 'mysite/v1', '/products', array(
-        'methods'             =&gt; 'GET',
-        'callback'            =&gt; 'mysite_rest_get_products',
-        'permission_callback' =&gt; '__return_true',
-    ) );
+	register_rest_route(
+		'mysite/v1',
+		'/products',
+		array(
+			'methods'             =&gt; 'GET',
+			'callback'            =&gt; 'mysite_rest_get_products',
+			'permission_callback' =&gt; '__return_true',
+		)
+	);
 }
 add_action( 'rest_api_init', 'mysite_register_rest_routes' );
 
+/**
+ * 返回示例产品列表.
+ */
 function mysite_rest_get_products() {
-    return rest_ensure_response( array(
-        'items' =&gt; array(
-            array( 'title' =&gt; 'Product 01' ),
-        ),
-    ) );
-}</div>
-      <div class="code-note">公开 GET 接口可以 permission_callback 为 __return_true。</div>
-    </article>
+	return rest_ensure_response(
+		array(
+			'items' =&gt; array(
+				array( 'title' =&gt; 'Product 01' ),
+			),
+		)
+	);
+}</code></pre>
+<div class="code-note">公开 GET 接口可以 permission_callback 为 __return_true。<small>源文件 · snippets/16-rest-api-ajax/16-03.php</small></div>
+<div class="related">相关案例 <a href="16-rest-api-ajax.html#case-16-06">16-06 前端请求 REST API</a><a href="16-rest-api-ajax.html#case-16-04">16-04 REST 权限控制</a></div></article>
+<article class="code-card" id="case-16-04">
+<div class="code-title"><h3>4. REST 权限控制</h3><span class="risk r高">高风险</span><span class="badge">安全</span></div><p class="caution">请先备份并确认操作权限，核对影响范围和回滚方法。</p>
+<details class="manual"><summary><strong>使用与验证</strong><span>配套使用</span><span>WP 已抽测</span></summary><dl><dt>放置位置</dt><dd>自定义功能插件</dd><dt>使用关系</dt><dd>配套使用 · <a href="16-rest-api-ajax.html#case-16-05">16-05</a></dd><dt>使用步骤</dt><dd>使用管理员登录态和有效 REST nonce 提交 phone，并做访客对照</dd><dt>验证方法</dt><dd>管理员可更新，访客被拒且原选项不变</dd><dt>回滚方法</dt><dd>关闭路由并还原原电话</dd><dt>验证记录</dt><dd>2026-12-29 · WordPress 6.8.3 / PHP 8.3.38 · 已抽测访客拒绝与管理员写入。</dd></dl></details>
+<div class="bar"><span class="kind">16-04 · PHP</span><button data-op="source">源码</button><button data-op="link">复制链接</button><button data-op="wrap" aria-pressed="false">换行</button><button data-op="lines" aria-pressed="false">行号</button><button data-op="fold" aria-expanded="true">收起</button><button data-op="copy">复制代码</button></div><pre class="code" tabindex="0"><code>&lt;?php
+/**
+ * 16-04 · REST 权限控制.
+ *
+ * @package PracticalCodeLibrary
+ */
 
+add_action(
+	'rest_api_init',
+	function () {
+		register_rest_route(
+			'mysite/v1',
+			'/settings',
+			array(
+				'methods'             =&gt; 'POST',
+				'callback'            =&gt; 'mysite_rest_save_settings',
+				'permission_callback' =&gt; function () {
+					return current_user_can( 'manage_options' );
+				},
+				'args'                =&gt; array(
+					'phone' =&gt; array(
+						'required' =&gt; true,
+						'type'     =&gt; 'string',
+					),
+				),
+			)
+		);
+	}
+);</code></pre>
+<div class="code-note">与 16-05 一起加载。使用登录 Cookie 验证时还需发送有效的 X-WP-Nonce（wp_rest）。<small>源文件 · snippets/16-rest-api-ajax/16-04.php</small></div>
+<div class="related">相关案例 <a href="16-rest-api-ajax.html#case-16-03">16-03 注册 REST API 路由</a><a href="16-rest-api-ajax.html#case-16-06">16-06 前端请求 REST API</a><a href="16-rest-api-ajax.html#case-16-05">16-05 REST 参数清理</a><a href="14-security-permissions.html#case-14-01">14-01 权限检查</a></div></article>
+<article class="code-card" id="case-16-05">
+<div class="code-title"><h3>5. REST 参数清理</h3><span class="risk r高">高风险</span><span class="badge">安全</span></div><p class="caution">请先备份并确认操作权限，核对影响范围和回滚方法。</p>
+<details class="manual"><summary><strong>使用与验证</strong><span>配套使用</span><span>WP 已抽测</span></summary><dl><dt>放置位置</dt><dd>自定义功能插件</dd><dt>使用关系</dt><dd>配套使用 · <a href="16-rest-api-ajax.html#case-16-04">16-04</a></dd><dt>使用步骤</dt><dd>记录原值，提交含字母、合法号码和相同号码</dd><dt>验证方法</dt><dd>非法输入返回 400，重复提交同一合法值仍成功</dd><dt>回滚方法</dt><dd>先撤销路由再恢复选项并移除回调</dd><dt>验证记录</dt><dd>2026-12-29 · WordPress 6.8.3 / PHP 8.3.38 · 已抽测非法号码拒绝及相同号码重复保存。</dd></dl></details>
+<div class="bar"><span class="kind">16-05 · PHP</span><button data-op="source">源码</button><button data-op="link">复制链接</button><button data-op="wrap" aria-pressed="false">换行</button><button data-op="lines" aria-pressed="false">行号</button><button data-op="fold" aria-expanded="true">收起</button><button data-op="copy">复制代码</button></div><pre class="code" tabindex="0"><code>&lt;?php
+/**
+ * 16-05 · REST 参数清理.
+ *
+ * @package PracticalCodeLibrary
+ */
 
-    <article class="code-card">
-      <div class="code-title">
-        <h3>4. REST 权限控制</h3>
-        <span class="badge">安全</span>
-      </div>
-      <div class="code">&lt;?php
-register_rest_route( 'mysite/v1', '/settings', array(
-    'methods'  =&gt; 'POST',
-    'callback' =&gt; 'mysite_rest_save_settings',
-    'permission_callback' =&gt; function () {
-        return current_user_can( 'manage_options' );
-    },
-) );</div>
-      <div class="code-note">修改数据的 REST 接口必须有权限控制。</div>
-    </article>
-
-
-    <article class="code-card">
-      <div class="code-title">
-        <h3>5. REST 参数清理</h3>
-        <span class="badge">安全</span>
-      </div>
-      <div class="code">&lt;?php
+/**
+ * REST 参数清理.
+ *
+ * @param WP_REST_Request $request 请求对象.
+ */
 function mysite_rest_save_settings( WP_REST_Request $request ) {
-    $phone = sanitize_text_field( $request-&gt;get_param( 'phone' ) );
+	$raw = $request-&gt;get_param( 'phone' );
+	if ( ! is_string( $raw ) || ! preg_match( '/^\+?[0-9 ()-]{5,32}$/D', trim( $raw ) )
+		|| strlen( preg_replace( '/[^0-9]/', '', $raw ) ) &lt; 5 ) {
+		return new WP_Error( 'invalid_phone', '请检查电话号码。', array( 'status' =&gt; 400 ) );
+	}
 
-    update_option( 'mysite_phone', $phone );
-
-    return rest_ensure_response( array(
-        'success' =&gt; true,
-    ) );
-}</div>
-      <div class="code-note">REST 请求参数也需要 sanitize/validate。</div>
-    </article>
-
-
-    <article class="code-card">
-      <div class="code-title">
-        <h3>6. 前端请求 REST API</h3>
-        <span class="badge">前端</span>
-      </div>
-      <div class="code">fetch('/wp-json/mysite/v1/products')
-  .then(response =&gt; response.json())
-  .then(data =&gt; {
-    console.log(data.items);
-  });</div>
-      <div class="code-note">REST API 更适合结构化数据接口。</div>
-    </article>
-
-    </section>
-
-    <section class="summary-box">
+	$phone = sanitize_text_field( trim( $raw ) );
+	update_option( 'mysite_phone', $phone );
+	if ( get_option( 'mysite_phone' ) !== $phone ) {
+		return new WP_Error( 'save_failed', '保存失败。', array( 'status' =&gt; 500 ) );
+	}
+	return rest_ensure_response( array( 'success' =&gt; true ) );
+}</code></pre>
+<div class="code-note">配套 16-04。仅当输入有效且持久化结果与预期一致时报告成功。<small>源文件 · snippets/16-rest-api-ajax/16-05.php</small></div>
+<div class="related">相关案例 <a href="16-rest-api-ajax.html#case-16-04">16-04 REST 权限控制</a><a href="14-security-permissions.html#case-14-01">14-01 权限检查</a></div></article>
+<article class="code-card" id="case-16-06">
+<div class="code-title"><h3>6. 前端请求 REST API</h3><span class="risk r低">低风险</span><span class="badge">前端</span></div>
+<details class="manual"><summary><strong>使用与验证</strong><span>配套使用</span><span>语法通过</span></summary><dl><dt>放置位置</dt><dd>前台独立 JS 文件</dd><dt>使用关系</dt><dd>配套使用 · <a href="16-rest-api-ajax.html#case-16-03">16-03</a></dd><dt>使用步骤</dt><dd>在 REST 发现链接加载后执行，确认站点输出根地址</dd><dt>验证方法</dt><dd>控制台列出产品，失败时显示错误</dd><dt>回滚方法</dt><dd>停止加载该脚本并清缓存</dd><dt>验证记录</dt><dd>2026-12-29 · JavaScript 语法通过，尚未在目标站点验证功能。</dd></dl></details>
+<div class="bar"><span class="kind">16-06 · JavaScript</span><button data-op="source">源码</button><button data-op="link">复制链接</button><button data-op="wrap" aria-pressed="false">换行</button><button data-op="lines" aria-pressed="false">行号</button><button data-op="copy">复制代码</button></div><pre class="code" tabindex="0"><code>(async () =&gt; {
+  const link = document.querySelector('link[rel="https://api.w.org/"]');
+  if (!link) throw new Error('未找到 REST 根地址');
+  const url = new URL(link.href);
+  if (url.searchParams.has('rest_route')) {
+    url.searchParams.set('rest_route', '/mysite/v1/products');
+  } else {
+    url.pathname = url.pathname.replace(/\/?$/, '/mysite/v1/products');
+  }
+  const response = await fetch(url);
+  if (!response.ok) throw new Error('HTTP ' + response.status);
+  console.log((await response.json()).items);
+})().catch(console.error);</code></pre>
+<div class="code-note">配合 16-03，在页面加载后运行。若主题未输出 REST 发现链接，使用后端 rest_url() 传入完整地址。<small>源文件 · snippets/16-rest-api-ajax/16-06.js</small></div>
+<div class="related">相关案例 <a href="16-rest-api-ajax.html#case-16-03">16-03 注册 REST API 路由</a><a href="16-rest-api-ajax.html#case-16-04">16-04 REST 权限控制</a></div></article></section><section class="summary-box">
       <h2>本页总结</h2>
       <p>AJAX 和 REST 都能处理异步请求。admin-ajax 更传统，REST 更适合结构化接口；二者都必须重视 nonce、权限和数据处理。</p>
-    </section>
-  </main>
+    </section><footer><span>← <a href="15-users-roles-capabilities.html">15 用户、角色与权限</a></span><span><a href="17-seo-schema-head.html">17 SEO、Schema 与 wp_head</a> →</span></footer></div><a class="up" href="#top" aria-label="返回顶部">↑</a>
+ <dialog id="source"><form method="dialog"><strong></strong><textarea readonly aria-label="源文件内容" spellcheck="false"></textarea><button>关闭源码</button></form></dialog>
+ <dialog id="desk" aria-labelledby="deskTitle"><div class="deskHead"><h2 id="deskTitle"></h2><button id="dismiss" aria-label="关闭窗口">关闭</button></div><div id="deskBody"></div><div id="notice" role="status"></div></dialog>
+ <div id="toast" role="status" hidden></div>
+ <dialog id="manual"><form method="dialog"><strong>浏览器未允许自动复制</strong><p>请手动复制下方已选中的内容。</p><textarea readonly aria-label="手动复制"></textarea><button>关闭</button></form></dialog></main>
 </body>
 </html>

@@ -1,0 +1,32 @@
+name: Verify WordPress library
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  library:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: mbstring, xml, xmlwriter, xmlreader, simplexml, tokenizer
+          tools: composer
+      - run: composer install --working-dir=quality --no-interaction --prefer-dist
+      - run: python -m pip install playwright && python -m playwright install --with-deps firefox webkit
+      - run: npm install --global @wp-playground/cli@3.1.73
+      - run: python -B tools/release.py --full --wp --browser
+      - run: git diff --exit-code -- . ':(exclude)examples/wpl-business.zip'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wordpress-business-library
+          path: ../wordpress-practical-code-library-v2.3.zip

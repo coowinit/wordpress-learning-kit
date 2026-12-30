@@ -5,40 +5,40 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>05 媒体、图片与文件</title>
   <link rel="stylesheet" href="css/common.css">
+<script defer src="js/catalog.js"></script>
+  <script defer data-manual src="js/prism.min.js"></script>
+  <script defer src="js/views.js"></script>
+  <script defer src="js/personal.js"></script>
+  <script defer src="js/library.js"></script>
 </head>
 <body>
-  <main class="page">
-    <section class="hero">
+  <main class="page"><header id="top"><a class="brand" href="index.html"><b>WP</b> 实用代码知识库 <small>V2.3</small></a>
+ <div class="switch"><button id="learn" aria-pressed="true">学习</button><button id="quick" aria-pressed="false">速查</button></div></header>
+ <section class="finder" aria-label="全库搜索">
+ <div class="fields"><label class="search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg>
+ <input type="search" id="q" aria-label="搜索全库" placeholder="搜索业务、函数或案例编号" autocomplete="off"><kbd>/</kbd></label>
+ <select aria-label="专题分类" id="cat"><option value="">全部分类与业务</option><optgroup label="技术分类"><option value="01">01 Hooks 与 functions.php</option><option value="02">02 主题初始化与资源加载</option><option value="03">03 模板、Loop 与条件判断</option><option value="04">04 自定义文章类型与分类法</option><option value="05">05 媒体、图片与文件</option><option value="06">06 菜单、小工具与侧边栏</option><option value="07">07 后台 UI 与设置页</option><option value="08">08 插件结构与模块化</option><option value="09">09 短代码与内容组件</option><option value="10">10 Gutenberg 与区块支持</option><option value="11">11 Elementor 代码集成</option><option value="12">12 Customizer 与 Settings API</option><option value="13">13 表单、邮件与 AJAX</option><option value="14">14 安全、权限与数据处理</option><option value="15">15 用户、角色与权限</option><option value="16">16 REST API 与 AJAX</option><option value="17">17 SEO、Schema 与 wp_head</option><option value="18">18 性能、缓存与查询优化</option><option value="19">19 迁移、配置与环境</option><option value="20">20 调试、测试与维护</option></optgroup><optgroup label="业务专题"><option value="B1">B1 B2B 产品管理</option><option value="B2">B2 B2B 询盘管理</option><option value="B3">B3 SEO 与结构化数据</option><option value="B4">B4 广告追踪与转化分析</option><option value="B5">B5 多语言与海外站点</option><option value="B6">B6 网站性能与故障维护</option></optgroup></select>
+ <select aria-label="语言类型" id="lang"><option value="">全部类型</option><option>PHP</option><option>JavaScript</option><option>Shell</option><option>JSON</option><option>TXT</option><option>Markdown</option></select>
+ <select aria-label="风险等级" id="risk"><option value="">全部风险</option><option>低风险</option><option>中风险</option><option>高风险</option></select>
+ <button id="reset">重置</button></div>
+ <div class="facets">
+ <select id="place" aria-label="安装位置"><option value="">全部安装位置</option></select>
+ <select id="proof" aria-label="验证状态"><option value="">全部验证状态</option></select>
+ <select id="issue" aria-label="按故障现象查找"><option value="">按故障现象查找</option></select>
+ <button id="mine">☆ 我的资料</button><button id="coverage">兼容性与覆盖率</button>
+ </div>
+ <div id="storageHint" hidden role="status"></div><div id="diagnosis" hidden></div>
+ <div class="hot">常用搜索 <button>询盘</button><button>自定义文章类型</button><button>缓存</button><button>SEO</button><button>权限</button></div>
+ <div id="results" hidden><div class="count" role="status"></div><div class="hits"></div></div></section>
+ <div class="chapter"><details><summary>技术分类 · 20</summary><nav><a href="01-hooks-functions.html">01 Hooks 与 functions.php</a><a href="02-theme-setup-assets.html">02 主题初始化与资源加载</a><a href="03-template-loop-conditions.html">03 模板、Loop 与条件判断</a><a href="04-cpt-taxonomy.html">04 自定义文章类型与分类法</a><a href="05-media-images.html" aria-current="page">05 媒体、图片与文件</a><a href="06-menus-widgets-sidebars.html">06 菜单、小工具与侧边栏</a><a href="07-admin-ui-settings.html">07 后台 UI 与设置页</a><a href="08-plugin-architecture.html">08 插件结构与模块化</a><a href="09-shortcodes-content.html">09 短代码与内容组件</a><a href="10-gutenberg-blocks.html">10 Gutenberg 与区块支持</a><a href="11-elementor-integration.html">11 Elementor 代码集成</a><a href="12-customizer-settings-api.html">12 Customizer 与 Settings API</a><a href="13-forms-email-ajax.html">13 表单、邮件与 AJAX</a><a href="14-security-permissions.html">14 安全、权限与数据处理</a><a href="15-users-roles-capabilities.html">15 用户、角色与权限</a><a href="16-rest-api-ajax.html">16 REST API 与 AJAX</a><a href="17-seo-schema-head.html">17 SEO、Schema 与 wp_head</a><a href="18-performance-cache.html">18 性能、缓存与查询优化</a><a href="19-migration-config.html">19 迁移、配置与环境</a><a href="20-debug-testing-maintenance.html">20 调试、测试与维护</a></nav></details><details><summary>业务专题 · 6</summary><nav><a href="B1-products.html">B1 B2B 产品管理</a><a href="B2-enquiries.html">B2 B2B 询盘管理</a><a href="B3-seo.html">B3 SEO 与结构化数据</a><a href="B4-attribution.html">B4 广告追踪与转化分析</a><a href="B5-regions.html">B5 多语言与海外站点</a><a href="B6-operations.html">B6 网站性能与故障维护</a></nav></details><a href="#directory">本页目录</a><a href="#cases">直接看代码 ↓</a><a href="examples/lab.html" class="lab">询盘与转化演练 →</a><a href="examples/audit.html" class="audit">产品页离线诊断 →</a></div><div id="reading"><section class="hero">
       <div class="hero-card">
-        <h1>05 媒体、图片与文件</h1>
+        <h1 id="heading">05 媒体、图片与文件</h1>
         <p>整理特色图、图片尺寸、附件信息、Alt 文本、上传限制和 SVG 支持场景。</p>
       </div>
       <img src="assets/05-media-images.svg" alt="05 媒体、图片与文件">
     </section>
 
-    <nav class="nav">
-      <a href="index.html">首页</a>
-      <a href="01-hooks-functions.html">01</a>
-      <a href="02-theme-setup-assets.html">02</a>
-      <a href="03-template-loop-conditions.html">03</a>
-      <a href="04-cpt-taxonomy.html">04</a>
-      <a href="05-media-images.html">05</a>
-      <a href="06-menus-widgets-sidebars.html">06</a>
-      <a href="07-admin-ui-settings.html">07</a>
-      <a href="08-plugin-architecture.html">08</a>
-      <a href="09-shortcodes-content.html">09</a>
-      <a href="10-gutenberg-blocks.html">10</a>
-      <a href="11-elementor-integration.html">11</a>
-      <a href="12-customizer-settings-api.html">12</a>
-      <a href="13-forms-email-ajax.html">13</a>
-      <a href="14-security-permissions.html">14</a>
-      <a href="15-users-roles-capabilities.html">15</a>
-      <a href="16-rest-api-ajax.html">16</a>
-      <a href="17-seo-schema-head.html">17</a>
-      <a href="18-performance-cache.html">18</a>
-      <a href="19-migration-config.html">19</a>
-      <a href="20-debug-testing-maintenance.html">20</a>
-    </nav>
+    
 
     <section class="card">
       <h2>本页关键词</h2>
@@ -66,163 +66,192 @@
       <h2>代码使用提醒</h2>
       <p>本页代码适合用于学习和研究。复制到正式网站前，请先备份，并优先在测试环境验证。</p>
       <p>涉及用户输入、后台保存、接口请求、删除操作和邮件发送时，要同时考虑权限、nonce、sanitize、validate 和 escape。</p>
-    </section>
+    </section><section id="directory" class="card"><h2>本页目录</h2><div class="toc"><a href="#case-05-01"><b>05-01</b> 启用特色图和自定义图片尺寸</a><a href="#case-05-02"><b>05-02</b> 输出特色图并添加 class</a><a href="#case-05-03"><b>05-03</b> 用 wp_get_attachment_image 输出图片</a><a href="#case-05-04"><b>05-04</b> 获取图片 Alt 文本</a><a href="#case-05-05"><b>05-05</b> 限制上传文件大小提示</a><a href="#case-05-06"><b>05-06</b> 允许上传 SVG 示例</a><a href="#case-05-07"><b>05-07</b> 作者归档与博客详情页：自定义头像和简介</a></div></section><section id="cases" class="code-grid"><article class="code-card" id="case-05-01">
+<div class="code-title"><h3>1. 启用特色图和自定义图片尺寸</h3><span class="risk r中">中风险</span><span class="badge">基础</span></div>
+<details class="manual"><summary><strong>使用与验证</strong><span>独立使用</span><span>WP 已抽测</span></summary><dl><dt>放置位置</dt><dd>子主题 functions.php</dd><dt>使用关系</dt><dd>独立使用</dd><dt>使用步骤</dt><dd>调整裁剪尺寸后上传一张足够大的新图</dd><dt>验证方法</dt><dd>附件元数据包含 hero-banner 和 product-card</dd><dt>回滚方法</dt><dd>撤销尺寸注册，旧缩略图不会自动删除</dd><dt>验证记录</dt><dd>2026-12-29 · WordPress 6.8.3 / PHP 8.3.38 · 已抽测两种图片尺寸注册。</dd></dl></details>
+<div class="bar"><span class="kind">05-01 · PHP</span><button data-op="source">源码</button><button data-op="link">复制链接</button><button data-op="wrap" aria-pressed="false">换行</button><button data-op="lines" aria-pressed="false">行号</button><button data-op="copy">复制代码</button></div><pre class="code" tabindex="0"><code>&lt;?php
+/**
+ * 05-01 · 启用特色图和自定义图片尺寸.
+ *
+ * @package PracticalCodeLibrary
+ */
 
-    <section class="code-grid">
-      
-    <article class="code-card">
-      <div class="code-title">
-        <h3>1. 启用特色图和自定义图片尺寸</h3>
-        <span class="badge">基础</span>
-      </div>
-      <div class="code">&lt;?php
+/**
+ * 启用特色图和自定义图片尺寸.
+ */
 function mysite_image_setup() {
-    add_theme_support( 'post-thumbnails' );
-    add_image_size( 'hero-banner', 1600, 700, true );
-    add_image_size( 'product-card', 600, 420, true );
+	add_theme_support( 'post-thumbnails' );
+	add_image_size( 'hero-banner', 1600, 700, true );
+	add_image_size( 'product-card', 600, 420, true );
 }
-add_action( 'after_setup_theme', 'mysite_image_setup' );</div>
-      <div class="code-note">新增图片尺寸后，旧图通常需要重新生成缩略图。</div>
-    </article>
+add_action( 'after_setup_theme', 'mysite_image_setup' );</code></pre>
+<div class="code-note">新增图片尺寸后，旧图通常需要重新生成缩略图。<small>源文件 · snippets/05-media-images/05-01.php</small></div>
+<div class="related">相关案例 <a href="02-theme-setup-assets.html#case-02-01">02-01 主题初始化：标题、特色图、菜单</a><a href="06-menus-widgets-sidebars.html#case-06-01">06-01 注册多个菜单位置</a><a href="05-media-images.html#case-05-02">05-02 输出特色图并添加 class</a><a href="05-media-images.html#case-05-03">05-03 用 wp_get_attachment_image 输出图片</a></div></article>
+<article class="code-card" id="case-05-02">
+<div class="code-title"><h3>2. 输出特色图并添加 class</h3><span class="risk r低">低风险</span><span class="badge">基础</span></div>
+<details class="manual"><summary><strong>使用与验证</strong><span>配套使用</span><span>语法通过</span></summary><dl><dt>放置位置</dt><dd>文章循环内</dd><dt>使用关系</dt><dd>配套使用 · <a href="05-media-images.html#case-05-01">05-01</a></dd><dt>使用步骤</dt><dd>选用包含特色图的文章并调用卡片尺寸</dd><dt>验证方法</dt><dd>有图时输出 product-card__image，无图时无标签</dd><dt>回滚方法</dt><dd>恢复卡片的原图片输出</dd><dt>验证记录</dt><dd>2026-12-29 · PHP 语法通过，尚未在目标站点验证功能。</dd></dl></details>
+<div class="bar"><span class="kind">05-02 · PHP</span><button data-op="source">源码</button><button data-op="link">复制链接</button><button data-op="wrap" aria-pressed="false">换行</button><button data-op="lines" aria-pressed="false">行号</button><button data-op="copy">复制代码</button></div><pre class="code" tabindex="0"><code>&lt;?php
+/**
+ * 05-02 · 输出特色图并添加 class.
+ *
+ * @package PracticalCodeLibrary
+ */
 
-
-    <article class="code-card">
-      <div class="code-title">
-        <h3>2. 输出特色图并添加 class</h3>
-        <span class="badge">基础</span>
-      </div>
-      <div class="code">&lt;?php
 if ( has_post_thumbnail() ) {
-    the_post_thumbnail( 'product-card', array(
-        'class' =&gt; 'product-card__image',
-        'loading' =&gt; 'lazy',
-    ) );
-}</div>
-      <div class="code-note">the_post_thumbnail 可以传尺寸和属性数组。</div>
-    </article>
+	the_post_thumbnail(
+		'product-card',
+		array(
+			'class'   =&gt; 'product-card__image',
+			'loading' =&gt; 'lazy',
+		)
+	);
+}</code></pre>
+<div class="code-note">the_post_thumbnail 可以传尺寸和属性数组。<small>源文件 · snippets/05-media-images/05-02.php</small></div>
+<div class="related">相关案例 <a href="05-media-images.html#case-05-01">05-01 启用特色图和自定义图片尺寸</a><a href="05-media-images.html#case-05-03">05-03 用 wp_get_attachment_image 输出图片</a><a href="05-media-images.html#case-05-04">05-04 获取图片 Alt 文本</a></div></article>
+<article class="code-card" id="case-05-03">
+<div class="code-title"><h3>3. 用 wp_get_attachment_image 输出图片</h3><span class="risk r低">低风险</span><span class="badge">实用</span></div>
+<details class="manual"><summary><strong>使用与验证</strong><span>配套使用</span><span>语法通过</span></summary><dl><dt>放置位置</dt><dd>文章模板</dd><dt>使用关系</dt><dd>配套使用 · <a href="05-media-images.html#case-05-01">05-01</a></dd><dt>使用步骤</dt><dd>在主视觉区域输出当前特色图</dd><dt>验证方法</dt><dd>检查 hero__image 和实际加载尺寸</dd><dt>回滚方法</dt><dd>还原主视觉模板</dd><dt>验证记录</dt><dd>2026-12-29 · PHP 语法通过，尚未在目标站点验证功能。</dd></dl></details>
+<div class="bar"><span class="kind">05-03 · PHP</span><button data-op="source">源码</button><button data-op="link">复制链接</button><button data-op="wrap" aria-pressed="false">换行</button><button data-op="lines" aria-pressed="false">行号</button><button data-op="copy">复制代码</button></div><pre class="code" tabindex="0"><code>&lt;?php
+/**
+ * 05-03 · 用 wp_get_attachment_image 输出图片.
+ *
+ * @package PracticalCodeLibrary
+ */
 
-
-    <article class="code-card">
-      <div class="code-title">
-        <h3>3. 用 wp_get_attachment_image 输出图片</h3>
-        <span class="badge">实用</span>
-      </div>
-      <div class="code">&lt;?php
 $image_id = get_post_thumbnail_id();
 
 if ( $image_id ) {
-    echo wp_get_attachment_image(
-        $image_id,
-        'hero-banner',
-        false,
-        array( 'class' =&gt; 'hero__image' )
-    );
-}</div>
-      <div class="code-note">wp_get_attachment_image 会生成更完整的图片 HTML。</div>
-    </article>
+	echo wp_get_attachment_image(
+		$image_id,
+		'hero-banner',
+		false,
+		array( 'class' =&gt; 'hero__image' )
+	);
+}</code></pre>
+<div class="code-note">wp_get_attachment_image 会生成更完整的图片 HTML。<small>源文件 · snippets/05-media-images/05-03.php</small></div>
+<div class="related">相关案例 <a href="05-media-images.html#case-05-01">05-01 启用特色图和自定义图片尺寸</a><a href="05-media-images.html#case-05-02">05-02 输出特色图并添加 class</a><a href="05-media-images.html#case-05-04">05-04 获取图片 Alt 文本</a><a href="B1-products.html#case-B1-04">B1-04 规格表与 PDF 下载入口</a></div></article>
+<article class="code-card" id="case-05-04">
+<div class="code-title"><h3>4. 获取图片 Alt 文本</h3><span class="risk r低">低风险</span><span class="badge">SEO</span></div>
+<details class="manual"><summary><strong>使用与验证</strong><span>局部示例</span><span>语法通过</span></summary><dl><dt>放置位置</dt><dd>独立图片模板部分</dd><dt>使用关系</dt><dd>局部示例</dd><dt>使用步骤</dt><dd>空图会提前返回，请单独引入本例。先确认有特色图，在媒体库填写含引号的替代文本</dd><dt>验证方法</dt><dd>检查 alt 保留完整文本且没有多余属性</dd><dt>回滚方法</dt><dd>恢复图片标签及原替代文本</dd><dt>验证记录</dt><dd>2026-12-29 · PHP 语法通过，尚未在目标站点验证功能。</dd></dl></details>
+<div class="bar"><span class="kind">05-04 · PHP</span><button data-op="source">源码</button><button data-op="link">复制链接</button><button data-op="wrap" aria-pressed="false">换行</button><button data-op="lines" aria-pressed="false">行号</button><button data-op="copy">复制代码</button></div><pre class="code" tabindex="0"><code>&lt;?php
+/**
+ * 05-04 · 获取图片 Alt 文本.
+ *
+ * @package PracticalCodeLibrary
+ */
 
-
-    <article class="code-card">
-      <div class="code-title">
-        <h3>4. 获取图片 Alt 文本</h3>
-        <span class="badge">SEO</span>
-      </div>
-      <div class="code">&lt;?php
 $image_id = get_post_thumbnail_id();
+if ( ! $image_id ) {
+	return;
+}
 $alt = get_post_meta( $image_id, '_wp_attachment_image_alt', true );
 
-echo '&lt;img src="' . esc_url( get_the_post_thumbnail_url( null, 'large' ) ) . '" alt="' . esc_attr( $alt ) . '"&gt;';</div>
-      <div class="code-note">Alt 文本输出在属性中，要用 esc_attr。</div>
-    </article>
+echo '&lt;img src="' . esc_url( get_the_post_thumbnail_url( null, 'large' ) ) . '" alt="' . esc_attr( $alt ) . '"&gt;';</code></pre>
+<div class="code-note">Alt 文本输出在属性中，要用 esc_attr。<small>源文件 · snippets/05-media-images/05-04.php</small></div>
+<div class="related">相关案例 <a href="05-media-images.html#case-05-01">05-01 启用特色图和自定义图片尺寸</a><a href="05-media-images.html#case-05-02">05-02 输出特色图并添加 class</a><a href="05-media-images.html#case-05-03">05-03 用 wp_get_attachment_image 输出图片</a></div></article>
+<article class="code-card" id="case-05-05">
+<div class="code-title"><h3>5. 限制上传文件大小提示</h3><span class="risk r低">低风险</span><span class="badge">后台</span></div>
+<details class="manual"><summary><strong>使用与验证</strong><span>独立使用</span><span>语法通过</span></summary><dl><dt>放置位置</dt><dd>自定义功能插件</dd><dt>使用关系</dt><dd>独立使用</dd><dt>使用步骤</dt><dd>修改上传建议值并打开媒体库列表</dd><dt>验证方法</dt><dd>只有媒体库显示提示，不会阻止上传</dd><dt>回滚方法</dt><dd>移除 admin_notices 回调</dd><dt>验证记录</dt><dd>2026-12-29 · PHP 语法通过，尚未在目标站点验证功能。</dd></dl></details>
+<div class="bar"><span class="kind">05-05 · PHP</span><button data-op="source">源码</button><button data-op="link">复制链接</button><button data-op="wrap" aria-pressed="false">换行</button><button data-op="lines" aria-pressed="false">行号</button><button data-op="copy">复制代码</button></div><pre class="code" tabindex="0"><code>&lt;?php
+/**
+ * 05-05 · 限制上传文件大小提示.
+ *
+ * @package PracticalCodeLibrary
+ */
 
-
-    <article class="code-card">
-      <div class="code-title">
-        <h3>5. 限制上传文件大小提示</h3>
-        <span class="badge">后台</span>
-      </div>
-      <div class="code">&lt;?php
+/**
+ * 限制上传文件大小提示.
+ */
 function mysite_upload_size_notice() {
-    $screen = get_current_screen();
+	$screen = get_current_screen();
 
-    if ( 'upload' === $screen-&gt;id ) {
-        echo '&lt;div class="notice notice-info"&gt;&lt;p&gt;建议上传前压缩图片，避免超过 300KB。&lt;/p&gt;&lt;/div&gt;';
-    }
+	if ( 'upload' === $screen-&gt;id ) {
+		echo '&lt;div class="notice notice-info"&gt;&lt;p&gt;建议上传前压缩图片，避免超过 300KB。&lt;/p&gt;&lt;/div&gt;';
+	}
 }
-add_action( 'admin_notices', 'mysite_upload_size_notice' );</div>
-      <div class="code-note">可以在媒体库后台给维护人员加提示。</div>
-    </article>
+add_action( 'admin_notices', 'mysite_upload_size_notice' );</code></pre>
+<div class="code-note">可以在媒体库后台给维护人员加提示。<small>源文件 · snippets/05-media-images/05-05.php</small></div>
+<div class="related">相关案例 <a href="05-media-images.html#case-05-06">05-06 允许上传 SVG 示例</a><a href="14-security-permissions.html#case-14-01">14-01 权限检查</a></div></article>
+<article class="code-card" id="case-05-06">
+<div class="code-title"><h3>6. 允许上传 SVG 示例</h3><span class="risk r高">高风险</span><span class="badge">安全</span></div><p class="caution">只演示 MIME 白名单，不清理 SVG 内容。未部署可信的 SVG 清理机制时，不要启用此例。 移除过滤器并复核已上传文件</p>
+<details class="manual"><summary><strong>使用与验证</strong><span>局部示例</span><span>语法通过</span></summary><dl><dt>放置位置</dt><dd>自定义功能插件</dd><dt>使用关系</dt><dd>局部示例</dd><dt>使用步骤</dt><dd>仅在隔离环境配好 SVG 清理器后比较角色的 MIME 列表</dd><dt>验证方法</dt><dd>管理员列表新增 SVG，普通用户未因该例获准</dd><dt>回滚方法</dt><dd>移除过滤器并复核已上传文件</dd><dt>验证记录</dt><dd>2026-12-29 · PHP 语法通过，尚未在目标站点验证功能。</dd></dl></details>
+<div class="bar"><span class="kind">05-06 · PHP</span><button data-op="source">源码</button><button data-op="link">复制链接</button><button data-op="wrap" aria-pressed="false">换行</button><button data-op="lines" aria-pressed="false">行号</button><button data-op="fold" aria-expanded="true">收起</button><button data-op="copy">复制代码</button></div><pre class="code" tabindex="0"><code>&lt;?php
+/**
+ * 05-06 · 允许上传 SVG 示例.
+ *
+ * @package PracticalCodeLibrary
+ */
 
-
-    <article class="code-card">
-      <div class="code-title">
-        <h3>6. 允许上传 SVG 示例</h3>
-        <span class="badge">安全</span>
-      </div>
-      <div class="code">&lt;?php
+/**
+ * 允许上传 SVG 示例.
+ *
+ * @param array $mimes 扩展名映射.
+ */
 function mysite_allow_svg_uploads( $mimes ) {
-    if ( current_user_can( 'manage_options' ) ) {
-        $mimes['svg'] = 'image/svg+xml';
-    }
+	if ( current_user_can( 'manage_options' ) ) {
+		$mimes['svg'] = 'image/svg+xml';
+	}
 
-    return $mimes;
+	return $mimes;
 }
-add_filter( 'upload_mimes', 'mysite_allow_svg_uploads' );</div>
-      <div class="code-note">SVG 可能包含脚本风险，真实项目建议配合 SVG 清理库或专用插件。</div>
-    </article>
+add_filter( 'upload_mimes', 'mysite_allow_svg_uploads' );</code></pre>
+<div class="code-note">只演示 MIME 白名单，不清理 SVG 内容。未部署可信的 SVG 清理机制时，不要启用此例。<small>源文件 · snippets/05-media-images/05-06.php</small></div>
+<div class="related">相关案例 <a href="05-media-images.html#case-05-05">05-05 限制上传文件大小提示</a><a href="14-security-permissions.html#case-14-01">14-01 权限检查</a></div></article>
+<article class="code-card" id="case-05-07">
+<div class="code-title"><h3>7. 作者归档与博客详情页：自定义头像和简介</h3><span class="risk r低">低风险</span><span class="badge">实用</span></div>
+<details class="manual"><summary><strong>使用与验证</strong><span>独立使用</span><span>语法通过</span></summary><dl><dt>放置位置</dt><dd>author.php 或 single.php</dd><dt>使用关系</dt><dd>独立使用</dd><dt>使用步骤</dt><dd>替换作者 ID、头像及默认图片路径</dd><dt>验证方法</dt><dd>作者归档和文章详情作者一致，空简介不显示</dd><dt>回滚方法</dt><dd>还原模板及原头像映射</dd><dt>验证记录</dt><dd>2026-12-29 · PHP 语法通过，尚未在目标站点验证功能。</dd></dl></details>
+<div class="bar"><span class="kind">05-07 · PHP</span><button data-op="source">源码</button><button data-op="link">复制链接</button><button data-op="wrap" aria-pressed="false">换行</button><button data-op="lines" aria-pressed="false">行号</button><button data-op="fold" aria-expanded="true">收起</button><button data-op="copy">复制代码</button></div><pre class="code" tabindex="0"><code>&lt;?php
+/**
+ * 05-07 · 作者归档与博客详情页：自定义头像和简介.
+ *
+ * @package PracticalCodeLibrary
+ */
 
-
-    <article class="code-card">
-      <div class="code-title">
-        <h3>7. 作者归档与博客详情页：自定义头像和简介</h3>
-        <span class="badge">实用</span>
-      </div>
-      <div class="code">&lt;?php
-// 兼容作者归档页和普通文章详情页
+// 兼容作者归档页和普通文章详情页.
 $author_id = 0;
 
 if ( is_author() ) {
-    $author_id = get_queried_object_id();
+	$author_id = get_queried_object_id();
 } elseif ( is_singular( 'post' ) ) {
-    $author_id = (int) get_post_field( 'post_author', get_queried_object_id() );
+	$author_id = (int) get_post_field( 'post_author', get_queried_object_id() );
 }
 
-// 获取作者信息
+// 获取作者信息.
 $author_name = $author_id ? get_the_author_meta( 'display_name', $author_id ) : '';
 $author_bio  = $author_id ? get_the_author_meta( 'description', $author_id ) : '';
 
-// 作者头像映射（请按实际网站修改）
-$author_avatars = [
-    8  =&gt; '/wp-content/uploads/2024/06/kelin.webp',
-    12 =&gt; '/wp-content/uploads/2024/06/galen.webp',
-];
+// 作者头像映射（请按实际网站修改）.
+$author_avatars = array(
+	8  =&gt; '/wp-content/uploads/2024/06/kelin.webp',
+	12 =&gt; '/wp-content/uploads/2024/06/galen.webp',
+);
 ?&gt;
 
 &lt;?php if ( $author_id ) : ?&gt;
 &lt;div class="author-profile__avatar"&gt;
-    &lt;img class="author-avatar"
-         src="&lt;?php echo esc_url( home_url( $author_avatars[ $author_id ] ?? '/wp-content/uploads/2024/06/avatar-au.webp' ) ); ?&gt;"
-         alt="&lt;?php echo esc_attr( $author_name ); ?&gt;"
-         width="110"
-         height="110"
-         loading="eager"
-         decoding="async"&gt;
+	&lt;img class="author-avatar"
+		src="&lt;?php echo esc_url( home_url( $author_avatars[ $author_id ] ?? '/wp-content/uploads/2024/06/avatar-au.webp' ) ); ?&gt;"
+		alt="&lt;?php echo esc_attr( $author_name ); ?&gt;"
+		width="110"
+		height="110"
+		loading="eager"
+		decoding="async"&gt;
 &lt;/div&gt;
 &lt;?php endif; ?&gt;
 
 &lt;?php if ( $author_bio ) : ?&gt;
 &lt;p class="author-profile__bio"&gt;
-    &lt;?php echo esc_html( $author_bio ); ?&gt;
+	&lt;?php echo esc_html( $author_bio ); ?&gt;
 &lt;/p&gt;
-&lt;?php endif; ?&gt;</div>
-      <div class="code-note">适用于 author.php 和普通文章的 single.php。根据页面类型获取作者 ID；头像与简介分别独立判断，只有有效作者 ID 时才生成头像 URL。请根据实际站点修改头像映射及路径，并上传对应图片；未指定时使用默认头像。简介为空时不输出段落。若头像不在首屏，可将 eager 改为 lazy。此代码是独立模板片段，不要执行整个分类 PHP 文件。简介的 CSS 类名为 author-profile__bio，使用时检查现有样式。</div>
-    </article>
-    </section>
-
-    <section class="summary-box">
+&lt;?php endif; ?&gt;</code></pre>
+<div class="code-note">适用于 author.php 和普通文章的 single.php。根据页面类型获取作者 ID；头像与简介分别独立判断，只有有效作者 ID 时才生成头像 URL。请根据实际站点修改头像映射及路径，并上传对应图片；未指定时使用默认头像。简介为空时不输出段落。若头像不在首屏，可将 eager 改为 lazy。此代码是独立模板片段，只在对应模板位置使用。简介的 CSS 类名为 author-profile__bio，使用时检查现有样式。<small>源文件 · snippets/05-media-images/05-07.php</small></div>
+<div class="related">相关案例 <a href="15-users-roles-capabilities.html#case-15-05">15-05 添加用户资料字段</a><a href="15-users-roles-capabilities.html#case-15-06">15-06 保存用户资料字段</a></div></article></section><section class="summary-box">
       <h2>本页总结</h2>
       <p>媒体相关代码重点是图片尺寸、输出方式、Alt 文本和上传安全。图片处理好，SEO、性能和维护都会更稳定。</p>
-    </section>
-  </main>
+    </section><footer><span>← <a href="04-cpt-taxonomy.html">04 自定义文章类型与分类法</a></span><span><a href="06-menus-widgets-sidebars.html">06 菜单、小工具与侧边栏</a> →</span></footer></div><a class="up" href="#top" aria-label="返回顶部">↑</a>
+ <dialog id="source"><form method="dialog"><strong></strong><textarea readonly aria-label="源文件内容" spellcheck="false"></textarea><button>关闭源码</button></form></dialog>
+ <dialog id="desk" aria-labelledby="deskTitle"><div class="deskHead"><h2 id="deskTitle"></h2><button id="dismiss" aria-label="关闭窗口">关闭</button></div><div id="deskBody"></div><div id="notice" role="status"></div></dialog>
+ <div id="toast" role="status" hidden></div>
+ <dialog id="manual"><form method="dialog"><strong>浏览器未允许自动复制</strong><p>请手动复制下方已选中的内容。</p><textarea readonly aria-label="手动复制"></textarea><button>关闭</button></form></dialog></main>
 </body>
 </html>

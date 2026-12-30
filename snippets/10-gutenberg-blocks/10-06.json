@@ -1,0 +1,13 @@
+{
+  "version": 2,
+  "settings": {
+    "color": {
+      "palette": [
+        { "slug": "brand", "color": "#1e3a8a", "name": "Brand" }
+      ]
+    },
+    "spacing": {
+      "units": ["px", "rem", "%"]
+    }
+  }
+}

@@ -5,40 +5,40 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>12 Customizer 与 Settings API</title>
   <link rel="stylesheet" href="css/common.css">
+<script defer src="js/catalog.js"></script>
+  <script defer data-manual src="js/prism.min.js"></script>
+  <script defer src="js/views.js"></script>
+  <script defer src="js/personal.js"></script>
+  <script defer src="js/library.js"></script>
 </head>
 <body>
-  <main class="page">
-    <section class="hero">
+  <main class="page"><header id="top"><a class="brand" href="index.html"><b>WP</b> 实用代码知识库 <small>V2.3</small></a>
+ <div class="switch"><button id="learn" aria-pressed="true">学习</button><button id="quick" aria-pressed="false">速查</button></div></header>
+ <section class="finder" aria-label="全库搜索">
+ <div class="fields"><label class="search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg>
+ <input type="search" id="q" aria-label="搜索全库" placeholder="搜索业务、函数或案例编号" autocomplete="off"><kbd>/</kbd></label>
+ <select aria-label="专题分类" id="cat"><option value="">全部分类与业务</option><optgroup label="技术分类"><option value="01">01 Hooks 与 functions.php</option><option value="02">02 主题初始化与资源加载</option><option value="03">03 模板、Loop 与条件判断</option><option value="04">04 自定义文章类型与分类法</option><option value="05">05 媒体、图片与文件</option><option value="06">06 菜单、小工具与侧边栏</option><option value="07">07 后台 UI 与设置页</option><option value="08">08 插件结构与模块化</option><option value="09">09 短代码与内容组件</option><option value="10">10 Gutenberg 与区块支持</option><option value="11">11 Elementor 代码集成</option><option value="12">12 Customizer 与 Settings API</option><option value="13">13 表单、邮件与 AJAX</option><option value="14">14 安全、权限与数据处理</option><option value="15">15 用户、角色与权限</option><option value="16">16 REST API 与 AJAX</option><option value="17">17 SEO、Schema 与 wp_head</option><option value="18">18 性能、缓存与查询优化</option><option value="19">19 迁移、配置与环境</option><option value="20">20 调试、测试与维护</option></optgroup><optgroup label="业务专题"><option value="B1">B1 B2B 产品管理</option><option value="B2">B2 B2B 询盘管理</option><option value="B3">B3 SEO 与结构化数据</option><option value="B4">B4 广告追踪与转化分析</option><option value="B5">B5 多语言与海外站点</option><option value="B6">B6 网站性能与故障维护</option></optgroup></select>
+ <select aria-label="语言类型" id="lang"><option value="">全部类型</option><option>PHP</option><option>JavaScript</option><option>Shell</option><option>JSON</option><option>TXT</option><option>Markdown</option></select>
+ <select aria-label="风险等级" id="risk"><option value="">全部风险</option><option>低风险</option><option>中风险</option><option>高风险</option></select>
+ <button id="reset">重置</button></div>
+ <div class="facets">
+ <select id="place" aria-label="安装位置"><option value="">全部安装位置</option></select>
+ <select id="proof" aria-label="验证状态"><option value="">全部验证状态</option></select>
+ <select id="issue" aria-label="按故障现象查找"><option value="">按故障现象查找</option></select>
+ <button id="mine">☆ 我的资料</button><button id="coverage">兼容性与覆盖率</button>
+ </div>
+ <div id="storageHint" hidden role="status"></div><div id="diagnosis" hidden></div>
+ <div class="hot">常用搜索 <button>询盘</button><button>自定义文章类型</button><button>缓存</button><button>SEO</button><button>权限</button></div>
+ <div id="results" hidden><div class="count" role="status"></div><div class="hits"></div></div></section>
+ <div class="chapter"><details><summary>技术分类 · 20</summary><nav><a href="01-hooks-functions.html">01 Hooks 与 functions.php</a><a href="02-theme-setup-assets.html">02 主题初始化与资源加载</a><a href="03-template-loop-conditions.html">03 模板、Loop 与条件判断</a><a href="04-cpt-taxonomy.html">04 自定义文章类型与分类法</a><a href="05-media-images.html">05 媒体、图片与文件</a><a href="06-menus-widgets-sidebars.html">06 菜单、小工具与侧边栏</a><a href="07-admin-ui-settings.html">07 后台 UI 与设置页</a><a href="08-plugin-architecture.html">08 插件结构与模块化</a><a href="09-shortcodes-content.html">09 短代码与内容组件</a><a href="10-gutenberg-blocks.html">10 Gutenberg 与区块支持</a><a href="11-elementor-integration.html">11 Elementor 代码集成</a><a href="12-customizer-settings-api.html" aria-current="page">12 Customizer 与 Settings API</a><a href="13-forms-email-ajax.html">13 表单、邮件与 AJAX</a><a href="14-security-permissions.html">14 安全、权限与数据处理</a><a href="15-users-roles-capabilities.html">15 用户、角色与权限</a><a href="16-rest-api-ajax.html">16 REST API 与 AJAX</a><a href="17-seo-schema-head.html">17 SEO、Schema 与 wp_head</a><a href="18-performance-cache.html">18 性能、缓存与查询优化</a><a href="19-migration-config.html">19 迁移、配置与环境</a><a href="20-debug-testing-maintenance.html">20 调试、测试与维护</a></nav></details><details><summary>业务专题 · 6</summary><nav><a href="B1-products.html">B1 B2B 产品管理</a><a href="B2-enquiries.html">B2 B2B 询盘管理</a><a href="B3-seo.html">B3 SEO 与结构化数据</a><a href="B4-attribution.html">B4 广告追踪与转化分析</a><a href="B5-regions.html">B5 多语言与海外站点</a><a href="B6-operations.html">B6 网站性能与故障维护</a></nav></details><a href="#directory">本页目录</a><a href="#cases">直接看代码 ↓</a><a href="examples/lab.html" class="lab">询盘与转化演练 →</a><a href="examples/audit.html" class="audit">产品页离线诊断 →</a></div><div id="reading"><section class="hero">
       <div class="hero-card">
-        <h1>12 Customizer 与 Settings API</h1>
+        <h1 id="heading">12 Customizer 与 Settings API</h1>
         <p>整理 Customizer、theme_mod、option、sanitize_callback 和前台输出。</p>
       </div>
       <img src="assets/12-customizer-settings-api.svg" alt="12 Customizer 与 Settings API">
     </section>
 
-    <nav class="nav">
-      <a href="index.html">首页</a>
-      <a href="01-hooks-functions.html">01</a>
-      <a href="02-theme-setup-assets.html">02</a>
-      <a href="03-template-loop-conditions.html">03</a>
-      <a href="04-cpt-taxonomy.html">04</a>
-      <a href="05-media-images.html">05</a>
-      <a href="06-menus-widgets-sidebars.html">06</a>
-      <a href="07-admin-ui-settings.html">07</a>
-      <a href="08-plugin-architecture.html">08</a>
-      <a href="09-shortcodes-content.html">09</a>
-      <a href="10-gutenberg-blocks.html">10</a>
-      <a href="11-elementor-integration.html">11</a>
-      <a href="12-customizer-settings-api.html">12</a>
-      <a href="13-forms-email-ajax.html">13</a>
-      <a href="14-security-permissions.html">14</a>
-      <a href="15-users-roles-capabilities.html">15</a>
-      <a href="16-rest-api-ajax.html">16</a>
-      <a href="17-seo-schema-head.html">17</a>
-      <a href="18-performance-cache.html">18</a>
-      <a href="19-migration-config.html">19</a>
-      <a href="20-debug-testing-maintenance.html">20</a>
-    </nav>
+    
 
     <section class="card">
       <h2>本页关键词</h2>
@@ -65,133 +65,171 @@
       <h2>代码使用提醒</h2>
       <p>本页代码适合用于学习和研究。复制到正式网站前，请先备份，并优先在测试环境验证。</p>
       <p>涉及用户输入、后台保存、接口请求、删除操作和邮件发送时，要同时考虑权限、nonce、sanitize、validate 和 escape。</p>
-    </section>
+    </section><section id="directory" class="card"><h2>本页目录</h2><div class="toc"><a href="#case-12-01"><b>12-01</b> 添加 Customizer 文本设置</a><a href="#case-12-02"><b>12-02</b> 前台输出 theme_mod</a><a href="#case-12-03"><b>12-03</b> 添加颜色设置</a><a href="#case-12-04"><b>12-04</b> 输出动态 CSS</a><a href="#case-12-05"><b>12-05</b> Settings API 保存 option</a><a href="#case-12-06"><b>12-06</b> 读取 option 并输出</a></div></section><section id="cases" class="code-grid"><article class="code-card" id="case-12-01">
+<div class="code-title"><h3>1. 添加 Customizer 文本设置</h3><span class="risk r中">中风险</span><span class="badge">基础</span></div>
+<details class="manual"><summary><strong>使用与验证</strong><span>独立使用</span><span>语法通过</span></summary><dl><dt>放置位置</dt><dd>子主题 functions.php</dd><dt>使用关系</dt><dd>独立使用</dd><dt>使用步骤</dt><dd>经典主题打开定制器站点身份，修改页脚文字并发布</dd><dt>验证方法</dt><dd>重开定制器仍显示新值</dd><dt>回滚方法</dt><dd>先恢复原值再删除设置与控件</dd><dt>验证记录</dt><dd>2026-12-29 · PHP 语法通过，尚未在目标站点验证功能。</dd></dl></details>
+<div class="bar"><span class="kind">12-01 · PHP</span><button data-op="source">源码</button><button data-op="link">复制链接</button><button data-op="wrap" aria-pressed="false">换行</button><button data-op="lines" aria-pressed="false">行号</button><button data-op="fold" aria-expanded="true">收起</button><button data-op="copy">复制代码</button></div><pre class="code" tabindex="0"><code>&lt;?php
+/**
+ * 12-01 · 添加 Customizer 文本设置.
+ *
+ * @package PracticalCodeLibrary
+ */
 
-    <section class="code-grid">
-      
-    <article class="code-card">
-      <div class="code-title">
-        <h3>1. 添加 Customizer 文本设置</h3>
-        <span class="badge">基础</span>
-      </div>
-      <div class="code">&lt;?php
+/**
+ * 添加 Customizer 文本设置.
+ *
+ * @param WP_Customize_Manager $wp_customize 定制器实例.
+ */
 function mysite_customize_register( $wp_customize ) {
-    $wp_customize-&gt;add_setting( 'mysite_footer_text', array(
-        'default'           =&gt; '© My Website',
-        'sanitize_callback' =&gt; 'sanitize_text_field',
-    ) );
+	$wp_customize-&gt;add_setting(
+		'mysite_footer_text',
+		array(
+			'default'           =&gt; '© My Website',
+			'sanitize_callback' =&gt; 'sanitize_text_field',
+		)
+	);
 
-    $wp_customize-&gt;add_control( 'mysite_footer_text', array(
-        'label'   =&gt; '页脚版权文字',
-        'section' =&gt; 'title_tagline',
-        'type'    =&gt; 'text',
-    ) );
+	$wp_customize-&gt;add_control(
+		'mysite_footer_text',
+		array(
+			'label'   =&gt; '页脚版权文字',
+			'section' =&gt; 'title_tagline',
+			'type'    =&gt; 'text',
+		)
+	);
 }
-add_action( 'customize_register', 'mysite_customize_register' );</div>
-      <div class="code-note">Customizer 适合主题外观相关设置。</div>
-    </article>
+add_action( 'customize_register', 'mysite_customize_register' );</code></pre>
+<div class="code-note">Customizer 适合主题外观相关设置。<small>源文件 · snippets/12-customizer-settings-api/12-01.php</small></div>
+<div class="related">相关案例 <a href="12-customizer-settings-api.html#case-12-02">12-02 前台输出 theme_mod</a><a href="12-customizer-settings-api.html#case-12-03">12-03 添加颜色设置</a><a href="12-customizer-settings-api.html#case-12-04">12-04 输出动态 CSS</a></div></article>
+<article class="code-card" id="case-12-02">
+<div class="code-title"><h3>2. 前台输出 theme_mod</h3><span class="risk r低">低风险</span><span class="badge">基础</span></div>
+<details class="manual"><summary><strong>使用与验证</strong><span>配套使用</span><span>语法通过</span></summary><dl><dt>放置位置</dt><dd>footer.php</dd><dt>使用关系</dt><dd>配套使用 · <a href="12-customizer-settings-api.html#case-12-01">12-01</a></dd><dt>使用步骤</dt><dd>将输出放在版权区域，发布定制器修改</dd><dt>验证方法</dt><dd>前台版权文字同步更新，未设置时使用默认值</dd><dt>回滚方法</dt><dd>还原页脚模板</dd><dt>验证记录</dt><dd>2026-12-29 · PHP 语法通过，尚未在目标站点验证功能。</dd></dl></details>
+<div class="bar"><span class="kind">12-02 · PHP</span><button data-op="source">源码</button><button data-op="link">复制链接</button><button data-op="wrap" aria-pressed="false">换行</button><button data-op="lines" aria-pressed="false">行号</button><button data-op="copy">复制代码</button></div><pre class="code" tabindex="0"><code>&lt;?php
+/**
+ * 12-02 · 前台输出 theme_mod.
+ *
+ * @package PracticalCodeLibrary
+ */
 
-
-    <article class="code-card">
-      <div class="code-title">
-        <h3>2. 前台输出 theme_mod</h3>
-        <span class="badge">基础</span>
-      </div>
-      <div class="code">&lt;?php
 $footer_text = get_theme_mod( 'mysite_footer_text', '© My Website' );
 
-echo '&lt;p class="copyright"&gt;' . esc_html( $footer_text ) . '&lt;/p&gt;';</div>
-      <div class="code-note">前台输出必须 escape。</div>
-    </article>
+echo '&lt;p class="copyright"&gt;' . esc_html( $footer_text ) . '&lt;/p&gt;';</code></pre>
+<div class="code-note">前台输出必须 escape。<small>源文件 · snippets/12-customizer-settings-api/12-02.php</small></div>
+<div class="related">相关案例 <a href="12-customizer-settings-api.html#case-12-01">12-01 添加 Customizer 文本设置</a><a href="12-customizer-settings-api.html#case-12-03">12-03 添加颜色设置</a><a href="12-customizer-settings-api.html#case-12-04">12-04 输出动态 CSS</a></div></article>
+<article class="code-card" id="case-12-03">
+<div class="code-title"><h3>3. 添加颜色设置</h3><span class="risk r中">中风险</span><span class="badge">实用</span></div>
+<details class="manual"><summary><strong>使用与验证</strong><span>独立使用</span><span>语法通过</span></summary><dl><dt>放置位置</dt><dd>子主题 functions.php</dd><dt>使用关系</dt><dd>独立使用</dd><dt>使用步骤</dt><dd>确认定制器有 colors 区域，选择品牌色后发布</dd><dt>验证方法</dt><dd>重新打开后仍为所选十六进制色值</dd><dt>回滚方法</dt><dd>还原品牌色再移除控件</dd><dt>验证记录</dt><dd>2026-12-29 · PHP 语法通过，尚未在目标站点验证功能。</dd></dl></details>
+<div class="bar"><span class="kind">12-03 · PHP</span><button data-op="source">源码</button><button data-op="link">复制链接</button><button data-op="wrap" aria-pressed="false">换行</button><button data-op="lines" aria-pressed="false">行号</button><button data-op="fold" aria-expanded="true">收起</button><button data-op="copy">复制代码</button></div><pre class="code" tabindex="0"><code>&lt;?php
+/**
+ * 12-03 · 添加颜色设置.
+ *
+ * @package PracticalCodeLibrary
+ */
 
-
-    <article class="code-card">
-      <div class="code-title">
-        <h3>3. 添加颜色设置</h3>
-        <span class="badge">实用</span>
-      </div>
-      <div class="code">&lt;?php
+/**
+ * 添加颜色设置.
+ *
+ * @param WP_Customize_Manager $wp_customize 定制器实例.
+ */
 function mysite_customize_color( $wp_customize ) {
-    $wp_customize-&gt;add_setting( 'mysite_brand_color', array(
-        'default'           =&gt; '#1e3a8a',
-        'sanitize_callback' =&gt; 'sanitize_hex_color',
-    ) );
+	$wp_customize-&gt;add_setting(
+		'mysite_brand_color',
+		array(
+			'default'           =&gt; '#1e3a8a',
+			'sanitize_callback' =&gt; 'sanitize_hex_color',
+		)
+	);
 
-    $wp_customize-&gt;add_control(
-        new WP_Customize_Color_Control(
-            $wp_customize,
-            'mysite_brand_color',
-            array(
-                'label'   =&gt; '品牌颜色',
-                'section' =&gt; 'colors',
-            )
-        )
-    );
+	$wp_customize-&gt;add_control(
+		new WP_Customize_Color_Control(
+			$wp_customize,
+			'mysite_brand_color',
+			array(
+				'label'   =&gt; '品牌颜色',
+				'section' =&gt; 'colors',
+			)
+		)
+	);
 }
-add_action( 'customize_register', 'mysite_customize_color' );</div>
-      <div class="code-note">颜色值使用 sanitize_hex_color 更合适。</div>
-    </article>
+add_action( 'customize_register', 'mysite_customize_color' );</code></pre>
+<div class="code-note">颜色值使用 sanitize_hex_color 更合适。<small>源文件 · snippets/12-customizer-settings-api/12-03.php</small></div>
+<div class="related">相关案例 <a href="12-customizer-settings-api.html#case-12-01">12-01 添加 Customizer 文本设置</a><a href="12-customizer-settings-api.html#case-12-02">12-02 前台输出 theme_mod</a><a href="12-customizer-settings-api.html#case-12-04">12-04 输出动态 CSS</a></div></article>
+<article class="code-card" id="case-12-04">
+<div class="code-title"><h3>4. 输出动态 CSS</h3><span class="risk r中">中风险</span><span class="badge">实用</span></div>
+<details class="manual"><summary><strong>使用与验证</strong><span>配套使用</span><span>语法通过</span></summary><dl><dt>放置位置</dt><dd>子主题 functions.php</dd><dt>使用关系</dt><dd>配套使用 · <a href="12-customizer-settings-api.html#case-12-03">12-03</a></dd><dt>使用步骤</dt><dd>在样式中引用 var(--brand-color) 并更改品牌色</dd><dt>验证方法</dt><dd>检查根元素计算样式和实际应用颜色</dd><dt>回滚方法</dt><dd>先恢复引用该变量的 CSS 再删除输出钩子</dd><dt>验证记录</dt><dd>2026-12-29 · PHP 语法通过，尚未在目标站点验证功能。</dd></dl></details>
+<div class="bar"><span class="kind">12-04 · PHP</span><button data-op="source">源码</button><button data-op="link">复制链接</button><button data-op="wrap" aria-pressed="false">换行</button><button data-op="lines" aria-pressed="false">行号</button><button data-op="fold" aria-expanded="true">收起</button><button data-op="copy">复制代码</button></div><pre class="code" tabindex="0"><code>&lt;?php
+/**
+ * 12-04 · 输出动态 CSS.
+ *
+ * @package PracticalCodeLibrary
+ */
 
-
-    <article class="code-card">
-      <div class="code-title">
-        <h3>4. 输出动态 CSS</h3>
-        <span class="badge">实用</span>
-      </div>
-      <div class="code">&lt;?php
+/**
+ * 输出动态 CSS.
+ */
 function mysite_output_customizer_css() {
-    $color = get_theme_mod( 'mysite_brand_color', '#1e3a8a' );
-    ?&gt;
-    &lt;style&gt;
-        :root {
-            --brand-color: &lt;?php echo esc_html( $color ); ?&gt;;
-        }
-    &lt;/style&gt;
-    &lt;?php
+	$color = get_theme_mod( 'mysite_brand_color', '#1e3a8a' );
+	?&gt;
+	&lt;style&gt;
+		:root {
+			--brand-color: &lt;?php echo esc_html( $color ); ?&gt;;
+		}
+	&lt;/style&gt;
+	&lt;?php
 }
-add_action( 'wp_head', 'mysite_output_customizer_css' );</div>
-      <div class="code-note">输出 CSS 时也要确保值经过合适清理。</div>
-    </article>
+add_action( 'wp_head', 'mysite_output_customizer_css' );</code></pre>
+<div class="code-note">输出 CSS 时也要确保值经过合适清理。<small>源文件 · snippets/12-customizer-settings-api/12-04.php</small></div>
+<div class="related">相关案例 <a href="12-customizer-settings-api.html#case-12-01">12-01 添加 Customizer 文本设置</a><a href="12-customizer-settings-api.html#case-12-02">12-02 前台输出 theme_mod</a><a href="12-customizer-settings-api.html#case-12-03">12-03 添加颜色设置</a></div></article>
+<article class="code-card" id="case-12-05">
+<div class="code-title"><h3>5. Settings API 保存 option</h3><span class="risk r中">中风险</span><span class="badge">进阶</span></div>
+<details class="manual"><summary><strong>使用与验证</strong><span>局部示例</span><span>语法通过</span></summary><dl><dt>放置位置</dt><dd>自定义功能插件</dd><dt>使用关系</dt><dd>局部示例</dd><dt>使用步骤</dt><dd>另建使用 mysite_options 分组的设置表单，勿与 07-02 重复注册</dd><dt>验证方法</dt><dd>保存后 mysite_phone 为清理后的文本</dd><dt>回滚方法</dt><dd>还原共享选项并删除对应分组注册</dd><dt>验证记录</dt><dd>2026-12-29 · PHP 语法通过，尚未在目标站点验证功能。</dd></dl></details>
+<div class="bar"><span class="kind">12-05 · PHP</span><button data-op="source">源码</button><button data-op="link">复制链接</button><button data-op="wrap" aria-pressed="false">换行</button><button data-op="lines" aria-pressed="false">行号</button><button data-op="fold" aria-expanded="true">收起</button><button data-op="copy">复制代码</button></div><pre class="code" tabindex="0"><code>&lt;?php
+/**
+ * 12-05 · Settings API 保存 option.
+ *
+ * @package PracticalCodeLibrary
+ */
 
-
-    <article class="code-card">
-      <div class="code-title">
-        <h3>5. Settings API 保存 option</h3>
-        <span class="badge">进阶</span>
-      </div>
-      <div class="code">&lt;?php
+/**
+ * Settings API 保存 option.
+ */
 function mysite_register_options() {
-    register_setting( 'mysite_options', 'mysite_phone', array(
-        'type'              =&gt; 'string',
-        'sanitize_callback' =&gt; 'sanitize_text_field',
-        'default'           =&gt; '',
-    ) );
+	register_setting(
+		'mysite_options',
+		'mysite_phone',
+		array(
+			'type'              =&gt; 'string',
+			'sanitize_callback' =&gt; 'sanitize_text_field',
+			'default'           =&gt; '',
+		)
+	);
 }
-add_action( 'admin_init', 'mysite_register_options' );</div>
-      <div class="code-note">option 更适合插件或功能设置；theme_mod 更偏主题外观。</div>
-    </article>
+add_action( 'admin_init', 'mysite_register_options' );</code></pre>
+<div class="code-note">option 更适合插件或功能设置；theme_mod 更偏主题外观。<small>源文件 · snippets/12-customizer-settings-api/12-05.php</small></div>
+<div class="related">相关案例 <a href="12-customizer-settings-api.html#case-12-06">12-06 读取 option 并输出</a><a href="07-admin-ui-settings.html#case-07-02">07-02 注册设置项</a></div></article>
+<article class="code-card" id="case-12-06">
+<div class="code-title"><h3>6. 读取 option 并输出</h3><span class="risk r低">低风险</span><span class="badge">基础</span></div>
+<details class="manual"><summary><strong>使用与验证</strong><span>独立使用</span><span>语法通过</span></summary><dl><dt>放置位置</dt><dd>联系区模板</dd><dt>使用关系</dt><dd>独立使用</dd><dt>使用步骤</dt><dd>在设置页填写 mysite_phone，再测试空值</dd><dt>验证方法</dt><dd>有值时显示电话链接，空值时不输出</dd><dt>回滚方法</dt><dd>移除模板片段并恢复选项</dd><dt>验证记录</dt><dd>2026-12-29 · PHP 语法通过，尚未在目标站点验证功能。</dd></dl></details>
+<div class="bar"><span class="kind">12-06 · PHP</span><button data-op="source">源码</button><button data-op="link">复制链接</button><button data-op="wrap" aria-pressed="false">换行</button><button data-op="lines" aria-pressed="false">行号</button><button data-op="copy">复制代码</button></div><pre class="code" tabindex="0"><code>&lt;?php
+/**
+ * 12-06 · 读取 option 并输出.
+ *
+ * @package PracticalCodeLibrary
+ */
 
-
-    <article class="code-card">
-      <div class="code-title">
-        <h3>6. 读取 option 并输出</h3>
-        <span class="badge">基础</span>
-      </div>
-      <div class="code">&lt;?php
 $phone = get_option( 'mysite_phone', '' );
 
 if ( $phone ) {
-    echo '&lt;a href="tel:' . esc_attr( preg_replace( '/[^0-9+]/', '', $phone ) ) . '"&gt;' . esc_html( $phone ) . '&lt;/a&gt;';
-}</div>
-      <div class="code-note">电话链接 href 和显示文本要分别处理。</div>
-    </article>
-
-    </section>
-
-    <section class="summary-box">
+	echo '&lt;a href="tel:' . esc_attr( preg_replace( '/[^0-9+]/', '', $phone ) ) . '"&gt;' . esc_html( $phone ) . '&lt;/a&gt;';
+}</code></pre>
+<div class="code-note">电话链接 href 和显示文本要分别处理。<small>源文件 · snippets/12-customizer-settings-api/12-06.php</small></div>
+<div class="related">相关案例 <a href="12-customizer-settings-api.html#case-12-05">12-05 Settings API 保存 option</a><a href="07-admin-ui-settings.html#case-07-02">07-02 注册设置项</a></div></article></section><section class="summary-box">
       <h2>本页总结</h2>
       <p>Customizer 和 Settings API 都能保存设置。主题外观偏 theme_mod，功能配置偏 option，核心都是 sanitize 和 escape。</p>
-    </section>
-  </main>
+    </section><footer><span>← <a href="11-elementor-integration.html">11 Elementor 代码集成</a></span><span><a href="13-forms-email-ajax.html">13 表单、邮件与 AJAX</a> →</span></footer></div><a class="up" href="#top" aria-label="返回顶部">↑</a>
+ <dialog id="source"><form method="dialog"><strong></strong><textarea readonly aria-label="源文件内容" spellcheck="false"></textarea><button>关闭源码</button></form></dialog>
+ <dialog id="desk" aria-labelledby="deskTitle"><div class="deskHead"><h2 id="deskTitle"></h2><button id="dismiss" aria-label="关闭窗口">关闭</button></div><div id="deskBody"></div><div id="notice" role="status"></div></dialog>
+ <div id="toast" role="status" hidden></div>
+ <dialog id="manual"><form method="dialog"><strong>浏览器未允许自动复制</strong><p>请手动复制下方已选中的内容。</p><textarea readonly aria-label="手动复制"></textarea><button>关闭</button></form></dialog></main>
 </body>
 </html>

@@ -1,0 +1,223 @@
+{
+  "01": {
+    "file": "01-hooks-functions.html",
+    "title": "01 Hooks 与 functions.php",
+    "intro": "<section class=\"hero\">\n      <div class=\"hero-card\">\n        <h1 id=\"heading\">01 Hooks 与 functions.php</h1>\n        <p>系统理解 action、filter、优先级、参数数量、移除 hook 和自定义 hook。</p>\n      </div>\n      <img src=\"assets/01-hooks-functions.svg\" alt=\"01 Hooks 与 functions.php\">\n    </section>\n\n    \n\n    <section class=\"card\">\n      <h2>本页关键词</h2>\n      <div class=\"tag-list\">\n        <span>add_action</span>\n        <span>add_filter</span>\n        <span>priority</span>\n        <span>accepted_args</span>\n        <span>do_action</span>\n        <span>apply_filters</span>\n      </div>\n    </section>\n\n    <section class=\"card\">\n      <h2>学习目标</h2>\n      <ul class=\"checklist\">\n        <li>理解 action 和 filter 的区别</li>\n        <li>知道优先级和参数数量如何影响执行</li>\n        <li>会写自定义 hook 方便后续扩展</li>\n        <li>知道如何移除已经注册的 hook</li>\n      </ul>\n    </section>\n\n    <section class=\"card\">\n      <h2>代码使用提醒</h2>\n      <p>本页代码适合用于学习和研究。复制到正式网站前，请先备份，并优先在测试环境验证。</p>\n      <p>涉及用户输入、后台保存、接口请求、删除操作和邮件发送时，要同时考虑权限、nonce、sanitize、validate 和 escape。</p>\n    </section>",
+    "summary": "<section class=\"summary-box\">\n      <h2>本页总结</h2>\n      <p>Hooks 是 WordPress 代码体系的核心。熟练掌握 add_action、add_filter、优先级、参数和自定义 hook，后续主题和插件开发都会更清晰。</p>\n    </section>",
+    "desc": "系统理解 action、filter、优先级、参数数量、移除 hook 和自定义 hook。"
+  },
+  "02": {
+    "file": "02-theme-setup-assets.html",
+    "title": "02 主题初始化与资源加载",
+    "intro": "<section class=\"hero\">\n      <div class=\"hero-card\">\n        <h1 id=\"heading\">02 主题初始化与资源加载</h1>\n        <p>掌握主题支持、菜单、图片尺寸、CSS/JS 加载、条件加载和本地化脚本。</p>\n      </div>\n      <img src=\"assets/02-theme-setup-assets.svg\" alt=\"02 主题初始化与资源加载\">\n    </section>\n\n    \n\n    <section class=\"card\">\n      <h2>本页关键词</h2>\n      <div class=\"tag-list\">\n        <span>after_setup_theme</span>\n        <span>wp_enqueue_scripts</span>\n        <span>add_theme_support</span>\n        <span>wp_localize_script</span>\n        <span>conditional enqueue</span>\n      </div>\n    </section>\n\n    <section class=\"card\">\n      <h2>学习目标</h2>\n      <ul class=\"checklist\">\n        <li>会初始化主题功能</li>\n        <li>会正确加载 CSS 和 JS</li>\n        <li>会按页面条件加载资源</li>\n        <li>会把 PHP 数据传给 JavaScript</li>\n      </ul>\n    </section>\n\n    <section class=\"card\">\n      <h2>代码使用提醒</h2>\n      <p>本页代码适合用于学习和研究。复制到正式网站前，请先备份，并优先在测试环境验证。</p>\n      <p>涉及用户输入、后台保存、接口请求、删除操作和邮件发送时，要同时考虑权限、nonce、sanitize、validate 和 escape。</p>\n    </section>",
+    "summary": "<section class=\"summary-box\">\n      <h2>本页总结</h2>\n      <p>主题代码最常用的部分是 setup 和 enqueue。资源加载越规范，后期性能优化和维护越容易。</p>\n    </section>",
+    "desc": "掌握主题支持、菜单、图片尺寸、CSS/JS 加载、条件加载和本地化脚本。"
+  },
+  "03": {
+    "file": "03-template-loop-conditions.html",
+    "title": "03 模板、Loop 与条件判断",
+    "intro": "<section class=\"hero\">\n      <div class=\"hero-card\">\n        <h1 id=\"heading\">03 模板、Loop 与条件判断</h1>\n        <p>掌握模板输出、主循环、自定义查询、条件标签和模板片段。</p>\n      </div>\n      <img src=\"assets/03-template-loop-conditions.svg\" alt=\"03 模板、Loop 与条件判断\">\n    </section>\n\n    \n\n    <section class=\"card\">\n      <h2>本页关键词</h2>\n      <div class=\"tag-list\">\n        <span>The Loop</span>\n        <span>WP_Query</span>\n        <span>get_template_part</span>\n        <span>is_page</span>\n        <span>template hierarchy</span>\n      </div>\n    </section>\n\n    <section class=\"card\">\n      <h2>学习目标</h2>\n      <ul class=\"checklist\">\n        <li>会写基础 Loop</li>\n        <li>会写自定义 WP_Query</li>\n        <li>会用条件标签控制页面逻辑</li>\n        <li>会拆分模板片段</li>\n      </ul>\n    </section>\n\n    <section class=\"card\">\n      <h2>代码使用提醒</h2>\n      <p>本页代码适合用于学习和研究。复制到正式网站前，请先备份，并优先在测试环境验证。</p>\n      <p>涉及用户输入、后台保存、接口请求、删除操作和邮件发送时，要同时考虑权限、nonce、sanitize、validate 和 escape。</p>\n    </section>",
+    "summary": "<section class=\"summary-box\">\n      <h2>本页总结</h2>\n      <p>模板开发的核心是 Loop、WP_Query、条件标签和模板拆分。掌握这些后，就能改造多数 WordPress 前台结构。</p>\n    </section>",
+    "desc": "掌握模板输出、主循环、自定义查询、条件标签和模板片段。"
+  },
+  "04": {
+    "file": "04-cpt-taxonomy.html",
+    "title": "04 自定义文章类型与分类法",
+    "intro": "<section class=\"hero\">\n      <div class=\"hero-card\">\n        <h1 id=\"heading\">04 自定义文章类型与分类法</h1>\n        <p>整理 CPT、taxonomy、rewrite、归档页和后台菜单场景。</p>\n      </div>\n      <img src=\"assets/04-cpt-taxonomy.svg\" alt=\"04 自定义文章类型与分类法\">\n    </section>\n\n    \n\n    <section class=\"card\">\n      <h2>本页关键词</h2>\n      <div class=\"tag-list\">\n        <span>register_post_type</span>\n        <span>register_taxonomy</span>\n        <span>rewrite</span>\n        <span>archive</span>\n        <span>CPT</span>\n      </div>\n    </section>\n\n    <section class=\"card\">\n      <h2>学习目标</h2>\n      <ul class=\"checklist\">\n        <li>会注册 CPT</li>\n        <li>会注册自定义分类法</li>\n        <li>理解 rewrite 和 archive</li>\n        <li>知道 CPT 与 taxonomy 的搭配</li>\n      </ul>\n    </section>\n\n    <section class=\"card\">\n      <h2>代码使用提醒</h2>\n      <p>本页代码适合用于学习和研究。复制到正式网站前，请先备份，并优先在测试环境验证。</p>\n      <p>涉及用户输入、后台保存、接口请求、删除操作和邮件发送时，要同时考虑权限、nonce、sanitize、validate 和 escape。</p>\n    </section>",
+    "summary": "<section class=\"summary-box\">\n      <h2>本页总结</h2>\n      <p>CPT + taxonomy 是 WordPress 内容建模的核心能力。案例、项目、团队、资料库等都可以用这套思路管理。</p>\n    </section>",
+    "desc": "整理 CPT、taxonomy、rewrite、归档页和后台菜单场景。"
+  },
+  "05": {
+    "file": "05-media-images.html",
+    "title": "05 媒体、图片与文件",
+    "intro": "<section class=\"hero\">\n      <div class=\"hero-card\">\n        <h1 id=\"heading\">05 媒体、图片与文件</h1>\n        <p>整理特色图、图片尺寸、附件信息、Alt 文本、上传限制和 SVG 支持场景。</p>\n      </div>\n      <img src=\"assets/05-media-images.svg\" alt=\"05 媒体、图片与文件\">\n    </section>\n\n    \n\n    <section class=\"card\">\n      <h2>本页关键词</h2>\n      <div class=\"tag-list\">\n        <span>post thumbnails</span>\n        <span>add_image_size</span>\n        <span>wp_get_attachment_image</span>\n        <span>upload_mimes</span>\n        <span>alt</span>\n      </div>\n    </section>\n\n    <section class=\"card\">\n      <h2>学习目标</h2>\n      <ul class=\"checklist\">\n        <li>会启用特色图</li>\n        <li>会注册并输出图片尺寸</li>\n        <li>会读取附件 Alt</li>\n        <li>理解上传类型控制</li>\n        <li>知道 SVG 支持要谨慎</li>\n      </ul>\n    </section>\n\n    <section class=\"card\">\n      <h2>代码使用提醒</h2>\n      <p>本页代码适合用于学习和研究。复制到正式网站前，请先备份，并优先在测试环境验证。</p>\n      <p>涉及用户输入、后台保存、接口请求、删除操作和邮件发送时，要同时考虑权限、nonce、sanitize、validate 和 escape。</p>\n    </section>",
+    "summary": "<section class=\"summary-box\">\n      <h2>本页总结</h2>\n      <p>媒体相关代码重点是图片尺寸、输出方式、Alt 文本和上传安全。图片处理好，SEO、性能和维护都会更稳定。</p>\n    </section>",
+    "desc": "整理特色图、图片尺寸、附件信息、Alt 文本、上传限制和 SVG 支持场景。"
+  },
+  "06": {
+    "file": "06-menus-widgets-sidebars.html",
+    "title": "06 菜单、小工具与侧边栏",
+    "intro": "<section class=\"hero\">\n      <div class=\"hero-card\">\n        <h1 id=\"heading\">06 菜单、小工具与侧边栏</h1>\n        <p>整理菜单注册、输出、walker 基础、侧边栏和动态页脚场景。</p>\n      </div>\n      <img src=\"assets/06-menus-widgets-sidebars.svg\" alt=\"06 菜单、小工具与侧边栏\">\n    </section>\n\n    \n\n    <section class=\"card\">\n      <h2>本页关键词</h2>\n      <div class=\"tag-list\">\n        <span>register_nav_menus</span>\n        <span>wp_nav_menu</span>\n        <span>register_sidebar</span>\n        <span>dynamic_sidebar</span>\n        <span>walker</span>\n      </div>\n    </section>\n\n    <section class=\"card\">\n      <h2>学习目标</h2>\n      <ul class=\"checklist\">\n        <li>会注册多个菜单位置</li>\n        <li>会输出菜单并控制 HTML</li>\n        <li>会注册侧边栏</li>\n        <li>知道何时使用自定义 walker</li>\n      </ul>\n    </section>\n\n    <section class=\"card\">\n      <h2>代码使用提醒</h2>\n      <p>本页代码适合用于学习和研究。复制到正式网站前，请先备份，并优先在测试环境验证。</p>\n      <p>涉及用户输入、后台保存、接口请求、删除操作和邮件发送时，要同时考虑权限、nonce、sanitize、validate 和 escape。</p>\n    </section>",
+    "summary": "<section class=\"summary-box\">\n      <h2>本页总结</h2>\n      <p>菜单和侧边栏是主题可配置区域。会注册、输出和过滤后，就能把很多硬编码内容交给后台维护。</p>\n    </section>",
+    "desc": "整理菜单注册、输出、walker 基础、侧边栏和动态页脚场景。"
+  },
+  "07": {
+    "file": "07-admin-ui-settings.html",
+    "title": "07 后台 UI 与设置页",
+    "intro": "<section class=\"hero\">\n      <div class=\"hero-card\">\n        <h1 id=\"heading\">07 后台 UI 与设置页</h1>\n        <p>整理后台菜单页、Settings API、Dashboard Widget、Admin Notice 和后台资源加载。</p>\n      </div>\n      <img src=\"assets/07-admin-ui-settings.svg\" alt=\"07 后台 UI 与设置页\">\n    </section>\n\n    \n\n    <section class=\"card\">\n      <h2>本页关键词</h2>\n      <div class=\"tag-list\">\n        <span>admin_menu</span>\n        <span>settings API</span>\n        <span>admin_notices</span>\n        <span>wp_dashboard_setup</span>\n        <span>admin_enqueue_scripts</span>\n      </div>\n    </section>\n\n    <section class=\"card\">\n      <h2>学习目标</h2>\n      <ul class=\"checklist\">\n        <li>会添加后台菜单页</li>\n        <li>会保存简单设置</li>\n        <li>会添加后台提醒</li>\n        <li>会只在后台指定页面加载资源</li>\n      </ul>\n    </section>\n\n    <section class=\"card\">\n      <h2>代码使用提醒</h2>\n      <p>本页代码适合用于学习和研究。复制到正式网站前，请先备份，并优先在测试环境验证。</p>\n      <p>涉及用户输入、后台保存、接口请求、删除操作和邮件发送时，要同时考虑权限、nonce、sanitize、validate 和 escape。</p>\n    </section>",
+    "summary": "<section class=\"summary-box\">\n      <h2>本页总结</h2>\n      <p>后台 UI 代码能把维护流程产品化。设置页、提示、小组件和后台资源加载是非常实用的 WordPress 管理端能力。</p>\n    </section>",
+    "desc": "整理后台菜单页、Settings API、Dashboard Widget、Admin Notice 和后台资源加载。"
+  },
+  "08": {
+    "file": "08-plugin-architecture.html",
+    "title": "08 插件结构与模块化",
+    "intro": "<section class=\"hero\">\n      <div class=\"hero-card\">\n        <h1 id=\"heading\">08 插件结构与模块化</h1>\n        <p>整理插件头、目录结构、加载文件、激活停用、卸载和类封装。</p>\n      </div>\n      <img src=\"assets/08-plugin-architecture.svg\" alt=\"08 插件结构与模块化\">\n    </section>\n\n    \n\n    <section class=\"card\">\n      <h2>本页关键词</h2>\n      <div class=\"tag-list\">\n        <span>plugin header</span>\n        <span>activation hook</span>\n        <span>deactivation hook</span>\n        <span>uninstall.php</span>\n        <span>classes</span>\n      </div>\n    </section>\n\n    <section class=\"card\">\n      <h2>学习目标</h2>\n      <ul class=\"checklist\">\n        <li>会写最小插件</li>\n        <li>会拆分 include 文件</li>\n        <li>知道激活/停用/卸载区别</li>\n        <li>理解类封装插件入口</li>\n      </ul>\n    </section>\n\n    <section class=\"card\">\n      <h2>代码使用提醒</h2>\n      <p>本页代码适合用于学习和研究。复制到正式网站前，请先备份，并优先在测试环境验证。</p>\n      <p>涉及用户输入、后台保存、接口请求、删除操作和邮件发送时，要同时考虑权限、nonce、sanitize、validate 和 escape。</p>\n    </section>",
+    "summary": "<section class=\"summary-box\">\n      <h2>本页总结</h2>\n      <p>插件学习的重点不是把代码都放一起，而是理解生命周期、目录结构和模块化。这样后期扩展才不乱。</p>\n    </section>",
+    "desc": "整理插件头、目录结构、加载文件、激活停用、卸载和类封装。"
+  },
+  "09": {
+    "file": "09-shortcodes-content.html",
+    "title": "09 短代码与内容组件",
+    "intro": "<section class=\"hero\">\n      <div class=\"hero-card\">\n        <h1 id=\"heading\">09 短代码与内容组件</h1>\n        <p>整理短代码属性、包裹内容、输出缓冲、嵌套短代码和资源按需加载。</p>\n      </div>\n      <img src=\"assets/09-shortcodes-content.svg\" alt=\"09 短代码与内容组件\">\n    </section>\n\n    \n\n    <section class=\"card\">\n      <h2>本页关键词</h2>\n      <div class=\"tag-list\">\n        <span>add_shortcode</span>\n        <span>shortcode_atts</span>\n        <span>do_shortcode</span>\n        <span>ob_start</span>\n        <span>has_shortcode</span>\n      </div>\n    </section>\n\n    <section class=\"card\">\n      <h2>学习目标</h2>\n      <ul class=\"checklist\">\n        <li>会写返回 HTML 的短代码</li>\n        <li>会处理属性和内容</li>\n        <li>会检测短代码并按需加载资源</li>\n        <li>知道短代码命名避免冲突</li>\n      </ul>\n    </section>\n\n    <section class=\"card\">\n      <h2>代码使用提醒</h2>\n      <p>本页代码适合用于学习和研究。复制到正式网站前，请先备份，并优先在测试环境验证。</p>\n      <p>涉及用户输入、后台保存、接口请求、删除操作和邮件发送时，要同时考虑权限、nonce、sanitize、validate 和 escape。</p>\n    </section>",
+    "summary": "<section class=\"summary-box\">\n      <h2>本页总结</h2>\n      <p>短代码适合把可复用组件放进页面、文章或 Elementor。重点是 return、安全输出和资源按需加载。</p>\n    </section>",
+    "desc": "整理短代码属性、包裹内容、输出缓冲、嵌套短代码和资源按需加载。"
+  },
+  "10": {
+    "file": "10-gutenberg-blocks.html",
+    "title": "10 Gutenberg 与区块支持",
+    "intro": "<section class=\"hero\">\n      <div class=\"hero-card\">\n        <h1 id=\"heading\">10 Gutenberg 与区块支持</h1>\n        <p>整理主题支持、编辑器样式、区块样式、区块 Pattern 和禁用区块场景。</p>\n      </div>\n      <img src=\"assets/10-gutenberg-blocks.svg\" alt=\"10 Gutenberg 与区块支持\">\n    </section>\n\n    \n\n    <section class=\"card\">\n      <h2>本页关键词</h2>\n      <div class=\"tag-list\">\n        <span>Gutenberg</span>\n        <span>add_theme_support</span>\n        <span>register_block_style</span>\n        <span>block pattern</span>\n        <span>allowed_block_types_all</span>\n      </div>\n    </section>\n\n    <section class=\"card\">\n      <h2>学习目标</h2>\n      <ul class=\"checklist\">\n        <li>会添加区块编辑器主题支持</li>\n        <li>会加载编辑器样式</li>\n        <li>会注册区块样式和 Pattern</li>\n        <li>会限制可用区块</li>\n      </ul>\n    </section>\n\n    <section class=\"card\">\n      <h2>代码使用提醒</h2>\n      <p>本页代码适合用于学习和研究。复制到正式网站前，请先备份，并优先在测试环境验证。</p>\n      <p>涉及用户输入、后台保存、接口请求、删除操作和邮件发送时，要同时考虑权限、nonce、sanitize、validate 和 escape。</p>\n    </section>",
+    "summary": "<section class=\"summary-box\">\n      <h2>本页总结</h2>\n      <p>Gutenberg 代码不只涉及自定义区块，也包括主题支持、编辑器样式、区块样式、Pattern 和编辑权限控制。</p>\n    </section>",
+    "desc": "整理主题支持、编辑器样式、区块样式、区块 Pattern 和禁用区块场景。"
+  },
+  "11": {
+    "file": "11-elementor-integration.html",
+    "title": "11 Elementor 代码集成",
+    "intro": "<section class=\"hero\">\n      <div class=\"hero-card\">\n        <h1 id=\"heading\">11 Elementor 代码集成</h1>\n        <p>整理 Elementor 可用的短代码、模板判断、资源加载和常见维护场景。</p>\n      </div>\n      <img src=\"assets/11-elementor-integration.svg\" alt=\"11 Elementor 代码集成\">\n    </section>\n\n    \n\n    <section class=\"card\">\n      <h2>本页关键词</h2>\n      <div class=\"tag-list\">\n        <span>Elementor</span>\n        <span>shortcode</span>\n        <span>elementor/frontend/after_enqueue_scripts</span>\n        <span>is_plugin_active</span>\n      </div>\n    </section>\n\n    <section class=\"card\">\n      <h2>学习目标</h2>\n      <ul class=\"checklist\">\n        <li>会用短代码连接 Elementor</li>\n        <li>知道如何判断 Elementor 插件状态</li>\n        <li>会给 Elementor 前台加载资源</li>\n        <li>理解不要改 Elementor 核心文件</li>\n      </ul>\n    </section>\n\n    <section class=\"card\">\n      <h2>代码使用提醒</h2>\n      <p>本页代码适合用于学习和研究。复制到正式网站前，请先备份，并优先在测试环境验证。</p>\n      <p>涉及用户输入、后台保存、接口请求、删除操作和邮件发送时，要同时考虑权限、nonce、sanitize、validate 和 escape。</p>\n    </section>",
+    "summary": "<section class=\"summary-box\">\n      <h2>本页总结</h2>\n      <p>Elementor 集成建议通过短代码、hooks 和条件加载完成。不要改 Elementor 核心文件，避免更新后丢失。</p>\n    </section>",
+    "desc": "整理 Elementor 可用的短代码、模板判断、资源加载和常见维护场景。"
+  },
+  "12": {
+    "file": "12-customizer-settings-api.html",
+    "title": "12 Customizer 与 Settings API",
+    "intro": "<section class=\"hero\">\n      <div class=\"hero-card\">\n        <h1 id=\"heading\">12 Customizer 与 Settings API</h1>\n        <p>整理 Customizer、theme_mod、option、sanitize_callback 和前台输出。</p>\n      </div>\n      <img src=\"assets/12-customizer-settings-api.svg\" alt=\"12 Customizer 与 Settings API\">\n    </section>\n\n    \n\n    <section class=\"card\">\n      <h2>本页关键词</h2>\n      <div class=\"tag-list\">\n        <span>customize_register</span>\n        <span>get_theme_mod</span>\n        <span>register_setting</span>\n        <span>sanitize_callback</span>\n        <span>options</span>\n      </div>\n    </section>\n\n    <section class=\"card\">\n      <h2>学习目标</h2>\n      <ul class=\"checklist\">\n        <li>会添加 Customizer 设置</li>\n        <li>会用 Settings API 保存 option</li>\n        <li>理解 theme_mod 与 option 的区别</li>\n        <li>会安全输出设置值</li>\n      </ul>\n    </section>\n\n    <section class=\"card\">\n      <h2>代码使用提醒</h2>\n      <p>本页代码适合用于学习和研究。复制到正式网站前，请先备份，并优先在测试环境验证。</p>\n      <p>涉及用户输入、后台保存、接口请求、删除操作和邮件发送时，要同时考虑权限、nonce、sanitize、validate 和 escape。</p>\n    </section>",
+    "summary": "<section class=\"summary-box\">\n      <h2>本页总结</h2>\n      <p>Customizer 和 Settings API 都能保存设置。主题外观偏 theme_mod，功能配置偏 option，核心都是 sanitize 和 escape。</p>\n    </section>",
+    "desc": "整理 Customizer、theme_mod、option、sanitize_callback 和前台输出。"
+  },
+  "13": {
+    "file": "13-forms-email-ajax.html",
+    "title": "13 表单、邮件与 AJAX",
+    "intro": "<section class=\"hero\">\n      <div class=\"hero-card\">\n        <h1 id=\"heading\">13 表单、邮件与 AJAX</h1>\n        <p>整理 nonce、sanitize、wp_mail、admin-post、admin-ajax、提交记录和邮件模板。</p>\n      </div>\n      <img src=\"assets/13-forms-email-ajax.svg\" alt=\"13 表单、邮件与 AJAX\">\n    </section>\n\n    \n\n    <section class=\"card\">\n      <h2>本页关键词</h2>\n      <div class=\"tag-list\">\n        <span>wp_mail</span>\n        <span>nonce</span>\n        <span>admin_post</span>\n        <span>wp_ajax</span>\n        <span>sanitize</span>\n        <span>form</span>\n      </div>\n    </section>\n\n    <section class=\"card\">\n      <h2>学习目标</h2>\n      <ul class=\"checklist\">\n        <li>会处理普通表单提交</li>\n        <li>会处理 AJAX 表单</li>\n        <li>会发送邮件</li>\n        <li>知道如何保存提交记录</li>\n        <li>理解表单安全基本流程</li>\n      </ul>\n    </section>\n\n    <section class=\"card\">\n      <h2>代码使用提醒</h2>\n      <p>本页代码适合用于学习和研究。复制到正式网站前，请先备份，并优先在测试环境验证。</p>\n      <p>涉及用户输入、后台保存、接口请求、删除操作和邮件发送时，要同时考虑权限、nonce、sanitize、validate 和 escape。</p>\n    </section>",
+    "summary": "<section class=\"summary-box\">\n      <h2>本页总结</h2>\n      <p>表单代码要同时考虑安全、送达、记录和反馈。nonce、sanitize、wp_mail、admin-post/AJAX 是必须掌握的核心。</p>\n    </section>",
+    "desc": "整理 nonce、sanitize、wp_mail、admin-post、admin-ajax、提交记录和邮件模板。"
+  },
+  "14": {
+    "file": "14-security-permissions.html",
+    "title": "14 安全、权限与数据处理",
+    "intro": "<section class=\"hero\">\n      <div class=\"hero-card\">\n        <h1 id=\"heading\">14 安全、权限与数据处理</h1>\n        <p>整理 capability、nonce、sanitize、validate、escape、$wpdb prepare 和安全删除。</p>\n      </div>\n      <img src=\"assets/14-security-permissions.svg\" alt=\"14 安全、权限与数据处理\">\n    </section>\n\n    \n\n    <section class=\"card\">\n      <h2>本页关键词</h2>\n      <div class=\"tag-list\">\n        <span>current_user_can</span>\n        <span>wp_nonce</span>\n        <span>sanitize</span>\n        <span>escape</span>\n        <span>wpdb prepare</span>\n      </div>\n    </section>\n\n    <section class=\"card\">\n      <h2>学习目标</h2>\n      <ul class=\"checklist\">\n        <li>会做权限检查</li>\n        <li>会使用 nonce</li>\n        <li>会清理输入和转义输出</li>\n        <li>会安全写 SQL</li>\n        <li>知道删除操作要谨慎</li>\n      </ul>\n    </section>\n\n    <section class=\"card\">\n      <h2>代码使用提醒</h2>\n      <p>本页代码适合用于学习和研究。复制到正式网站前，请先备份，并优先在测试环境验证。</p>\n      <p>涉及用户输入、后台保存、接口请求、删除操作和邮件发送时，要同时考虑权限、nonce、sanitize、validate 和 escape。</p>\n    </section>",
+    "summary": "<section class=\"summary-box\">\n      <h2>本页总结</h2>\n      <p>安全代码的核心顺序是：权限检查 → nonce 验证 → 输入清理/验证 → 安全处理 → 输出转义。</p>\n    </section>",
+    "desc": "整理 capability、nonce、sanitize、validate、escape、$wpdb prepare 和安全删除。"
+  },
+  "15": {
+    "file": "15-users-roles-capabilities.html",
+    "title": "15 用户、角色与权限",
+    "intro": "<section class=\"hero\">\n      <div class=\"hero-card\">\n        <h1 id=\"heading\">15 用户、角色与权限</h1>\n        <p>整理创建角色、添加能力、限制后台菜单、用户字段和登录相关 hooks。</p>\n      </div>\n      <img src=\"assets/15-users-roles-capabilities.svg\" alt=\"15 用户、角色与权限\">\n    </section>\n\n    \n\n    <section class=\"card\">\n      <h2>本页关键词</h2>\n      <div class=\"tag-list\">\n        <span>roles</span>\n        <span>capabilities</span>\n        <span>add_role</span>\n        <span>current_user_can</span>\n        <span>user meta</span>\n      </div>\n    </section>\n\n    <section class=\"card\">\n      <h2>学习目标</h2>\n      <ul class=\"checklist\">\n        <li>理解角色和 capability</li>\n        <li>会创建自定义角色</li>\n        <li>会添加/移除能力</li>\n        <li>会给用户添加自定义字段</li>\n        <li>会限制后台访问</li>\n      </ul>\n    </section>\n\n    <section class=\"card\">\n      <h2>代码使用提醒</h2>\n      <p>本页代码适合用于学习和研究。复制到正式网站前，请先备份，并优先在测试环境验证。</p>\n      <p>涉及用户输入、后台保存、接口请求、删除操作和邮件发送时，要同时考虑权限、nonce、sanitize、validate 和 escape。</p>\n    </section>",
+    "summary": "<section class=\"summary-box\">\n      <h2>本页总结</h2>\n      <p>用户系统的代码核心是 capability。角色只是能力集合，真正安全判断应该基于 current_user_can。</p>\n    </section>",
+    "desc": "整理创建角色、添加能力、限制后台菜单、用户字段和登录相关 hooks。"
+  },
+  "16": {
+    "file": "16-rest-api-ajax.html",
+    "title": "16 REST API 与 AJAX",
+    "intro": "<section class=\"hero\">\n      <div class=\"hero-card\">\n        <h1 id=\"heading\">16 REST API 与 AJAX</h1>\n        <p>整理 admin-ajax、REST 路由、权限回调、nonce 和前端请求场景。</p>\n      </div>\n      <img src=\"assets/16-rest-api-ajax.svg\" alt=\"16 REST API 与 AJAX\">\n    </section>\n\n    \n\n    <section class=\"card\">\n      <h2>本页关键词</h2>\n      <div class=\"tag-list\">\n        <span>REST API</span>\n        <span>register_rest_route</span>\n        <span>admin-ajax</span>\n        <span>permission_callback</span>\n        <span>nonce</span>\n      </div>\n    </section>\n\n    <section class=\"card\">\n      <h2>学习目标</h2>\n      <ul class=\"checklist\">\n        <li>会写 admin-ajax 回调</li>\n        <li>会注册 REST API 路由</li>\n        <li>理解 permission_callback</li>\n        <li>会在前端请求接口</li>\n        <li>知道 AJAX 与 REST 的区别</li>\n      </ul>\n    </section>\n\n    <section class=\"card\">\n      <h2>代码使用提醒</h2>\n      <p>本页代码适合用于学习和研究。复制到正式网站前，请先备份，并优先在测试环境验证。</p>\n      <p>涉及用户输入、后台保存、接口请求、删除操作和邮件发送时，要同时考虑权限、nonce、sanitize、validate 和 escape。</p>\n    </section>",
+    "summary": "<section class=\"summary-box\">\n      <h2>本页总结</h2>\n      <p>AJAX 和 REST 都能处理异步请求。admin-ajax 更传统，REST 更适合结构化接口；二者都必须重视 nonce、权限和数据处理。</p>\n    </section>",
+    "desc": "整理 admin-ajax、REST 路由、权限回调、nonce 和前端请求场景。"
+  },
+  "17": {
+    "file": "17-seo-schema-head.html",
+    "title": "17 SEO、Schema 与 wp_head",
+    "intro": "<section class=\"hero\">\n      <div class=\"hero-card\">\n        <h1 id=\"heading\">17 SEO、Schema 与 wp_head</h1>\n        <p>整理 meta、canonical、Open Graph、JSON-LD、面包屑和标题过滤场景。</p>\n      </div>\n      <img src=\"assets/17-seo-schema-head.svg\" alt=\"17 SEO、Schema 与 wp_head\">\n    </section>\n\n    \n\n    <section class=\"card\">\n      <h2>本页关键词</h2>\n      <div class=\"tag-list\">\n        <span>wp_head</span>\n        <span>meta</span>\n        <span>schema</span>\n        <span>JSON-LD</span>\n        <span>document_title_parts</span>\n      </div>\n    </section>\n\n    <section class=\"card\">\n      <h2>学习目标</h2>\n      <ul class=\"checklist\">\n        <li>会输出基础 meta</li>\n        <li>理解避免和 SEO 插件冲突</li>\n        <li>会输出 JSON-LD</li>\n        <li>会做简单面包屑</li>\n        <li>知道标题过滤方式</li>\n      </ul>\n    </section>\n\n    <section class=\"card\">\n      <h2>代码使用提醒</h2>\n      <p>本页代码适合用于学习和研究。复制到正式网站前，请先备份，并优先在测试环境验证。</p>\n      <p>涉及用户输入、后台保存、接口请求、删除操作和邮件发送时，要同时考虑权限、nonce、sanitize、validate 和 escape。</p>\n    </section>",
+    "summary": "<section class=\"summary-box\">\n      <h2>本页总结</h2>\n      <p>SEO 代码可以处理 meta、OG、Schema 和标题，但如果已使用 SEO 插件，要避免重复输出和冲突。</p>\n    </section>",
+    "desc": "整理 meta、canonical、Open Graph、JSON-LD、面包屑和标题过滤场景。"
+  },
+  "18": {
+    "file": "18-performance-cache.html",
+    "title": "18 性能、缓存与查询优化",
+    "intro": "<section class=\"hero\">\n      <div class=\"hero-card\">\n        <h1 id=\"heading\">18 性能、缓存与查询优化</h1>\n        <p>整理 Transients、Object Cache、查询优化、禁用无用资源和 Heartbeat 场景。</p>\n      </div>\n      <img src=\"assets/18-performance-cache.svg\" alt=\"18 性能、缓存与查询优化\">\n    </section>\n\n    \n\n    <section class=\"card\">\n      <h2>本页关键词</h2>\n      <div class=\"tag-list\">\n        <span>transient</span>\n        <span>cache</span>\n        <span>WP_Query</span>\n        <span>dequeue</span>\n        <span>heartbeat</span>\n      </div>\n    </section>\n\n    <section class=\"card\">\n      <h2>学习目标</h2>\n      <ul class=\"checklist\">\n        <li>会使用 transient 缓存</li>\n        <li>会优化查询参数</li>\n        <li>会按需禁用资源</li>\n        <li>知道后台 Heartbeat 调整</li>\n        <li>理解缓存失效</li>\n      </ul>\n    </section>\n\n    <section class=\"card\">\n      <h2>代码使用提醒</h2>\n      <p>本页代码适合用于学习和研究。复制到正式网站前，请先备份，并优先在测试环境验证。</p>\n      <p>涉及用户输入、后台保存、接口请求、删除操作和邮件发送时，要同时考虑权限、nonce、sanitize、validate 和 escape。</p>\n    </section>",
+    "summary": "<section class=\"summary-box\">\n      <h2>本页总结</h2>\n      <p>性能优化不是只装缓存插件。代码层面要掌握按需加载、查询优化、缓存和缓存失效。</p>\n    </section>",
+    "desc": "整理 Transients、Object Cache、查询优化、禁用无用资源和 Heartbeat 场景。"
+  },
+  "19": {
+    "file": "19-migration-config.html",
+    "title": "19 迁移、配置与环境",
+    "intro": "<section class=\"hero\">\n      <div class=\"hero-card\">\n        <h1 id=\"heading\">19 迁移、配置与环境</h1>\n        <p>整理 wp-config、环境判断、URL 设置、上传路径、search-replace 和维护模式。</p>\n      </div>\n      <img src=\"assets/19-migration-config.svg\" alt=\"19 迁移、配置与环境\">\n    </section>\n\n    \n\n    <section class=\"card\">\n      <h2>本页关键词</h2>\n      <div class=\"tag-list\">\n        <span>wp-config.php</span>\n        <span>WP_HOME</span>\n        <span>WP_SITEURL</span>\n        <span>WP_ENVIRONMENT_TYPE</span>\n        <span>migration</span>\n      </div>\n    </section>\n\n    <section class=\"card\">\n      <h2>学习目标</h2>\n      <ul class=\"checklist\">\n        <li>理解 wp-config 常见配置</li>\n        <li>会区分开发/生产环境</li>\n        <li>知道迁移时 URL 和数据库配置重点</li>\n        <li>知道敏感信息不要上传</li>\n      </ul>\n    </section>\n\n    <section class=\"card\">\n      <h2>代码使用提醒</h2>\n      <p>本页代码适合用于学习和研究。复制到正式网站前，请先备份，并优先在测试环境验证。</p>\n      <p>涉及用户输入、后台保存、接口请求、删除操作和邮件发送时，要同时考虑权限、nonce、sanitize、validate 和 escape。</p>\n    </section>",
+    "summary": "<section class=\"summary-box\">\n      <h2>本页总结</h2>\n      <p>迁移和环境配置重点是 wp-config、URL、数据库和调试策略。真实密码和 API Key 不要进入公开代码仓库。</p>\n    </section>",
+    "desc": "整理 wp-config、环境判断、URL 设置、上传路径、search-replace 和维护模式。"
+  },
+  "20": {
+    "file": "20-debug-testing-maintenance.html",
+    "title": "20 调试、测试与维护",
+    "intro": "<section class=\"hero\">\n      <div class=\"hero-card\">\n        <h1 id=\"heading\">20 调试、测试与维护</h1>\n        <p>整理 WP_DEBUG、日志、Query Monitor 思路、错误处理、计划任务和维护清单。</p>\n      </div>\n      <img src=\"assets/20-debug-testing-maintenance.svg\" alt=\"20 调试、测试与维护\">\n    </section>\n\n    \n\n    <section class=\"card\">\n      <h2>本页关键词</h2>\n      <div class=\"tag-list\">\n        <span>WP_DEBUG</span>\n        <span>error_log</span>\n        <span>WP_Error</span>\n        <span>cron</span>\n        <span>maintenance</span>\n      </div>\n    </section>\n\n    <section class=\"card\">\n      <h2>学习目标</h2>\n      <ul class=\"checklist\">\n        <li>会开启调试日志</li>\n        <li>会写 error_log</li>\n        <li>会处理 WP_Error</li>\n        <li>会注册计划任务</li>\n        <li>知道维护检查清单</li>\n      </ul>\n    </section>\n\n    <section class=\"card\">\n      <h2>代码使用提醒</h2>\n      <p>本页代码适合用于学习和研究。复制到正式网站前，请先备份，并优先在测试环境验证。</p>\n      <p>涉及用户输入、后台保存、接口请求、删除操作和邮件发送时，要同时考虑权限、nonce、sanitize、validate 和 escape。</p>\n    </section>",
+    "summary": "<section class=\"summary-box\">\n      <h2>本页总结</h2>\n      <p>调试维护的重点是日志、错误处理、计划任务和复测流程。任何修复都要以备份和可回滚为前提。</p>\n    </section>",
+    "desc": "整理 WP_DEBUG、日志、Query Monitor 思路、错误处理、计划任务和维护清单。"
+  },
+  "B1": {
+    "title": "B1 B2B 产品管理",
+    "desc": "用 Vista CO-02 建产品档案，按系列和市场输出目录。",
+    "steps": [
+      "B2B 产品 → 产品系列，新建 Decking，别名 decking。",
+      "新建 Vista CO-02，填写型号 CO-02、表面 Double-sided、结构 7-hole，选择系列并上传特色图。",
+      "在产品正文逐行放置 [wpl_breadcrumbs]、[wpl_specs]、[wpl_regions]、[wpl_tracking] 和 [wpl_enquiry]，填写摘要后发布。",
+      "另建普通页面放入 [wpl_catalog series=\"decking\" limit=\"12\"]。点标题进入详情页，核对型号与附件。"
+    ],
+    "warning": "目录最多展示 48 项，适用于精选系列。归档使用主题原生列表；若详情页 404，核实路径冲突后重新保存固定链接。",
+    "file": "B1-products.html"
+  },
+  "B2": {
+    "title": "B2 B2B 询盘管理",
+    "desc": "从表单入库到销售跟进、CRM 投递及失败重试。",
+    "steps": [
+      "先在设置中配置隐私政策页和管理员测试邮箱。测试站使用邮件拦截器。",
+      "在公开产品加入 [wpl_enquiry]。分别以访客和登录用户填写邮箱、需求类别、项目说明，确认联系授权。",
+      "在企业询盘列表按标题核对意向与产品 ID，查看邮箱、留言和通知状态。",
+      "拦截邮件并模拟失败。前台应仍显示已接收，后台显示 failed。60 秒内重复提交相同内容应被拒绝。",
+      "在后台企业询盘中按阶段筛选，打开私有记录，填写负责人、日期及备注并更新。",
+      "需要接入 CRM 时先阅读 B2-06 和 README.md。未配置时停用外发；无 CRM 授权的询盘只在本站处理。"
+    ],
+    "warning": "accepted 只表示邮件调用被接受。上线另配限流、反垃圾、隐私告知和保留策略。短时缓存无法保证并发请求只写入一次。",
+    "file": "B2-enquiries.html"
+  },
+  "B3": {
+    "title": "B3 SEO 与结构化数据",
+    "desc": "搜索标题、分享卡片、规范链接和 JSON-LD 实体关联。",
+    "steps": [
+      "先检查现有主题及 SEO 插件输出。示例识别 Yoast、Rank Math、AIOSEO 的常用常量，可用 wpl_emit_seo 过滤器整体关闭。",
+      "补齐产品摘要、特色图和型号，正文插入 [wpl_breadcrumbs]。",
+      "查看前台源代码，核对 description、canonical、Organization、Product 和 BreadcrumbList。",
+      "对照另一篇产品和普通文章。确保型号、URL、导航顺序正确且未重复输出。",
+      "在产品编辑页配置搜索标题和描述，检查标题标签、og:url、og:image 与 twitter:card。",
+      "把页面源码放入「产品页离线诊断」，对照 WebPage 的语言、产品、组织和面包屑引用。"
+    ],
+    "warning": "没有真实价格、评分或库存时不生成这些字段。标记有助于表达内容，不能保证搜索展示。第三方接管时须实际检查页面源码。",
+    "file": "B3-seo.html"
+  },
+  "B4": {
+    "title": "B4 广告追踪与转化分析",
+    "desc": "首次与末次来源、独立授权、GA4 与 Meta 转化。",
+    "steps": [
+      "在产品正文放一次 [wpl_tracking]，另放 [wpl_enquiry] 和一个邮件或电话链接。",
+      "访问带 ?utm_source=facebook&utm_medium=paid_social&utm_campaign=decking 的产品链接，打开控制台查看 window.dataLayer。",
+      "勾选分析后在同一标签页进入第二个带 utm_source=google 的产品页，检查首次、末次来源随成功询盘保存。",
+      "使用离线演练核对授权组合与失败分支。跟踪联系点击和成功提交两种事件，不能将点击计为询盘。",
+      "可选择 GTM 数据层或 B4-05 直接适配。若通过 GTM 触发广告，还需校验 wpl_ads_allowed。不要为同一渠道重复触发。"
+    ],
+    "warning": "分析授权在当前标签页会话中保存；广告授权每个产品页独立选择。撤回不会追溯删除已入库记录。站点需自行管理标签加载、授权告知和历史数据。",
+    "file": "B4-attribution.html"
+  },
+  "B5": {
+    "title": "B5 多语言与海外站点",
+    "desc": "四市场产品映射、英德波界面、译本检查和双向 hreflang。",
+    "steps": [
+      "为美国、澳洲分别创建产品，独立翻译标题、摘要与正文。两篇的翻译组都填 vista-co02，市场分别选 en-US 与 en-AU。",
+      "在两篇正文加入 [wpl_regions]，创建 /us/contact/ 与 /au/contact/ 页面，或用 wpl_markets 修改路径。",
+      "核对两个页面的 hreflang 均包含自身和对方，canonical 指向各自地址。",
+      "将其中一篇设为草稿，另一个页面不应再指向该草稿。恢复后检查区域目录筛选和缓存。",
+      "增加德语和波兰语译本，核对 lang、规格、授权和表单文案。在编辑页查看译本提示。",
+      "用离线诊断导入各市场 HTML，逐页核对回链。x-default 默认指向同组美国版本，不存在时省略。"
+    ],
+    "warning": "产品内容仍需独立翻译。检测到 WPML 或 Polylang 时让出 lang 和 hreflang，需另核对界面标签、市场切换器与第三方语言设置。",
+    "file": "B5-regions.html"
+  },
+  "B6": {
+    "title": "B6 网站性能与故障维护",
+    "desc": "首图加载、缓存隔离、SQL 对照与通知巡检。",
+    "steps": [
+      "在测试站创建目录，退出登录后连续访问两次。使用查询监控工具比较相同条件下的产品列表查询。",
+      "更新产品、改变系列或市场，再次访问列表。多语言和不同筛选条件应各自返回正确产品。",
+      "管理员运行一次计划事件 wpl_daily_review，或等待到期后触发 WP-Cron。打开仪表盘检查时间与通知计数。",
+      "模拟邮件失败并再次运行巡检。进入企业询盘人工核对，完成测试后停用插件并确认事件清除。",
+      "如主题未展示首图，使用 [wpl_hero]。用离线诊断检查图片尺寸、懒加载冲突和头部脚本。",
+      "在工具菜单运行产品目录性能对照测试，记录不同筛选条件下的耗时及查询次数。"
+    ],
+    "warning": "本例只缓存 ID，不处理 CDN 和页面缓存。巡检统计历史 failed 及 pending 记录，不表示当前未处理工单数；它不会自动重发邮件或删除数据。",
+    "file": "B6-operations.html"
+  }
+}

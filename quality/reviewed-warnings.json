@@ -1,0 +1,92 @@
+[
+  {
+    "path": "snippets/04-cpt-taxonomy/04-04.php",
+    "rule": "WordPress.DB.SlowDBQuery.slow_db_query_tax_query",
+    "context": "'tax_query'      => array(",
+    "message": "Detected usage of tax_query, possible slow query.",
+    "owner": "知识库维护者",
+    "reviewed": "2026-12-29",
+    "reason": "按项目分类筛选，限 12 条且不分页。扩大数据量前测量查询。"
+  },
+  {
+    "path": "snippets/18-performance-cache/18-01.php",
+    "rule": "WordPress.DB.SlowDBQuery.slow_db_query_meta_key",
+    "context": "'meta_key'         => '_featured',",
+    "message": "Detected usage of meta_key, possible slow query.",
+    "owner": "知识库维护者",
+    "reviewed": "2026-12-29",
+    "reason": "推荐标记按值查询，限五篇，按语言与版本缓存。监测冷缓存开销。"
+  },
+  {
+    "path": "snippets/18-performance-cache/18-01.php",
+    "rule": "WordPress.DB.SlowDBQuery.slow_db_query_meta_value",
+    "context": "'meta_value'       => '1',",
+    "message": "Detected usage of meta_value, possible slow query.",
+    "owner": "知识库维护者",
+    "reviewed": "2026-12-29",
+    "reason": "推荐标记按值查询，限五篇，按语言与版本缓存。监测冷缓存开销。"
+  },
+  {
+    "path": "snippets/20-debug-testing-maintenance/20-02.php",
+    "rule": "WordPress.PHP.DevelopmentFunctions.error_log_error_log",
+    "context": "error_log( 'Notification failed #' . absint( $id ) );",
+    "message": "error_log() found. Debug code should not normally be used in production.",
+    "owner": "知识库维护者",
+    "reviewed": "2026-12-29",
+    "reason": "只在开发环境且 WP_DEBUG 开启时记录通知失败的数字编号，排查后移除。"
+  },
+  {
+    "path": "snippets/B1-products/b1-03.php",
+    "rule": "WordPress.DB.SlowDBQuery.slow_db_query_tax_query",
+    "context": "$query['tax_query'] = array(",
+    "message": "Detected usage of tax_query, possible slow query.",
+    "owner": "知识库维护者",
+    "reviewed": "2026-12-29",
+    "reason": "目录系列与市场筛选有业务用途，最多 48 条，匿名缓存。上线前检查联合过滤成本。"
+  },
+  {
+    "path": "snippets/B1-products/b1-03.php",
+    "rule": "WordPress.DB.SlowDBQuery.slow_db_query_meta_key",
+    "context": "$query['meta_key']   = '_wpl_market';",
+    "message": "Detected usage of meta_key, possible slow query.",
+    "owner": "知识库维护者",
+    "reviewed": "2026-12-29",
+    "reason": "目录系列与市场筛选有业务用途，最多 48 条，匿名缓存。上线前检查联合过滤成本。"
+  },
+  {
+    "path": "snippets/B1-products/b1-03.php",
+    "rule": "WordPress.DB.SlowDBQuery.slow_db_query_meta_value",
+    "context": "$query['meta_value'] = $market;",
+    "message": "Detected usage of meta_value, possible slow query.",
+    "owner": "知识库维护者",
+    "reviewed": "2026-12-29",
+    "reason": "目录系列与市场筛选有业务用途，最多 48 条，匿名缓存。上线前检查联合过滤成本。"
+  },
+  {
+    "path": "snippets/B5-regions/b5-02.php",
+    "rule": "WordPress.DB.SlowDBQuery.slow_db_query_meta_key",
+    "context": "'meta_key'       => '_wpl_group',",
+    "message": "Detected usage of meta_key, possible slow query.",
+    "owner": "知识库维护者",
+    "reviewed": "2026-12-29",
+    "reason": "通过翻译组查找对应市场。上线前测量头部与切换器的重复调用。"
+  },
+  {
+    "path": "snippets/B5-regions/b5-02.php",
+    "rule": "WordPress.DB.SlowDBQuery.slow_db_query_meta_value",
+    "context": "'meta_value'     => $group,",
+    "message": "Detected usage of meta_value, possible slow query.",
+    "owner": "知识库维护者",
+    "reviewed": "2026-12-29",
+    "reason": "通过翻译组查找对应市场。上线前测量头部与切换器的重复调用。"
+  },
+  {
+    "path": "snippets/B6-operations/b6-03.php",
+    "rule": "WordPress.DB.SlowDBQuery.slow_db_query_meta_query",
+    "context": "'meta_query'     => array(",
+    "message": "Detected usage of meta_query, possible slow query.",
+    "owner": "知识库维护者",
+    "reviewed": "2026-12-29",
+    "reason": "每日统计未确认通知。历史记录增加时核查查询计划与耗时。"
+  }
+]

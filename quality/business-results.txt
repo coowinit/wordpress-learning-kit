@@ -1,0 +1,69 @@
+8.3.38 6.8.3
+PASS B1-01 register
+PASS B1-02 SKU
+PASS B5-01 region
+PASS B5-02 translations
+PASS B1-03 filter
+PASS B1-04 spec
+PASS B2-01 form
+PASS B4-01 consent
+PASS B5-04 switch
+PASS B3-01 meta
+PASS B3-02 Organization
+PASS B3-03 Product
+PASS B3-04 BreadcrumbList
+PASS B5-03 hreflang
+PASS B3-05 sharing
+PASS B3-06 graph
+PASS B5-03 default
+PASS B6-06 guest
+PASS B6-05 missing image
+PASS B3-05 editor
+PASS B3-05 conflict
+PASS B6-06 cache cycle
+PASS B6-06 results
+PASS B6-06 invalid market
+PASS B5-06 four versions
+PASS B5-06 request reuse
+PASS B5-06 duplicate
+PASS B5-06 regroup
+PASS B5-05 html
+PASS B5-05 form
+PASS B5-05 navigation
+PASS B5-05 polish
+PASS B6-05 one hero
+PASS B5-06 restored
+PASS B6-01 cache
+PASS B6-02 refresh
+PASS B5-02 draft
+PASS B2-02 invalid
+PASS B2-02 saved
+PASS B2-02 duplicate
+PASS B2-03 failed mail retained
+PASS B6-03 review
+PASS B6-04 dashboard
+PASS B2-03 stored event
+PASS B2-03 partial rollback
+PASS B2-02 busy
+PASS B2-02 retry
+PASS B6-02 removal
+PASS B1-03 bad market
+PASS B2-05 new
+PASS B2-06 disabled
+PASS B4-06 opt out
+PASS B4-06 reject invalid
+PASS B2-05 bad nonce
+PASS B2-05 bad date
+PASS B2-05 update
+PASS B2-05 timeline
+PASS B2-05 guest denied
+PASS B2-06 no permission
+PASS B4-06 first last
+PASS B2-06 queued
+PASS B2-06 temporary failure
+PASS B2-06 accepted
+PASS B2-06 mapping
+PASS B2-06 skip accepted
+PASS B2-06 permanent failure
+PASS B2-06 bounded retries
+PASS plugin cleanup

@@ -1,0 +1,9 @@
+<?xml version="1.0"?>
+<ruleset name="Practical Code Library">
+ <description>WordPress coding standards for indexed examples. Keep the stable case filename for the single class example.</description>
+ <arg name="extensions" value="php"/>
+ <rule ref="WordPress"/>
+ <rule ref="WordPress.Files.FileName.InvalidClassFileName">
+  <exclude-pattern>*/08-plugin-architecture/08-06.php</exclude-pattern>
+ </rule>
+</ruleset>

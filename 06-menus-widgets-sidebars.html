@@ -5,40 +5,40 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>06 菜单、小工具与侧边栏</title>
   <link rel="stylesheet" href="css/common.css">
+<script defer src="js/catalog.js"></script>
+  <script defer data-manual src="js/prism.min.js"></script>
+  <script defer src="js/views.js"></script>
+  <script defer src="js/personal.js"></script>
+  <script defer src="js/library.js"></script>
 </head>
 <body>
-  <main class="page">
-    <section class="hero">
+  <main class="page"><header id="top"><a class="brand" href="index.html"><b>WP</b> 实用代码知识库 <small>V2.3</small></a>
+ <div class="switch"><button id="learn" aria-pressed="true">学习</button><button id="quick" aria-pressed="false">速查</button></div></header>
+ <section class="finder" aria-label="全库搜索">
+ <div class="fields"><label class="search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg>
+ <input type="search" id="q" aria-label="搜索全库" placeholder="搜索业务、函数或案例编号" autocomplete="off"><kbd>/</kbd></label>
+ <select aria-label="专题分类" id="cat"><option value="">全部分类与业务</option><optgroup label="技术分类"><option value="01">01 Hooks 与 functions.php</option><option value="02">02 主题初始化与资源加载</option><option value="03">03 模板、Loop 与条件判断</option><option value="04">04 自定义文章类型与分类法</option><option value="05">05 媒体、图片与文件</option><option value="06">06 菜单、小工具与侧边栏</option><option value="07">07 后台 UI 与设置页</option><option value="08">08 插件结构与模块化</option><option value="09">09 短代码与内容组件</option><option value="10">10 Gutenberg 与区块支持</option><option value="11">11 Elementor 代码集成</option><option value="12">12 Customizer 与 Settings API</option><option value="13">13 表单、邮件与 AJAX</option><option value="14">14 安全、权限与数据处理</option><option value="15">15 用户、角色与权限</option><option value="16">16 REST API 与 AJAX</option><option value="17">17 SEO、Schema 与 wp_head</option><option value="18">18 性能、缓存与查询优化</option><option value="19">19 迁移、配置与环境</option><option value="20">20 调试、测试与维护</option></optgroup><optgroup label="业务专题"><option value="B1">B1 B2B 产品管理</option><option value="B2">B2 B2B 询盘管理</option><option value="B3">B3 SEO 与结构化数据</option><option value="B4">B4 广告追踪与转化分析</option><option value="B5">B5 多语言与海外站点</option><option value="B6">B6 网站性能与故障维护</option></optgroup></select>
+ <select aria-label="语言类型" id="lang"><option value="">全部类型</option><option>PHP</option><option>JavaScript</option><option>Shell</option><option>JSON</option><option>TXT</option><option>Markdown</option></select>
+ <select aria-label="风险等级" id="risk"><option value="">全部风险</option><option>低风险</option><option>中风险</option><option>高风险</option></select>
+ <button id="reset">重置</button></div>
+ <div class="facets">
+ <select id="place" aria-label="安装位置"><option value="">全部安装位置</option></select>
+ <select id="proof" aria-label="验证状态"><option value="">全部验证状态</option></select>
+ <select id="issue" aria-label="按故障现象查找"><option value="">按故障现象查找</option></select>
+ <button id="mine">☆ 我的资料</button><button id="coverage">兼容性与覆盖率</button>
+ </div>
+ <div id="storageHint" hidden role="status"></div><div id="diagnosis" hidden></div>
+ <div class="hot">常用搜索 <button>询盘</button><button>自定义文章类型</button><button>缓存</button><button>SEO</button><button>权限</button></div>
+ <div id="results" hidden><div class="count" role="status"></div><div class="hits"></div></div></section>
+ <div class="chapter"><details><summary>技术分类 · 20</summary><nav><a href="01-hooks-functions.html">01 Hooks 与 functions.php</a><a href="02-theme-setup-assets.html">02 主题初始化与资源加载</a><a href="03-template-loop-conditions.html">03 模板、Loop 与条件判断</a><a href="04-cpt-taxonomy.html">04 自定义文章类型与分类法</a><a href="05-media-images.html">05 媒体、图片与文件</a><a href="06-menus-widgets-sidebars.html" aria-current="page">06 菜单、小工具与侧边栏</a><a href="07-admin-ui-settings.html">07 后台 UI 与设置页</a><a href="08-plugin-architecture.html">08 插件结构与模块化</a><a href="09-shortcodes-content.html">09 短代码与内容组件</a><a href="10-gutenberg-blocks.html">10 Gutenberg 与区块支持</a><a href="11-elementor-integration.html">11 Elementor 代码集成</a><a href="12-customizer-settings-api.html">12 Customizer 与 Settings API</a><a href="13-forms-email-ajax.html">13 表单、邮件与 AJAX</a><a href="14-security-permissions.html">14 安全、权限与数据处理</a><a href="15-users-roles-capabilities.html">15 用户、角色与权限</a><a href="16-rest-api-ajax.html">16 REST API 与 AJAX</a><a href="17-seo-schema-head.html">17 SEO、Schema 与 wp_head</a><a href="18-performance-cache.html">18 性能、缓存与查询优化</a><a href="19-migration-config.html">19 迁移、配置与环境</a><a href="20-debug-testing-maintenance.html">20 调试、测试与维护</a></nav></details><details><summary>业务专题 · 6</summary><nav><a href="B1-products.html">B1 B2B 产品管理</a><a href="B2-enquiries.html">B2 B2B 询盘管理</a><a href="B3-seo.html">B3 SEO 与结构化数据</a><a href="B4-attribution.html">B4 广告追踪与转化分析</a><a href="B5-regions.html">B5 多语言与海外站点</a><a href="B6-operations.html">B6 网站性能与故障维护</a></nav></details><a href="#directory">本页目录</a><a href="#cases">直接看代码 ↓</a><a href="examples/lab.html" class="lab">询盘与转化演练 →</a><a href="examples/audit.html" class="audit">产品页离线诊断 →</a></div><div id="reading"><section class="hero">
       <div class="hero-card">
-        <h1>06 菜单、小工具与侧边栏</h1>
+        <h1 id="heading">06 菜单、小工具与侧边栏</h1>
         <p>整理菜单注册、输出、walker 基础、侧边栏和动态页脚场景。</p>
       </div>
       <img src="assets/06-menus-widgets-sidebars.svg" alt="06 菜单、小工具与侧边栏">
     </section>
 
-    <nav class="nav">
-      <a href="index.html">首页</a>
-      <a href="01-hooks-functions.html">01</a>
-      <a href="02-theme-setup-assets.html">02</a>
-      <a href="03-template-loop-conditions.html">03</a>
-      <a href="04-cpt-taxonomy.html">04</a>
-      <a href="05-media-images.html">05</a>
-      <a href="06-menus-widgets-sidebars.html">06</a>
-      <a href="07-admin-ui-settings.html">07</a>
-      <a href="08-plugin-architecture.html">08</a>
-      <a href="09-shortcodes-content.html">09</a>
-      <a href="10-gutenberg-blocks.html">10</a>
-      <a href="11-elementor-integration.html">11</a>
-      <a href="12-customizer-settings-api.html">12</a>
-      <a href="13-forms-email-ajax.html">13</a>
-      <a href="14-security-permissions.html">14</a>
-      <a href="15-users-roles-capabilities.html">15</a>
-      <a href="16-rest-api-ajax.html">16</a>
-      <a href="17-seo-schema-head.html">17</a>
-      <a href="18-performance-cache.html">18</a>
-      <a href="19-migration-config.html">19</a>
-      <a href="20-debug-testing-maintenance.html">20</a>
-    </nav>
+    
 
     <section class="card">
       <h2>本页关键词</h2>
@@ -65,119 +65,150 @@
       <h2>代码使用提醒</h2>
       <p>本页代码适合用于学习和研究。复制到正式网站前，请先备份，并优先在测试环境验证。</p>
       <p>涉及用户输入、后台保存、接口请求、删除操作和邮件发送时，要同时考虑权限、nonce、sanitize、validate 和 escape。</p>
-    </section>
+    </section><section id="directory" class="card"><h2>本页目录</h2><div class="toc"><a href="#case-06-01"><b>06-01</b> 注册多个菜单位置</a><a href="#case-06-02"><b>06-02</b> 输出主导航菜单</a><a href="#case-06-03"><b>06-03</b> 给菜单项添加自定义 class</a><a href="#case-06-04"><b>06-04</b> 注册页脚小工具区域</a><a href="#case-06-05"><b>06-05</b> 模板中输出小工具区域</a><a href="#case-06-06"><b>06-06</b> 根据页面显示不同菜单</a></div></section><section id="cases" class="code-grid"><article class="code-card" id="case-06-01">
+<div class="code-title"><h3>1. 注册多个菜单位置</h3><span class="risk r中">中风险</span><span class="badge">基础</span></div>
+<details class="manual"><summary><strong>使用与验证</strong><span>独立使用</span><span>WP 已抽测</span></summary><dl><dt>放置位置</dt><dd>子主题 functions.php</dd><dt>使用关系</dt><dd>独立使用</dd><dt>使用步骤</dt><dd>注册三个位置并在经典主题绑定不同菜单，与 02-01 重复项合并</dd><dt>验证方法</dt><dd>后台可分别选择 primary、mobile、footer</dd><dt>回滚方法</dt><dd>还原菜单位置与原绑定</dd><dt>验证记录</dt><dd>2026-12-29 · WordPress 6.8.3 / PHP 8.3.38 · 已抽测移动菜单位置注册。</dd></dl></details>
+<div class="bar"><span class="kind">06-01 · PHP</span><button data-op="source">源码</button><button data-op="link">复制链接</button><button data-op="wrap" aria-pressed="false">换行</button><button data-op="lines" aria-pressed="false">行号</button><button data-op="fold" aria-expanded="true">收起</button><button data-op="copy">复制代码</button></div><pre class="code" tabindex="0"><code>&lt;?php
+/**
+ * 06-01 · 注册多个菜单位置.
+ *
+ * @package PracticalCodeLibrary
+ */
 
-    <section class="code-grid">
-      
-    <article class="code-card">
-      <div class="code-title">
-        <h3>1. 注册多个菜单位置</h3>
-        <span class="badge">基础</span>
-      </div>
-      <div class="code">&lt;?php
+/**
+ * 注册多个菜单位置.
+ */
 function mysite_register_menus() {
-    register_nav_menus( array(
-        'primary' =&gt; '主导航',
-        'mobile'  =&gt; '移动端导航',
-        'footer'  =&gt; '页脚导航',
-    ) );
+	register_nav_menus(
+		array(
+			'primary' =&gt; '主导航',
+			'mobile'  =&gt; '移动端导航',
+			'footer'  =&gt; '页脚导航',
+		)
+	);
 }
-add_action( 'after_setup_theme', 'mysite_register_menus' );</div>
-      <div class="code-note">菜单位置 key 不要随意修改，否则后台分配可能失效。</div>
-    </article>
+add_action( 'after_setup_theme', 'mysite_register_menus' );</code></pre>
+<div class="code-note">菜单位置 key 不要随意修改，否则后台分配可能失效。<small>源文件 · snippets/06-menus-widgets-sidebars/06-01.php</small></div>
+<div class="related">相关案例 <a href="02-theme-setup-assets.html#case-02-01">02-01 主题初始化：标题、特色图、菜单</a><a href="05-media-images.html#case-05-01">05-01 启用特色图和自定义图片尺寸</a><a href="06-menus-widgets-sidebars.html#case-06-02">06-02 输出主导航菜单</a><a href="06-menus-widgets-sidebars.html#case-06-03">06-03 给菜单项添加自定义 class</a></div></article>
+<article class="code-card" id="case-06-02">
+<div class="code-title"><h3>2. 输出主导航菜单</h3><span class="risk r低">低风险</span><span class="badge">基础</span></div>
+<details class="manual"><summary><strong>使用与验证</strong><span>配套使用</span><span>语法通过</span></summary><dl><dt>放置位置</dt><dd>header.php</dd><dt>使用关系</dt><dd>配套使用 · <a href="06-menus-widgets-sidebars.html#case-06-01">06-01</a></dd><dt>使用步骤</dt><dd>为 primary 分配菜单并调用一次</dd><dt>验证方法</dt><dd>输出 site-nav，解绑后不回退到页面列表</dd><dt>回滚方法</dt><dd>撤销菜单调用并恢复绑定</dd><dt>验证记录</dt><dd>2026-12-29 · PHP 语法通过，尚未在目标站点验证功能。</dd></dl></details>
+<div class="bar"><span class="kind">06-02 · PHP</span><button data-op="source">源码</button><button data-op="link">复制链接</button><button data-op="wrap" aria-pressed="false">换行</button><button data-op="lines" aria-pressed="false">行号</button><button data-op="copy">复制代码</button></div><pre class="code" tabindex="0"><code>&lt;?php
+/**
+ * 06-02 · 输出主导航菜单.
+ *
+ * @package PracticalCodeLibrary
+ */
 
+wp_nav_menu(
+	array(
+		'theme_location'  =&gt; 'primary',
+		'container'       =&gt; 'nav',
+		'container_class' =&gt; 'site-nav',
+		'menu_class'      =&gt; 'site-nav__list',
+		'fallback_cb'     =&gt; false,
+	)
+);</code></pre>
+<div class="code-note">fallback_cb=false 可以避免未设置菜单时输出默认页面列表。<small>源文件 · snippets/06-menus-widgets-sidebars/06-02.php</small></div>
+<div class="related">相关案例 <a href="06-menus-widgets-sidebars.html#case-06-01">06-01 注册多个菜单位置</a><a href="06-menus-widgets-sidebars.html#case-06-03">06-03 给菜单项添加自定义 class</a><a href="06-menus-widgets-sidebars.html#case-06-06">06-06 根据页面显示不同菜单</a></div></article>
+<article class="code-card" id="case-06-03">
+<div class="code-title"><h3>3. 给菜单项添加自定义 class</h3><span class="risk r中">中风险</span><span class="badge">实用</span></div>
+<details class="manual"><summary><strong>使用与验证</strong><span>配套使用</span><span>语法通过</span></summary><dl><dt>放置位置</dt><dd>子主题 functions.php</dd><dt>使用关系</dt><dd>配套使用 · <a href="06-menus-widgets-sidebars.html#case-06-02">06-02</a></dd><dt>使用步骤</dt><dd>在渲染主菜单前注册过滤器</dd><dt>验证方法</dt><dd>只有 primary 菜单项新增 primary-menu__item</dd><dt>回滚方法</dt><dd>移除过滤器及配套样式</dd><dt>验证记录</dt><dd>2026-12-29 · PHP 语法通过，尚未在目标站点验证功能。</dd></dl></details>
+<div class="bar"><span class="kind">06-03 · PHP</span><button data-op="source">源码</button><button data-op="link">复制链接</button><button data-op="wrap" aria-pressed="false">换行</button><button data-op="lines" aria-pressed="false">行号</button><button data-op="fold" aria-expanded="true">收起</button><button data-op="copy">复制代码</button></div><pre class="code" tabindex="0"><code>&lt;?php
+/**
+ * 06-03 · 给菜单项添加自定义 class.
+ *
+ * @package PracticalCodeLibrary
+ */
 
-    <article class="code-card">
-      <div class="code-title">
-        <h3>2. 输出主导航菜单</h3>
-        <span class="badge">基础</span>
-      </div>
-      <div class="code">&lt;?php
-wp_nav_menu( array(
-    'theme_location' =&gt; 'primary',
-    'container'      =&gt; 'nav',
-    'container_class'=&gt; 'site-nav',
-    'menu_class'     =&gt; 'site-nav__list',
-    'fallback_cb'    =&gt; false,
-) );</div>
-      <div class="code-note">fallback_cb=false 可以避免未设置菜单时输出默认页面列表。</div>
-    </article>
+/**
+ * 给菜单项添加自定义 class.
+ *
+ * @param array    $classes 样式类.
+ * @param WP_Post  $item 菜单项.
+ * @param stdClass $args 菜单参数.
+ */
+function mysite_nav_menu_css_class( $classes, $item, $args ) {
+	if ( isset( $args-&gt;theme_location ) &amp;&amp; 'primary' === $args-&gt;theme_location ) {
+		$classes[] = 'primary-menu__item';
+	}
 
-
-    <article class="code-card">
-      <div class="code-title">
-        <h3>3. 给菜单项添加自定义 class</h3>
-        <span class="badge">实用</span>
-      </div>
-      <div class="code">&lt;?php
-function mysite_nav_menu_css_class( $classes, $item, $args, $depth ) {
-    if ( isset( $args-&gt;theme_location ) &amp;&amp; 'primary' === $args-&gt;theme_location ) {
-        $classes[] = 'primary-menu__item';
-    }
-
-    return $classes;
+	return $classes;
 }
-add_filter( 'nav_menu_css_class', 'mysite_nav_menu_css_class', 10, 4 );</div>
-      <div class="code-note">过滤菜单 class 可以方便统一前端命名。</div>
-    </article>
+add_filter( 'nav_menu_css_class', 'mysite_nav_menu_css_class', 10, 3 );</code></pre>
+<div class="code-note">过滤菜单 class 可以方便统一前端命名。<small>源文件 · snippets/06-menus-widgets-sidebars/06-03.php</small></div>
+<div class="related">相关案例 <a href="06-menus-widgets-sidebars.html#case-06-01">06-01 注册多个菜单位置</a><a href="06-menus-widgets-sidebars.html#case-06-02">06-02 输出主导航菜单</a><a href="06-menus-widgets-sidebars.html#case-06-06">06-06 根据页面显示不同菜单</a></div></article>
+<article class="code-card" id="case-06-04">
+<div class="code-title"><h3>4. 注册页脚小工具区域</h3><span class="risk r中">中风险</span><span class="badge">基础</span></div>
+<details class="manual"><summary><strong>使用与验证</strong><span>独立使用</span><span>WP 已抽测</span></summary><dl><dt>放置位置</dt><dd>子主题 functions.php</dd><dt>使用关系</dt><dd>独立使用</dd><dt>使用步骤</dt><dd>确认 footer-1 未占用，注册后添加小工具</dd><dt>验证方法</dt><dd>后台显示页脚区域，刷新后配置保留</dd><dt>回滚方法</dt><dd>先转移小工具再注销区域</dd><dt>验证记录</dt><dd>2026-12-29 · WordPress 6.8.3 / PHP 8.3.38 · 已抽测页脚侧栏注册。</dd></dl></details>
+<div class="bar"><span class="kind">06-04 · PHP</span><button data-op="source">源码</button><button data-op="link">复制链接</button><button data-op="wrap" aria-pressed="false">换行</button><button data-op="lines" aria-pressed="false">行号</button><button data-op="fold" aria-expanded="true">收起</button><button data-op="copy">复制代码</button></div><pre class="code" tabindex="0"><code>&lt;?php
+/**
+ * 06-04 · 注册页脚小工具区域.
+ *
+ * @package PracticalCodeLibrary
+ */
 
-
-    <article class="code-card">
-      <div class="code-title">
-        <h3>4. 注册页脚小工具区域</h3>
-        <span class="badge">基础</span>
-      </div>
-      <div class="code">&lt;?php
+/**
+ * 注册页脚小工具区域.
+ */
 function mysite_register_sidebars() {
-    register_sidebar( array(
-        'name'          =&gt; '页脚区域 1',
-        'id'            =&gt; 'footer-1',
-        'before_widget' =&gt; '&lt;section class="footer-widget"&gt;',
-        'after_widget'  =&gt; '&lt;/section&gt;',
-        'before_title'  =&gt; '&lt;h3 class="footer-widget__title"&gt;',
-        'after_title'   =&gt; '&lt;/h3&gt;',
-    ) );
+	register_sidebar(
+		array(
+			'name'          =&gt; '页脚区域 1',
+			'id'            =&gt; 'footer-1',
+			'before_widget' =&gt; '&lt;section class="footer-widget"&gt;',
+			'after_widget'  =&gt; '&lt;/section&gt;',
+			'before_title'  =&gt; '&lt;h3 class="footer-widget__title"&gt;',
+			'after_title'   =&gt; '&lt;/h3&gt;',
+		)
+	);
 }
-add_action( 'widgets_init', 'mysite_register_sidebars' );</div>
-      <div class="code-note">侧边栏不仅用于 sidebar，也常用于页脚模块。</div>
-    </article>
+add_action( 'widgets_init', 'mysite_register_sidebars' );</code></pre>
+<div class="code-note">侧边栏不仅用于 sidebar，也常用于页脚模块。<small>源文件 · snippets/06-menus-widgets-sidebars/06-04.php</small></div>
+<div class="related">相关案例 <a href="06-menus-widgets-sidebars.html#case-06-05">06-05 模板中输出小工具区域</a></div></article>
+<article class="code-card" id="case-06-05">
+<div class="code-title"><h3>5. 模板中输出小工具区域</h3><span class="risk r低">低风险</span><span class="badge">基础</span></div>
+<details class="manual"><summary><strong>使用与验证</strong><span>配套使用</span><span>语法通过</span></summary><dl><dt>放置位置</dt><dd>footer.php</dd><dt>使用关系</dt><dd>配套使用 · <a href="06-menus-widgets-sidebars.html#case-06-04">06-04</a></dd><dt>使用步骤</dt><dd>分别放入和移除页脚小工具</dd><dt>验证方法</dt><dd>有内容时出现 footer-widgets，空时不输出</dd><dt>回滚方法</dt><dd>撤销页脚调用并恢复小工具</dd><dt>验证记录</dt><dd>2026-12-29 · PHP 语法通过，尚未在目标站点验证功能。</dd></dl></details>
+<div class="bar"><span class="kind">06-05 · PHP</span><button data-op="source">源码</button><button data-op="link">复制链接</button><button data-op="wrap" aria-pressed="false">换行</button><button data-op="lines" aria-pressed="false">行号</button><button data-op="copy">复制代码</button></div><pre class="code" tabindex="0"><code>&lt;?php
+/**
+ * 06-05 · 模板中输出小工具区域.
+ *
+ * @package PracticalCodeLibrary
+ */
 
+if ( is_active_sidebar( 'footer-1' ) ) : ?&gt;
+	&lt;div class="footer-widgets"&gt;
+		&lt;?php dynamic_sidebar( 'footer-1' ); ?&gt;
+	&lt;/div&gt;
+&lt;?php endif; ?&gt;</code></pre>
+<div class="code-note">输出前先判断 is_active_sidebar，避免空容器。<small>源文件 · snippets/06-menus-widgets-sidebars/06-05.php</small></div>
+<div class="related">相关案例 <a href="06-menus-widgets-sidebars.html#case-06-04">06-04 注册页脚小工具区域</a></div></article>
+<article class="code-card" id="case-06-06">
+<div class="code-title"><h3>6. 根据页面显示不同菜单</h3><span class="risk r低">低风险</span><span class="badge">实用</span></div>
+<details class="manual"><summary><strong>使用与验证</strong><span>配套使用</span><span>语法通过</span></summary><dl><dt>放置位置</dt><dd>header.php</dd><dt>使用关系</dt><dd>配套使用 · <a href="06-menus-widgets-sidebars.html#case-06-01">06-01</a></dd><dt>使用步骤</dt><dd>给 primary 和 mobile 分配不同菜单，替换原菜单调用</dd><dt>验证方法</dt><dd>首页和内页菜单不同，切换依据是页面而非屏宽</dd><dt>回滚方法</dt><dd>恢复原菜单调用</dd><dt>验证记录</dt><dd>2026-12-29 · PHP 语法通过，尚未在目标站点验证功能。</dd></dl></details>
+<div class="bar"><span class="kind">06-06 · PHP</span><button data-op="source">源码</button><button data-op="link">复制链接</button><button data-op="wrap" aria-pressed="false">换行</button><button data-op="lines" aria-pressed="false">行号</button><button data-op="copy">复制代码</button></div><pre class="code" tabindex="0"><code>&lt;?php
+/**
+ * 06-06 · 根据页面显示不同菜单.
+ *
+ * @package PracticalCodeLibrary
+ */
 
-    <article class="code-card">
-      <div class="code-title">
-        <h3>5. 模板中输出小工具区域</h3>
-        <span class="badge">基础</span>
-      </div>
-      <div class="code">&lt;?php if ( is_active_sidebar( 'footer-1' ) ) : ?&gt;
-    &lt;div class="footer-widgets"&gt;
-        &lt;?php dynamic_sidebar( 'footer-1' ); ?&gt;
-    &lt;/div&gt;
-&lt;?php endif; ?&gt;</div>
-      <div class="code-note">输出前先判断 is_active_sidebar，避免空容器。</div>
-    </article>
-
-
-    <article class="code-card">
-      <div class="code-title">
-        <h3>6. 根据页面显示不同菜单</h3>
-        <span class="badge">实用</span>
-      </div>
-      <div class="code">&lt;?php
 $location = is_front_page() ? 'primary' : 'mobile';
 
-wp_nav_menu( array(
-    'theme_location' =&gt; $location,
-    'container'      =&gt; 'nav',
-) );</div>
-      <div class="code-note">条件输出适合活动页、落地页或多语言/多地区站点。</div>
-    </article>
-
-    </section>
-
-    <section class="summary-box">
+wp_nav_menu(
+	array(
+		'theme_location' =&gt; $location,
+		'container'      =&gt; 'nav',
+	)
+);</code></pre>
+<div class="code-note">条件输出适合活动页、落地页或多语言/多地区站点。<small>源文件 · snippets/06-menus-widgets-sidebars/06-06.php</small></div>
+<div class="related">相关案例 <a href="06-menus-widgets-sidebars.html#case-06-01">06-01 注册多个菜单位置</a><a href="06-menus-widgets-sidebars.html#case-06-02">06-02 输出主导航菜单</a><a href="06-menus-widgets-sidebars.html#case-06-03">06-03 给菜单项添加自定义 class</a><a href="B5-regions.html#case-B5-04">B5-04 地区切换与本地联系入口</a></div></article></section><section class="summary-box">
       <h2>本页总结</h2>
       <p>菜单和侧边栏是主题可配置区域。会注册、输出和过滤后，就能把很多硬编码内容交给后台维护。</p>
-    </section>
-  </main>
+    </section><footer><span>← <a href="05-media-images.html">05 媒体、图片与文件</a></span><span><a href="07-admin-ui-settings.html">07 后台 UI 与设置页</a> →</span></footer></div><a class="up" href="#top" aria-label="返回顶部">↑</a>
+ <dialog id="source"><form method="dialog"><strong></strong><textarea readonly aria-label="源文件内容" spellcheck="false"></textarea><button>关闭源码</button></form></dialog>
+ <dialog id="desk" aria-labelledby="deskTitle"><div class="deskHead"><h2 id="deskTitle"></h2><button id="dismiss" aria-label="关闭窗口">关闭</button></div><div id="deskBody"></div><div id="notice" role="status"></div></dialog>
+ <div id="toast" role="status" hidden></div>
+ <dialog id="manual"><form method="dialog"><strong>浏览器未允许自动复制</strong><p>请手动复制下方已选中的内容。</p><textarea readonly aria-label="手动复制"></textarea><button>关闭</button></form></dialog></main>
 </body>
 </html>

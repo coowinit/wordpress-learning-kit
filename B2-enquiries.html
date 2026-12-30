@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>B2 B2B 询盘管理</title>
+  <link rel="stylesheet" href="css/common.css">
+<script defer src="js/catalog.js"></script>
+  <script defer data-manual src="js/prism.min.js"></script>
+  <script defer src="js/views.js"></script>
+  <script defer src="js/personal.js"></script>
+  <script defer src="js/library.js"></script>
+</head>
+<body>
+  <main class="page"><header id="top"><a class="brand" href="index.html"><b>WP</b> 实用代码知识库 <small>V2.3</small></a>
+ <div class="switch"><button id="learn" aria-pressed="true">学习</button><button id="quick" aria-pressed="false">速查</button></div></header>
+ <section class="finder" aria-label="全库搜索">
+ <div class="fields"><label class="search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg>
+ <input type="search" id="q" aria-label="搜索全库" placeholder="搜索业务、函数或案例编号" autocomplete="off"><kbd>/</kbd></label>
+ <select aria-label="专题分类" id="cat"><option value="">全部分类与业务</option><optgroup label="技术分类"><option value="01">01 Hooks 与 functions.php</option><option value="02">02 主题初始化与资源加载</option><option value="03">03 模板、Loop 与条件判断</option><option value="04">04 自定义文章类型与分类法</option><option value="05">05 媒体、图片与文件</option><option value="06">06 菜单、小工具与侧边栏</option><option value="07">07 后台 UI 与设置页</option><option value="08">08 插件结构与模块化</option><option value="09">09 短代码与内容组件</option><option value="10">10 Gutenberg 与区块支持</option><option value="11">11 Elementor 代码集成</option><option value="12">12 Customizer 与 Settings API</option><option value="13">13 表单、邮件与 AJAX</option><option value="14">14 安全、权限与数据处理</option><option value="15">15 用户、角色与权限</option><option value="16">16 REST API 与 AJAX</option><option value="17">17 SEO、Schema 与 wp_head</option><option value="18">18 性能、缓存与查询优化</option><option value="19">19 迁移、配置与环境</option><option value="20">20 调试、测试与维护</option></optgroup><optgroup label="业务专题"><option value="B1">B1 B2B 产品管理</option><option value="B2">B2 B2B 询盘管理</option><option value="B3">B3 SEO 与结构化数据</option><option value="B4">B4 广告追踪与转化分析</option><option value="B5">B5 多语言与海外站点</option><option value="B6">B6 网站性能与故障维护</option></optgroup></select>
+ <select aria-label="语言类型" id="lang"><option value="">全部类型</option><option>PHP</option><option>JavaScript</option><option>Shell</option><option>JSON</option><option>TXT</option><option>Markdown</option></select>
+ <select aria-label="风险等级" id="risk"><option value="">全部风险</option><option>低风险</option><option>中风险</option><option>高风险</option></select>
+ <button id="reset">重置</button></div>
+ <div class="facets">
+ <select id="place" aria-label="安装位置"><option value="">全部安装位置</option></select>
+ <select id="proof" aria-label="验证状态"><option value="">全部验证状态</option></select>
+ <select id="issue" aria-label="按故障现象查找"><option value="">按故障现象查找</option></select>
+ <button id="mine">☆ 我的资料</button><button id="coverage">兼容性与覆盖率</button>
+ </div>
+ <div id="storageHint" hidden role="status"></div><div id="diagnosis" hidden></div>
+ <div class="hot">常用搜索 <button>询盘</button><button>自定义文章类型</button><button>缓存</button><button>SEO</button><button>权限</button></div>
+ <div id="results" hidden><div class="count" role="status"></div><div class="hits"></div></div></section>
+ <div class="chapter"><details><summary>技术分类 · 20</summary><nav><a href="01-hooks-functions.html">01 Hooks 与 functions.php</a><a href="02-theme-setup-assets.html">02 主题初始化与资源加载</a><a href="03-template-loop-conditions.html">03 模板、Loop 与条件判断</a><a href="04-cpt-taxonomy.html">04 自定义文章类型与分类法</a><a href="05-media-images.html">05 媒体、图片与文件</a><a href="06-menus-widgets-sidebars.html">06 菜单、小工具与侧边栏</a><a href="07-admin-ui-settings.html">07 后台 UI 与设置页</a><a href="08-plugin-architecture.html">08 插件结构与模块化</a><a href="09-shortcodes-content.html">09 短代码与内容组件</a><a href="10-gutenberg-blocks.html">10 Gutenberg 与区块支持</a><a href="11-elementor-integration.html">11 Elementor 代码集成</a><a href="12-customizer-settings-api.html">12 Customizer 与 Settings API</a><a href="13-forms-email-ajax.html">13 表单、邮件与 AJAX</a><a href="14-security-permissions.html">14 安全、权限与数据处理</a><a href="15-users-roles-capabilities.html">15 用户、角色与权限</a><a href="16-rest-api-ajax.html">16 REST API 与 AJAX</a><a href="17-seo-schema-head.html">17 SEO、Schema 与 wp_head</a><a href="18-performance-cache.html">18 性能、缓存与查询优化</a><a href="19-migration-config.html">19 迁移、配置与环境</a><a href="20-debug-testing-maintenance.html">20 调试、测试与维护</a></nav></details><details><summary>业务专题 · 6</summary><nav><a href="B1-products.html">B1 B2B 产品管理</a><a href="B2-enquiries.html" aria-current="page">B2 B2B 询盘管理</a><a href="B3-seo.html">B3 SEO 与结构化数据</a><a href="B4-attribution.html">B4 广告追踪与转化分析</a><a href="B5-regions.html">B5 多语言与海外站点</a><a href="B6-operations.html">B6 网站性能与故障维护</a></nav></details><a href="#directory">本页目录</a><a href="#cases">直接看代码 ↓</a><a href="examples/lab.html" class="lab">询盘与转化演练 →</a><a href="examples/audit.html" class="audit">产品页离线诊断 →</a></div><div id="reading"><section class="hero biz"><div class="hero-card"><h1 id="heading">B2 B2B 询盘管理</h1><p>从表单入库到销售跟进、CRM 投递及失败重试。</p></div>
+<div class="bizpath"><b>企业独立站 · 2 / 6</b><p>示例工程　WPL Business Lab</p><a href="examples/wpl-business.zip" download>下载配套插件 ↓</a></div></section>
+<section class="card exercise"><h2>操作与验收</h2><ol class="guide"><li>先在设置中配置隐私政策页和管理员测试邮箱。测试站使用邮件拦截器。</li><li>在公开产品加入 [wpl_enquiry]。分别以访客和登录用户填写邮箱、需求类别、项目说明，确认联系授权。</li><li>在企业询盘列表按标题核对意向与产品 ID，查看邮箱、留言和通知状态。</li><li>拦截邮件并模拟失败。前台应仍显示已接收，后台显示 failed。60 秒内重复提交相同内容应被拒绝。</li><li>在后台企业询盘中按阶段筛选，打开私有记录，填写负责人、日期及备注并更新。</li><li>需要接入 CRM 时先阅读 B2-06 和 README.md。未配置时停用外发；无 CRM 授权的询盘只在本站处理。</li></ol><p>仅限独立测试站。先在后台「插件 → 安装插件 → 上传插件」启用内层 ZIP。六个专题共用一个插件，无需重复安装。<a href="B1-products.html">产品建档步骤</a></p></section>
+<section class="warning">accepted 只表示邮件调用被接受。上线另配限流、反垃圾、隐私告知和保留策略。短时缓存无法保证并发请求只写入一次。</section><section id="directory" class="card"><h2>本页目录</h2><div class="toc"><a href="#case-B2-01"><b>B2-01</b> 产品询盘表单与联系授权</a><a href="#case-B2-02"><b>B2-02</b> 请求验证与一分钟重复检查</a><a href="#case-B2-03"><b>B2-03</b> 私有询盘存储与通知状态</a><a href="#case-B2-04"><b>B2-04</b> 提交反馈与成功事件</a><a href="#case-B2-05"><b>B2-05</b> 询盘工作台、负责人和跟进历史</a><a href="#case-B2-06"><b>B2-06</b> CRM Webhook 同步、重试与去重</a></div></section><section id="cases" class="code-grid"><article class="code-card" id="case-B2-01">
+<div class="code-title"><h3>1. 产品询盘表单与联系授权</h3><span class="risk r中">中风险</span><span class="badge">业务示例</span></div>
+<details class="manual"><summary><strong>使用与验证</strong><span>配套使用</span><span>WP 已抽测</span></summary><dl><dt>放置位置</dt><dd>示例插件 wpl-business/b2-01.php</dd><dt>使用关系</dt><dd>配套使用 · <a href="B1-products.html#case-B1-01">B1-01</a>、<a href="B2-enquiries.html#case-B2-02">B2-02</a>、<a href="B2-enquiries.html#case-B2-04">B2-04</a>、<a href="B2-enquiries.html#case-B2-06">B2-06</a>、<a href="B5-regions.html#case-B5-05">B5-05</a></dd><dt>使用步骤</dt><dd>插入 [wpl_enquiry]，设置隐私政策页，选择 Sample</dd><dt>验证方法</dt><dd>隐藏产品编号正确，必填字段与联系授权缺失时无法正常提交</dd><dt>回滚方法</dt><dd>删除表单短代码并清理页面缓存</dd><dt>验证记录</dt><dd>2026-12-29 · WordPress 6.8.3 / PHP 8.3.38 · 表单动作。</dd></dl></details>
+<div class="bar"><span class="kind">B2-01 · PHP</span><button data-op="source">源码</button><button data-op="link">复制链接</button><button data-op="wrap" aria-pressed="false">换行</button><button data-op="lines" aria-pressed="false">行号</button><button data-op="fold" aria-expanded="true">收起</button><button data-op="copy">复制代码</button></div><pre class="code" tabindex="0"><code>&lt;?php
+/**
+ * B2-01 · enquiries.
+ *
+ * @package WPLBusiness
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+add_shortcode(
+	'wpl_enquiry',
+	static function () {
+		$id = get_the_ID();
+		if ( 'wpl_product' !== get_post_type( $id ) || post_password_required( $id ) ) {
+			return '';
+		}
+		wp_enqueue_script( 'wpl-form', plugins_url( 'b2-04.js', __FILE__ ), array(), '2.3.0', true );
+		ob_start();
+		?&gt;
+	&lt;form data-text="&lt;?php echo esc_attr( wp_json_encode( array( wpl_label( 'Sending…', $id ), wpl_label( 'Thank you. Your enquiry has been received.', $id ), wpl_label( 'Unable to confirm receipt. Please check before retrying.', $id ), wpl_label( 'Refresh and check the form.', $id ), wpl_label( 'Already received. Please wait.', $id ), wpl_label( 'Unable to save. Try again later.', $id ) ) ) ); ?&gt;" class="wpl-lead" method="post" action="&lt;?php echo esc_url( admin_url( 'admin-ajax.php' ) ); ?&gt;"&gt;
+		&lt;input type="hidden" name="action" value="wpl_enquire"&gt;
+		&lt;input type="hidden" name="product" value="&lt;?php echo absint( $id ); ?&gt;"&gt;
+		&lt;input type="hidden" name="proof" value="&lt;?php echo esc_attr( wp_create_nonce( 'wpl_lead_' . $id ) ); ?&gt;"&gt;
+		&lt;label&gt;&lt;?php echo esc_html( wpl_label( 'Business email', $id ) ); ?&gt; &lt;input name="email" type="email" maxlength="254" required&gt;&lt;/label&gt;
+		&lt;label&gt;&lt;?php echo esc_html( wpl_label( 'Request', $id ) ); ?&gt; &lt;select name="intent"&gt;&lt;option value="quote"&gt;&lt;?php echo esc_html( wpl_label( 'Quote', $id ) ); ?&gt;&lt;/option&gt;&lt;option value="sample"&gt;&lt;?php echo esc_html( wpl_label( 'Sample', $id ) ); ?&gt;&lt;/option&gt;&lt;option value="dealer"&gt;&lt;?php echo esc_html( wpl_label( 'Dealership', $id ) ); ?&gt;&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;
+		&lt;label&gt;&lt;?php echo esc_html( wpl_label( 'Project details', $id ) ); ?&gt; &lt;textarea name="details" maxlength="2000" required&gt;&lt;/textarea&gt;&lt;/label&gt;
+		&lt;input type="text" name="extra_site" hidden tabindex="-1" autocomplete="off"&gt;
+		&lt;label&gt;&lt;input type="checkbox" name="agree" value="yes" required&gt; &lt;?php echo esc_html( wpl_label( 'Contact me about this request.', $id ) ); ?&gt;&lt;/label&gt;
+		&lt;?php if ( wpl_crm_enabled() ) : ?&gt;
+&lt;label&gt;&lt;input type="checkbox" name="crm" value="yes"&gt; &lt;?php echo esc_html( wpl_label( 'Allow transfer of this enquiry to our CRM for follow-up (optional).', $id ) ); ?&gt;&lt;/label&gt;
+	&lt;?php endif; ?&gt;
+		&lt;?php the_privacy_policy_link(); ?&gt;
+		&lt;button type="submit"&gt;&lt;?php echo esc_html( wpl_label( 'Send enquiry', $id ) ); ?&gt;&lt;/button&gt;
+		&lt;p role="status"&gt;&lt;/p&gt;
+	&lt;/form&gt;
+		&lt;?php
+		return ob_get_clean();
+	}
+);</code></pre>
+<div class="code-note">表单只在公开非加密产品页使用，排除长期整页缓存<small>源文件 · snippets/B2-enquiries/b2-01.php</small></div>
+<div class="related">相关案例 <a href="13-forms-email-ajax.html#case-13-01">13-01 表单 HTML：nonce 和 action</a><a href="B1-products.html#case-B1-01">B1-01 产品类型与系列分类</a><a href="B2-enquiries.html#case-B2-02">B2-02 请求验证与一分钟重复检查</a><a href="B2-enquiries.html#case-B2-04">B2-04 提交反馈与成功事件</a></div></article>
+<article class="code-card" id="case-B2-02">
+<div class="code-title"><h3>2. 请求验证与一分钟重复检查</h3><span class="risk r高">高风险</span><span class="badge">业务示例</span></div><p class="caution">请先备份并确认操作权限，核对影响范围和回滚方法。</p>
+<details class="manual"><summary><strong>使用与验证</strong><span>配套使用</span><span>WP 已抽测</span></summary><dl><dt>放置位置</dt><dd>示例插件 wpl-business/b2-02.php</dd><dt>使用关系</dt><dd>配套使用 · <a href="B2-enquiries.html#case-B2-03">B2-03</a>、<a href="B4-attribution.html#case-B4-06">B4-06</a></dd><dt>使用步骤</dt><dd>对照提交有效、错误邮箱和重复表单</dd><dt>验证方法</dt><dd>非法字段返回 400，重复返回 409，有效请求返回唯一事件编号</dd><dt>回滚方法</dt><dd>先撤表单再关闭两个 AJAX 动作，缓存自动过期</dd><dt>验证记录</dt><dd>2026-12-29 · WordPress 6.8.3 / PHP 8.3.38 · 错误邮箱、有效询盘及短时重复。</dd></dl></details>
+<div class="bar"><span class="kind">B2-02 · PHP</span><button data-op="source">源码</button><button data-op="link">复制链接</button><button data-op="wrap" aria-pressed="false">换行</button><button data-op="lines" aria-pressed="false">行号</button><button data-op="fold" aria-expanded="true">收起</button><button data-op="copy">复制代码</button></div><pre class="code" tabindex="0"><code>&lt;?php
+/**
+ * B2-02 · enquiries.
+ *
+ * @package WPLBusiness
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+$wpl_submit = static function () {
+	$id = isset( $_POST['product'] ) &amp;&amp; is_string( $_POST['product'] ) ? absint( $_POST['product'] ) : 0;
+	check_ajax_referer( 'wpl_lead_' . $id, 'proof' );
+	$email   = isset( $_POST['email'] ) &amp;&amp; is_string( $_POST['email'] ) ? sanitize_email( wp_unslash( $_POST['email'] ) ) : '';
+	$intent  = isset( $_POST['intent'] ) &amp;&amp; is_string( $_POST['intent'] ) ? sanitize_key( wp_unslash( $_POST['intent'] ) ) : '';
+	$details = isset( $_POST['details'] ) &amp;&amp; is_string( $_POST['details'] ) ? sanitize_textarea_field( wp_unslash( $_POST['details'] ) ) : '';
+	if ( ! $id || 'wpl_product' !== get_post_type( $id ) || 'publish' !== get_post_status( $id ) || get_post_field( 'post_password', $id )
+		|| ! empty( $_POST['extra_site'] ) || ! isset( $_POST['agree'] ) || 'yes' !== $_POST['agree']
+		|| ! is_email( $email ) || ! filter_var( wp_unslash( $_POST['email'] ), FILTER_VALIDATE_EMAIL )
+		|| strlen( $email ) &gt; 254 || '' === $details || strlen( $details ) &gt; 8000
+		|| ! in_array( $intent, array( 'quote', 'sample', 'dealer' ), true ) ) {
+		wp_send_json_error( 'Please check your details.', 400 );
+	}
+	$key = 'wpl_once_' . wp_hash( wp_json_encode( array( $id, strtolower( $email ), $intent, $details ) ) );
+	if ( get_transient( $key ) ) {
+		wp_send_json_error( 'Already received. Please wait.', 409 );
+	}
+	$lock = 'guard_' . $key;
+	if ( ! add_option( $lock, 'busy', '', false ) ) {
+		wp_send_json_error( 'Request in progress.', 409 );
+	}
+	$duplicate = get_transient( $key );
+	try {
+		if ( ! $duplicate ) {
+			$result = wpl_record_lead( $id, $email, $intent, $details, $key, wpl_attribution( $_POST ) );
+		}
+	} finally {
+		delete_option( $lock );
+	}
+	if ( $duplicate ) {
+		wp_send_json_error( 'Already received. Please wait.', 409 );
+	}
+	if ( is_wp_error( $result ) ) {
+		wp_send_json_error( 'Unable to save. Try again later.', 503 );
+	}
+	wp_send_json_success(
+		array(
+			'event_id' =&gt; get_post_meta( $result, '_wpl_event', true ),
+			'product'  =&gt; $id,
+			'intent'   =&gt; $intent,
+		)
+	);
+};
+add_action( 'wp_ajax_wpl_enquire', $wpl_submit );
+add_action( 'wp_ajax_nopriv_wpl_enquire', $wpl_submit );</code></pre>
+<div class="code-note">相同内容使用散列键、短时互斥和一分钟去重。缓存提前失效可能缩短窗口。进程强制退出后需核实是否残留 guard_wpl_once_ 选项。<small>源文件 · snippets/B2-enquiries/b2-02.php</small></div>
+<div class="related">相关案例 <a href="14-security-permissions.html#case-14-03">14-03 sanitize 输入</a><a href="B2-enquiries.html#case-B2-03">B2-03 私有询盘存储与通知状态</a></div></article>
+<article class="code-card" id="case-B2-03">
+<div class="code-title"><h3>3. 私有询盘存储与通知状态</h3><span class="risk r高">高风险</span><span class="badge">业务示例</span></div><p class="caution">请先备份并确认操作权限，核对影响范围和回滚方法。</p>
+<details class="manual"><summary><strong>使用与验证</strong><span>配套使用</span><span>WP 已抽测</span></summary><dl><dt>放置位置</dt><dd>示例插件 wpl-business/b2-03.php</dd><dt>使用关系</dt><dd>配套使用 · <a href="B1-products.html#case-B1-01">B1-01</a></dd><dt>使用步骤</dt><dd>用测试邮箱提交，拦截发信后核对企业询盘列表</dd><dt>验证方法</dt><dd>模拟邮箱写入失败时返回 503，无事件和发信，可重试。邮件失败仍保留完整记录。</dd><dt>回滚方法</dt><dd>先处理未跟进询盘，按留存政策导出或清理，再停用存储</dd><dt>验证记录</dt><dd>2026-12-29 · WordPress 6.8.3 / PHP 8.3.38 · 邮件失败后保留私有记录。</dd></dl></details>
+<div class="bar"><span class="kind">B2-03 · PHP</span><button data-op="source">源码</button><button data-op="link">复制链接</button><button data-op="wrap" aria-pressed="false">换行</button><button data-op="lines" aria-pressed="false">行号</button><button data-op="fold" aria-expanded="true">收起</button><button data-op="copy">复制代码</button></div><pre class="code" tabindex="0"><code>&lt;?php
+/**
+ * B2-03 · enquiries.
+ *
+ * @package WPLBusiness
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+add_action(
+	'init',
+	static function () {
+		register_post_type(
+			'wpl_lead',
+			array(
+				'label'        =&gt; '企业询盘',
+				'public'       =&gt; false,
+				'show_ui'      =&gt; true,
+				'show_in_rest' =&gt; false,
+				'supports'     =&gt; array( 'title' ),
+				'map_meta_cap' =&gt; false,
+				'capabilities' =&gt; array_fill_keys(
+					array(
+						'edit_post',
+						'read_post',
+						'delete_post',
+						'edit_posts',
+						'edit_others_posts',
+						'publish_posts',
+						'read_private_posts',
+						'read',
+						'delete_posts',
+						'delete_private_posts',
+						'delete_published_posts',
+						'delete_others_posts',
+						'edit_private_posts',
+						'edit_published_posts',
+						'create_posts',
+					),
+					'manage_options'
+				),
+			)
+		);
+	}
+);
+
+/**
+ * Save a private enquiry before attempting notification.
+ *
+ * @param int    $product Product ID.
+ * @param string $email Validated email.
+ * @param string $intent Request type.
+ * @param string $details Sanitized message.
+ * @param string $key Duplicate check key.
+ * @param array  $tags Validated attribution.
+ */
+function wpl_record_lead( $product, $email, $intent, $details, $key, $tags = array() ) {
+	$required = array(
+		'_wpl_email'   =&gt; $email,
+		'_wpl_details' =&gt; $details,
+		'_wpl_product' =&gt; (string) $product,
+		'_wpl_intent'  =&gt; $intent,
+		'_wpl_stage'   =&gt; 'new',
+		'_wpl_mail'    =&gt; 'pending',
+		'_wpl_consent' =&gt; current_time( 'mysql', true ),
+		'_wpl_event'   =&gt; wp_generate_uuid4(),
+	) + $tags;
+	$id       = wp_insert_post(
+		wp_slash(
+			array(
+				'post_type'   =&gt; 'wpl_lead',
+				'post_status' =&gt; 'private',
+				'post_title'  =&gt; $intent . ' · #' . $product . ' · ' . current_time( 'mysql' ),
+				'meta_input'  =&gt; $required,
+			)
+		),
+		true
+	);
+	if ( is_wp_error( $id ) || ! $id ) {
+		return new WP_Error( 'storage' );
+	}
+	$valid = 'private' === get_post_status( $id );
+	foreach ( $required as $field =&gt; $value ) {
+		if ( get_post_meta( $id, $field, true ) !== $value ) {
+			$valid = false;
+			break;
+		}
+	}
+	if ( ! $valid ) {
+		if ( ! wp_delete_post( $id, true ) ) {
+			do_action( 'wpl_incomplete_lead', $id );
+		}
+		return new WP_Error( 'storage' );
+	}
+	set_transient( $key, $required['_wpl_event'], MINUTE_IN_SECONDS );
+	$sent = wp_mail( get_option( 'admin_email' ), 'New enquiry #' . $id, admin_url( 'edit.php?post_type=wpl_lead' ) );
+	update_post_meta( $id, '_wpl_mail', $sent ? 'accepted' : 'failed' );
+	do_action( 'wpl_recorded', $id );
+	return $id;
+}
+add_filter(
+	'manage_wpl_lead_posts_columns',
+	static function ( $cols ) {
+		$cols['wpl_details'] = '邮箱 / 留言 / 通知';
+		return $cols;
+	}
+);
+add_action(
+	'manage_wpl_lead_posts_custom_column',
+	static function ( $column, $id ) {
+		if ( 'wpl_details' === $column &amp;&amp; current_user_can( 'manage_options' ) ) {
+			foreach ( array( '_wpl_email', '_wpl_details', '_wpl_mail' ) as $key ) {
+				echo esc_html( get_post_meta( $id, $key, true ) ) . '&lt;br&gt;';
+			}
+		}
+	},
+	10,
+	2
+);</code></pre>
+<div class="code-note">逐项核对产品、意向、邮箱、正文、联系授权时间、事件 ID 和通知状态。残缺记录尝试删除，清理失败触发 wpl_incomplete_lead。<small>源文件 · snippets/B2-enquiries/b2-03.php</small></div>
+<div class="related">相关案例 <a href="B6-operations.html#case-B6-03">B6-03 每日通知巡检与汇总</a><a href="B1-products.html#case-B1-01">B1-01 产品类型与系列分类</a><a href="B2-enquiries.html#case-B2-04">B2-04 提交反馈与成功事件</a><a href="B2-enquiries.html#case-B2-05">B2-05 询盘工作台、负责人和跟进历史</a><a href="B2-enquiries.html#case-B2-06">B2-06 CRM Webhook 同步、重试与去重</a></div></article>
+<article class="code-card" id="case-B2-04">
+<div class="code-title"><h3>4. 提交反馈与成功事件</h3><span class="risk r中">中风险</span><span class="badge">业务示例</span></div>
+<details class="manual"><summary><strong>使用与验证</strong><span>配套使用</span><span>浏览器模拟</span></summary><dl><dt>放置位置</dt><dd>示例插件 wpl-business/b2-04.js</dd><dt>使用关系</dt><dd>配套使用 · <a href="B2-enquiries.html#case-B2-01">B2-01</a>、<a href="B2-enquiries.html#case-B2-02">B2-02</a></dd><dt>使用步骤</dt><dd>通过表单发送一次，在浏览器观察响应和 wpl:saved</dd><dt>验证方法</dt><dd>只有成功且含 event_id 时清空表单并发出事件</dd><dt>回滚方法</dt><dd>停用监听和表单入口，清理脚本缓存</dd><dt>验证记录</dt><dd>2026-12-29 · Firefox · 模拟请求 · 提交失败与成功回调。</dd></dl></details>
+<div class="bar"><span class="kind">B2-04 · JavaScript</span><button data-op="source">源码</button><button data-op="link">复制链接</button><button data-op="wrap" aria-pressed="false">换行</button><button data-op="lines" aria-pressed="false">行号</button><button data-op="fold" aria-expanded="true">收起</button><button data-op="copy">复制代码</button></div><pre class="code" tabindex="0"><code>document.addEventListener('submit', async event =&gt; {
+  const form = event.target;
+  if (!form.matches('.wpl-lead')) return;
+  event.preventDefault();
+  const button = form.querySelector('button');
+  const status = form.querySelector('[role=status]');
+  const text = JSON.parse(form.dataset.text || '[]');
+  if (button.disabled) return;
+  button.disabled = true;
+  status.textContent = text[0] || 'Sending…';
+  try {
+    const body = new FormData(form);
+    const context = window.wplContext?.() || {};
+    for (const [key,value] of Object.entries(context)) body.set(key,value);
+    const response = await fetch(form.action, {method:'POST', body});
+    const result = await response.json();
+    if (!response.ok || !result.success || !result.data.event_id) {
+      status.textContent = text[response.status === 409 ? 4 : response.status === 503 ? 5 : 3] || (typeof result.data === 'string' ? result.data : 'Refresh and check the form.');
+      return;
+    }
+    status.textContent = text[1] || 'Thank you. Your enquiry has been received.';
+    form.reset();
+    document.dispatchEvent(new CustomEvent('wpl:saved', {detail:{...result.data,context}}));
+  } catch {
+    status.textContent = text[2] || 'Unable to confirm receipt. Please check before retrying.';
+  } finally {
+    button.disabled = false;
+  }
+});</code></pre>
+<div class="code-note">提交时附加获准的来源和授权快照。仅成功保存并取得事件编号才触发 wpl:saved。<small>源文件 · snippets/B2-enquiries/b2-04.js</small></div>
+<div class="related">相关案例 <a href="B4-attribution.html#case-B4-03">B4-03 成功询盘去重与 dataLayer 映射</a><a href="B2-enquiries.html#case-B2-01">B2-01 产品询盘表单与联系授权</a><a href="B2-enquiries.html#case-B2-02">B2-02 请求验证与一分钟重复检查</a></div></article>
+<article class="code-card" id="case-B2-05">
+<div class="code-title"><h3>5. 询盘工作台、负责人和跟进历史</h3><span class="risk r高">高风险</span><span class="badge">业务示例</span></div><p class="caution">请先备份并确认操作权限，核对影响范围和回滚方法。</p>
+<details class="manual"><summary><strong>使用与验证</strong><span>配套使用</span><span>WP 已抽测</span></summary><dl><dt>放置位置</dt><dd>示例插件 wpl-business/b2-05.php</dd><dt>使用关系</dt><dd>配套使用 · <a href="B2-enquiries.html#case-B2-03">B2-03</a>、<a href="B2-enquiries.html#case-B2-06">B2-06</a>、<a href="B4-attribution.html#case-B4-06">B4-06</a></dd><dt>使用步骤</dt><dd>用管理员打开企业询盘，编辑私有记录，选择阶段、填写负责人和跟进日期，追加备注后更新。</dd><dt>验证方法</dt><dd>重开后核对时间线、操作人编号和阶段。过去日期的未关闭记录在列表提示逾期。</dd><dt>回滚方法</dt><dd>停用前保留私有记录备份，按需清理跟进字段，停用插件不会删除资料。</dd><dt>验证记录</dt><dd>2026-12-29 · WordPress 6.8.3 · PHP 8.1 / 8.3 / 8.4 · 测试管理员修改、非法日期、错误 nonce 和访客拒绝。</dd></dl></details>
+<div class="bar"><span class="kind">B2-05 · PHP</span><button data-op="source">源码</button><button data-op="link">复制链接</button><button data-op="wrap" aria-pressed="false">换行</button><button data-op="lines" aria-pressed="false">行号</button><button data-op="fold" aria-expanded="true">收起</button><button data-op="copy">复制代码</button></div><pre class="code" tabindex="0"><code>&lt;?php
+/**
+ * B2-05 · Private follow-up desk.
+ *
+ * @package WPLBusiness
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+/** Workflow values. */
+function wpl_stages() {
+	return array(
+		'new'       =&gt; '待联系',
+		'contacted' =&gt; '已联系',
+		'qualified' =&gt; '有效询盘',
+		'quoted'    =&gt; '已报价',
+		'won'       =&gt; '已成交',
+		'lost'      =&gt; '已关闭',
+	);
+}
+
+add_filter(
+	'manage_wpl_lead_posts_columns',
+	static function ( $cols ) {
+		$cols['wpl_status'] = '进度 / 负责人 / 下次跟进';
+		$cols['wpl_origin'] = '首次 → 末次 / CRM';
+		return $cols;
+	}
+);
+add_action(
+	'manage_wpl_lead_posts_custom_column',
+	static function ( $column, $id ) {
+		if ( ! current_user_can( 'manage_options' ) ) {
+			return;
+		}
+		if ( 'wpl_status' === $column ) {
+			$stage = get_post_meta( $id, '_wpl_stage', true );
+			$due   = get_post_meta( $id, '_wpl_due', true );
+			$late  = $due &amp;&amp; $due &lt; current_time( 'Y-m-d' ) &amp;&amp; ! in_array( $stage, array( 'won', 'lost' ), true );
+			echo esc_html( ( wpl_stages()[ $stage ] ?? '待联系' ) . ' · ' . get_post_meta( $id, '_wpl_owner', true ) . ' · ' . ( $late ? '逾期 ' : '' ) . $due );
+		} elseif ( 'wpl_origin' === $column ) {
+			$sync = get_post_meta( $id, '_wpl_sync', true );
+			echo esc_html( wpl_sources( $id ) . ' · CRM ' . ( $sync ? $sync : '未同步' ) );
+		}
+	},
+	10,
+	2
+);
+
+add_action(
+	'restrict_manage_posts',
+	static function ( $type ) {
+		if ( 'wpl_lead' !== $type || ! current_user_can( 'manage_options' ) ) {
+			return;
+		}
+		wp_nonce_field( 'wpl_filter', 'wpl_filter_token', false );
+		echo '&lt;select name="wpl_stage_filter"&gt;&lt;option value=""&gt;所有跟进阶段&lt;/option&gt;';
+		foreach ( wpl_stages() as $key =&gt; $label ) {
+			printf( '&lt;option value="%s" %s&gt;%s&lt;/option&gt;', esc_attr( $key ), selected( get_query_var( 'wpl_current_stage' ), $key, false ), esc_html( $label ) );
+		}
+		echo '&lt;/select&gt;';
+	}
+);
+add_action(
+	'pre_get_posts',
+	static function ( $query ) {
+		if ( ! is_admin() || ! $query-&gt;is_main_query() || 'wpl_lead' !== $query-&gt;get( 'post_type' ) || ! current_user_can( 'manage_options' )
+		|| ! isset( $_GET['wpl_filter_token'], $_GET['wpl_stage_filter'] ) || ! is_string( $_GET['wpl_filter_token'] ) || ! is_string( $_GET['wpl_stage_filter'] )
+		|| ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_GET['wpl_filter_token'] ) ), 'wpl_filter' ) ) {
+			return;
+		}
+		$stage = sanitize_key( wp_unslash( $_GET['wpl_stage_filter'] ) );
+		if ( isset( wpl_stages()[ $stage ] ) ) {
+			$query-&gt;set( 'wpl_current_stage', $stage );
+			$rules = array(
+				array(
+					'key'   =&gt; '_wpl_stage',
+					'value' =&gt; $stage,
+				),
+			);
+			if ( 'new' === $stage ) {
+				$rules['relation'] = 'OR';
+				$rules[]           = array(
+					'key'     =&gt; '_wpl_stage',
+					'compare' =&gt; 'NOT EXISTS',
+				);
+			}
+			$query-&gt;set( 'meta_query', $rules );
+		}
+	}
+);
+
+add_action(
+	'add_meta_boxes_wpl_lead',
+	static function () {
+		add_meta_box(
+			'wpl_work',
+			'询盘跟进',
+			static function ( $post ) {
+				if ( ! current_user_can( 'manage_options' ) ) {
+					return;
+				}
+				$id = $post-&gt;ID;
+				wp_nonce_field( 'wpl_work_' . $id, 'wpl_work_nonce' );
+				echo '&lt;p&gt;' . esc_html( get_post_meta( $id, '_wpl_email', true ) ) . ' · ' . esc_html( get_post_meta( $id, '_wpl_intent', true ) ) . '&lt;/p&gt;';
+				echo '&lt;p&gt;' . esc_html( get_post_meta( $id, '_wpl_details', true ) ) . '&lt;/p&gt;';
+				echo '&lt;p&gt;首次 → 末次（来源 / 媒介 / 活动） ' . esc_html( wpl_sources( $id ) ) . '&lt;/p&gt;';
+				echo '&lt;label&gt;阶段 &lt;select name="wpl_stage"&gt;';
+				foreach ( wpl_stages() as $key =&gt; $label ) {
+					printf( '&lt;option value="%s" %s&gt;%s&lt;/option&gt;', esc_attr( $key ), selected( get_post_meta( $id, '_wpl_stage', true ), $key, false ), esc_html( $label ) );
+				}
+				echo '&lt;/select&gt;&lt;/label&gt;';
+				printf( ' &lt;label&gt;负责人 &lt;input name="wpl_owner" maxlength="60" value="%s"&gt;&lt;/label&gt; &lt;label&gt;下次跟进 &lt;input type="date" name="wpl_due" value="%s"&gt;&lt;/label&gt;', esc_attr( get_post_meta( $id, '_wpl_owner', true ) ), esc_attr( get_post_meta( $id, '_wpl_due', true ) ) );
+				echo '&lt;p&gt;&lt;label&gt;追加跟进记录&lt;textarea class="widefat" name="wpl_note" maxlength="1000"&gt;&lt;/textarea&gt;&lt;/label&gt;&lt;/p&gt;';
+				echo '&lt;p&gt;CRM ' . esc_html( get_post_meta( $id, '_wpl_sync', true ) ) . ' · ' . esc_html( get_post_meta( $id, '_wpl_result', true ) ) . '&lt;/p&gt;';
+				if ( wpl_crm_enabled() &amp;&amp; get_post_meta( $id, '_wpl_crm', true ) ) {
+					echo '&lt;label&gt;&lt;input type="checkbox" name="wpl_retry" value="yes"&gt; 更新时加入 CRM 同步队列（含邮箱与留言）&lt;/label&gt;';
+				} else {
+					echo '&lt;p&gt;CRM 未配置或本条未授权，不发送。&lt;/p&gt;';
+				}
+				foreach ( array_reverse( get_post_meta( $id, '_wpl_history', false ) ) as $line ) {
+					echo '&lt;p&gt;' . esc_html( $line ) . '&lt;/p&gt;';
+				}
+			},
+			'wpl_lead',
+			'normal',
+			'high'
+		);
+	}
+);
+add_action(
+	'save_post_wpl_lead',
+	static function ( $id ) {
+		if ( ! current_user_can( 'manage_options' ) || 'private' !== get_post_status( $id ) || wp_is_post_autosave( $id )
+		|| ! isset( $_POST['wpl_work_nonce'] ) || ! is_string( $_POST['wpl_work_nonce'] )
+		|| ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['wpl_work_nonce'] ) ), 'wpl_work_' . $id ) ) {
+			return;
+		}
+		$stage = isset( $_POST['wpl_stage'] ) &amp;&amp; is_string( $_POST['wpl_stage'] ) ? sanitize_key( wp_unslash( $_POST['wpl_stage'] ) ) : '';
+		$owner = isset( $_POST['wpl_owner'] ) &amp;&amp; is_string( $_POST['wpl_owner'] ) ? sanitize_text_field( wp_unslash( $_POST['wpl_owner'] ) ) : '';
+		$due   = isset( $_POST['wpl_due'] ) &amp;&amp; is_string( $_POST['wpl_due'] ) ? sanitize_text_field( wp_unslash( $_POST['wpl_due'] ) ) : '';
+		$note  = isset( $_POST['wpl_note'] ) &amp;&amp; is_string( $_POST['wpl_note'] ) ? sanitize_textarea_field( wp_unslash( $_POST['wpl_note'] ) ) : '';
+		if ( ! isset( wpl_stages()[ $stage ] ) || strlen( $note ) &gt; 4000 || strlen( $owner ) &gt; 240 || ( '' !== $due &amp;&amp; ( ! preg_match( '/^(\d{4})-(\d{2})-(\d{2})$/D', $due, $parts ) || ! checkdate( (int) $parts[2], (int) $parts[3], (int) $parts[1] ) ) ) ) {
+			return;
+		}
+		$changed = false;
+		foreach ( array(
+			'stage' =&gt; $stage,
+			'owner' =&gt; $owner,
+			'due'   =&gt; $due,
+		) as $field =&gt; $value ) {
+			if ( get_post_meta( $id, '_wpl_' . $field, true ) !== $value ) {
+				update_post_meta( $id, '_wpl_' . $field, wp_slash( $value ) );
+				$changed = true;
+			}
+		}
+		if ( $changed || '' !== $note ) {
+			add_post_meta( $id, '_wpl_history', wp_slash( current_time( 'mysql' ) . ' · #' . get_current_user_id() . ' · ' . wpl_stages()[ $stage ] . ' · ' . $owner . ' · ' . $due . ' · ' . $note ) );
+		}
+		if ( $changed || ( isset( $_POST['wpl_retry'] ) &amp;&amp; is_string( $_POST['wpl_retry'] ) &amp;&amp; 'yes' === sanitize_key( wp_unslash( $_POST['wpl_retry'] ) ) ) ) {
+			wpl_queue_lead( $id );
+		}
+	}
+);</code></pre>
+<div class="code-note">后台列表支持按阶段筛选。旧记录无阶段时计入待联系。负责人为文本标签，不会授予站点权限。<small>源文件 · snippets/B2-enquiries/b2-05.php</small></div>
+<div class="related">相关案例 <a href="B2-enquiries.html#case-B2-03">B2-03 私有询盘存储与通知状态</a><a href="B2-enquiries.html#case-B2-06">B2-06 CRM Webhook 同步、重试与去重</a><a href="B4-attribution.html#case-B4-06">B4-06 首次与末次 UTM 入库及授权时间</a></div></article>
+<article class="code-card" id="case-B2-06">
+<div class="code-title"><h3>6. CRM Webhook 同步、重试与去重</h3><span class="risk r高">高风险</span><span class="badge">业务示例</span></div><p class="caution">请先备份并确认操作权限，核对影响范围和回滚方法。</p>
+<details class="manual"><summary><strong>使用与验证</strong><span>配套使用</span><span>WP 已抽测</span></summary><dl><dt>放置位置</dt><dd>示例插件 wpl-business/b2-06.php</dd><dt>使用关系</dt><dd>配套使用 · <a href="B2-enquiries.html#case-B2-03">B2-03</a>、<a href="B4-attribution.html#case-B4-06">B4-06</a></dd><dt>使用步骤</dt><dd>在测试站 wp-config.php 配置 WPL_CRM_URL 和 WPL_CRM_TOKEN，使用自己的 HTTPS 测试接收端。勾选 CRM 后提交，检查 WP-Cron。</dd><dt>验证方法</dt><dd>模拟 503 后成功、400 终止和 429 达上限。编辑记录可手动重排。响应 2xx 仅表示接口受理。</dd><dt>回滚方法</dt><dd>先移除配置并停用插件取消队列，轮换令牌，检查外部接收端已留存的数据。</dd><dt>验证记录</dt><dd>2026-12-29 · WordPress 6.8.3 · PHP 8.1 / 8.3 / 8.4 · 拦截 HTTP 请求，验证授权、字段、幂等键、重试、受理与停用清理。</dd></dl></details>
+<div class="bar"><span class="kind">B2-06 · PHP</span><button data-op="source">源码</button><button data-op="link">复制链接</button><button data-op="wrap" aria-pressed="false">换行</button><button data-op="lines" aria-pressed="false">行号</button><button data-op="fold" aria-expanded="true">收起</button><button data-op="copy">复制代码</button></div><pre class="code" tabindex="0"><code>&lt;?php
+/**
+ * B2-06 · Outbound CRM webhook.
+ *
+ * @package WPLBusiness
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+/** Enable only with explicit server configuration. */
+function wpl_crm_enabled() {
+	return defined( 'WPL_CRM_URL' ) &amp;&amp; defined( 'WPL_CRM_TOKEN' ) &amp;&amp; WPL_CRM_TOKEN &amp;&amp; 'https' === wp_parse_url( WPL_CRM_URL, PHP_URL_SCHEME );
+}
+
+/**
+ * Queue a private lead for delivery.
+ *
+ * @param int $id Lead ID.
+ */
+function wpl_queue_lead( $id ) {
+	if ( ! wpl_crm_enabled() || ! get_post_meta( $id, '_wpl_crm', true ) || 'wpl_lead' !== get_post_type( $id ) || 'private' !== get_post_status( $id ) || ! get_post_meta( $id, '_wpl_consent', true ) || ! wp_is_uuid( get_post_meta( $id, '_wpl_event', true ) ) ) {
+		return;
+	}
+	update_post_meta( $id, '_wpl_sync', 'queued' );
+	update_post_meta( $id, '_wpl_tries', 0 );
+	if ( ! wp_next_scheduled( 'wpl_crm_send', array( $id ) ) &amp;&amp; ! wp_schedule_single_event( time() + 10, 'wpl_crm_send', array( $id ) ) ) {
+		update_post_meta( $id, '_wpl_sync', 'failed' );
+		update_post_meta( $id, '_wpl_result', 'schedule' );
+	}
+}
+add_action( 'wpl_recorded', 'wpl_queue_lead' );
+
+/**
+ * Deliver the latest snapshot. The receiver upserts by event ID.
+ *
+ * @param int $id Lead ID.
+ */
+function wpl_crm_send( $id ) {
+	if ( ! wpl_crm_enabled() || ! get_post_meta( $id, '_wpl_crm', true ) || 'wpl_lead' !== get_post_type( $id ) || 'private' !== get_post_status( $id ) || 'queued' !== get_post_meta( $id, '_wpl_sync', true ) ) {
+		return;
+	}
+	$data = array();
+	foreach ( array( 'event', 'product', 'intent', 'email', 'details', 'consent', 'stage', 'owner', 'due' ) as $field ) {
+		$data[ $field ] = get_post_meta( $id, '_wpl_' . $field, true );
+	}
+	if ( ! wp_is_uuid( $data['event'] ) || ! $data['consent'] || ! is_email( $data['email'] ) ) {
+		update_post_meta( $id, '_wpl_sync', 'blocked' );
+		return;
+	}
+	if ( get_post_meta( $id, '_wpl_analytics', true ) ) {
+		foreach ( array( 'first', 'last' ) as $touch ) {
+			foreach ( array( 'source', 'medium', 'campaign' ) as $tag ) {
+				$key          = $touch . '_utm_' . $tag;
+				$data[ $key ] = get_post_meta( $id, '_wpl_' . $key, true );
+			}
+		}
+	}
+	$attempt = 1 + (int) get_post_meta( $id, '_wpl_tries', true );
+	update_post_meta( $id, '_wpl_tries', $attempt );
+	$body     = wp_json_encode( $data );
+	$response = wp_safe_remote_post(
+		WPL_CRM_URL,
+		array(
+			'timeout'     =&gt; 8,
+			'redirection' =&gt; 0,
+			'body'        =&gt; $body,
+			'headers'     =&gt; array(
+				'Content-Type'    =&gt; 'application/json',
+				'Authorization'   =&gt; 'Bearer ' . WPL_CRM_TOKEN,
+				'Idempotency-Key' =&gt; $data['event'] . '-' . wp_hash( $body ),
+			),
+		)
+	);
+	$code     = (int) wp_remote_retrieve_response_code( $response );
+	$state    = 'failed';
+	if ( $code &gt;= 200 &amp;&amp; $code &lt; 300 ) {
+		$state = 'accepted';
+	} elseif ( $attempt &lt; 3 &amp;&amp; ( is_wp_error( $response ) || 429 === $code || $code &gt;= 500 || 408 === $code ) ) {
+		if ( wp_schedule_single_event( time() + ( 1 === $attempt ? 300 : 1800 ), 'wpl_crm_send', array( $id ) ) ) {
+			$state = 'queued';
+		}
+	}
+	update_post_meta( $id, '_wpl_result', current_time( 'mysql' ) . ' · #' . $attempt . ' · HTTP ' . $code );
+	update_post_meta( $id, '_wpl_sync', $state );
+}
+add_action( 'wpl_crm_send', 'wpl_crm_send' );</code></pre>
+<div class="code-note">仅对同意 CRM 传输的私有记录异步投递。接收端按 event 更新，按 Idempotency-Key 识别同一快照，正文及邮箱属于敏感数据。<small>源文件 · snippets/B2-enquiries/b2-06.php</small></div>
+<div class="related">相关案例 <a href="B2-enquiries.html#case-B2-03">B2-03 私有询盘存储与通知状态</a><a href="B4-attribution.html#case-B4-06">B4-06 首次与末次 UTM 入库及授权时间</a></div></article></section><footer><span>← <a href="B1-products.html">B1 B2B 产品管理</a></span><span><a href="B3-seo.html">B3 SEO 与结构化数据</a> →</span></footer></div><a class="up" href="#top" aria-label="返回顶部">↑</a>
+ <dialog id="source"><form method="dialog"><strong></strong><textarea readonly aria-label="源文件内容" spellcheck="false"></textarea><button>关闭源码</button></form></dialog>
+ <dialog id="desk" aria-labelledby="deskTitle"><div class="deskHead"><h2 id="deskTitle"></h2><button id="dismiss" aria-label="关闭窗口">关闭</button></div><div id="deskBody"></div><div id="notice" role="status"></div></dialog>
+ <div id="toast" role="status" hidden></div>
+ <dialog id="manual"><form method="dialog"><strong>浏览器未允许自动复制</strong><p>请手动复制下方已选中的内容。</p><textarea readonly aria-label="手动复制"></textarea><button>关闭</button></form></dialog></main>
+</body>
+</html>

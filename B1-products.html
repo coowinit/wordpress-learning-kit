@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>B1 B2B 产品管理</title>
+  <link rel="stylesheet" href="css/common.css">
+<script defer src="js/catalog.js"></script>
+  <script defer data-manual src="js/prism.min.js"></script>
+  <script defer src="js/views.js"></script>
+  <script defer src="js/personal.js"></script>
+  <script defer src="js/library.js"></script>
+</head>
+<body>
+  <main class="page"><header id="top"><a class="brand" href="index.html"><b>WP</b> 实用代码知识库 <small>V2.3</small></a>
+ <div class="switch"><button id="learn" aria-pressed="true">学习</button><button id="quick" aria-pressed="false">速查</button></div></header>
+ <section class="finder" aria-label="全库搜索">
+ <div class="fields"><label class="search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg>
+ <input type="search" id="q" aria-label="搜索全库" placeholder="搜索业务、函数或案例编号" autocomplete="off"><kbd>/</kbd></label>
+ <select aria-label="专题分类" id="cat"><option value="">全部分类与业务</option><optgroup label="技术分类"><option value="01">01 Hooks 与 functions.php</option><option value="02">02 主题初始化与资源加载</option><option value="03">03 模板、Loop 与条件判断</option><option value="04">04 自定义文章类型与分类法</option><option value="05">05 媒体、图片与文件</option><option value="06">06 菜单、小工具与侧边栏</option><option value="07">07 后台 UI 与设置页</option><option value="08">08 插件结构与模块化</option><option value="09">09 短代码与内容组件</option><option value="10">10 Gutenberg 与区块支持</option><option value="11">11 Elementor 代码集成</option><option value="12">12 Customizer 与 Settings API</option><option value="13">13 表单、邮件与 AJAX</option><option value="14">14 安全、权限与数据处理</option><option value="15">15 用户、角色与权限</option><option value="16">16 REST API 与 AJAX</option><option value="17">17 SEO、Schema 与 wp_head</option><option value="18">18 性能、缓存与查询优化</option><option value="19">19 迁移、配置与环境</option><option value="20">20 调试、测试与维护</option></optgroup><optgroup label="业务专题"><option value="B1">B1 B2B 产品管理</option><option value="B2">B2 B2B 询盘管理</option><option value="B3">B3 SEO 与结构化数据</option><option value="B4">B4 广告追踪与转化分析</option><option value="B5">B5 多语言与海外站点</option><option value="B6">B6 网站性能与故障维护</option></optgroup></select>
+ <select aria-label="语言类型" id="lang"><option value="">全部类型</option><option>PHP</option><option>JavaScript</option><option>Shell</option><option>JSON</option><option>TXT</option><option>Markdown</option></select>
+ <select aria-label="风险等级" id="risk"><option value="">全部风险</option><option>低风险</option><option>中风险</option><option>高风险</option></select>
+ <button id="reset">重置</button></div>
+ <div class="facets">
+ <select id="place" aria-label="安装位置"><option value="">全部安装位置</option></select>
+ <select id="proof" aria-label="验证状态"><option value="">全部验证状态</option></select>
+ <select id="issue" aria-label="按故障现象查找"><option value="">按故障现象查找</option></select>
+ <button id="mine">☆ 我的资料</button><button id="coverage">兼容性与覆盖率</button>
+ </div>
+ <div id="storageHint" hidden role="status"></div><div id="diagnosis" hidden></div>
+ <div class="hot">常用搜索 <button>询盘</button><button>自定义文章类型</button><button>缓存</button><button>SEO</button><button>权限</button></div>
+ <div id="results" hidden><div class="count" role="status"></div><div class="hits"></div></div></section>
+ <div class="chapter"><details><summary>技术分类 · 20</summary><nav><a href="01-hooks-functions.html">01 Hooks 与 functions.php</a><a href="02-theme-setup-assets.html">02 主题初始化与资源加载</a><a href="03-template-loop-conditions.html">03 模板、Loop 与条件判断</a><a href="04-cpt-taxonomy.html">04 自定义文章类型与分类法</a><a href="05-media-images.html">05 媒体、图片与文件</a><a href="06-menus-widgets-sidebars.html">06 菜单、小工具与侧边栏</a><a href="07-admin-ui-settings.html">07 后台 UI 与设置页</a><a href="08-plugin-architecture.html">08 插件结构与模块化</a><a href="09-shortcodes-content.html">09 短代码与内容组件</a><a href="10-gutenberg-blocks.html">10 Gutenberg 与区块支持</a><a href="11-elementor-integration.html">11 Elementor 代码集成</a><a href="12-customizer-settings-api.html">12 Customizer 与 Settings API</a><a href="13-forms-email-ajax.html">13 表单、邮件与 AJAX</a><a href="14-security-permissions.html">14 安全、权限与数据处理</a><a href="15-users-roles-capabilities.html">15 用户、角色与权限</a><a href="16-rest-api-ajax.html">16 REST API 与 AJAX</a><a href="17-seo-schema-head.html">17 SEO、Schema 与 wp_head</a><a href="18-performance-cache.html">18 性能、缓存与查询优化</a><a href="19-migration-config.html">19 迁移、配置与环境</a><a href="20-debug-testing-maintenance.html">20 调试、测试与维护</a></nav></details><details><summary>业务专题 · 6</summary><nav><a href="B1-products.html" aria-current="page">B1 B2B 产品管理</a><a href="B2-enquiries.html">B2 B2B 询盘管理</a><a href="B3-seo.html">B3 SEO 与结构化数据</a><a href="B4-attribution.html">B4 广告追踪与转化分析</a><a href="B5-regions.html">B5 多语言与海外站点</a><a href="B6-operations.html">B6 网站性能与故障维护</a></nav></details><a href="#directory">本页目录</a><a href="#cases">直接看代码 ↓</a><a href="examples/lab.html" class="lab">询盘与转化演练 →</a><a href="examples/audit.html" class="audit">产品页离线诊断 →</a></div><div id="reading"><section class="hero biz"><div class="hero-card"><h1 id="heading">B1 B2B 产品管理</h1><p>用 Vista CO-02 建产品档案，按系列和市场输出目录。</p></div>
+<div class="bizpath"><b>企业独立站 · 1 / 6</b><p>示例工程　WPL Business Lab</p><a href="examples/wpl-business.zip" download>下载配套插件 ↓</a></div></section>
+<section class="card exercise"><h2>操作与验收</h2><ol class="guide"><li>B2B 产品 → 产品系列，新建 Decking，别名 decking。</li><li>新建 Vista CO-02，填写型号 CO-02、表面 Double-sided、结构 7-hole，选择系列并上传特色图。</li><li>在产品正文逐行放置 [wpl_breadcrumbs]、[wpl_specs]、[wpl_regions]、[wpl_tracking] 和 [wpl_enquiry]，填写摘要后发布。</li><li>另建普通页面放入 [wpl_catalog series=&quot;decking&quot; limit=&quot;12&quot;]。点标题进入详情页，核对型号与附件。</li></ol><p>仅限独立测试站。先在后台「插件 → 安装插件 → 上传插件」启用内层 ZIP。六个专题共用一个插件，无需重复安装。<a href="B1-products.html">产品建档步骤</a></p></section>
+<section class="warning">目录最多展示 48 项，适用于精选系列。归档使用主题原生列表；若详情页 404，核实路径冲突后重新保存固定链接。</section><section id="directory" class="card"><h2>本页目录</h2><div class="toc"><a href="#case-B1-01"><b>B1-01</b> 产品类型与系列分类</a><a href="#case-B1-02"><b>B1-02</b> 型号、表面、结构与技术资料</a><a href="#case-B1-03"><b>B1-03</b> 按系列和市场筛选目录</a><a href="#case-B1-04"><b>B1-04</b> 规格表与 PDF 下载入口</a></div></section><section id="cases" class="code-grid"><article class="code-card" id="case-B1-01">
+<div class="code-title"><h3>1. 产品类型与系列分类</h3><span class="risk r中">中风险</span><span class="badge">业务示例</span></div>
+<details class="manual"><summary><strong>使用与验证</strong><span>插件模块</span><span>WP 已抽测</span></summary><dl><dt>放置位置</dt><dd>示例插件 wpl-business/b1-01.php</dd><dt>使用关系</dt><dd>插件模块</dd><dt>使用步骤</dt><dd>发布第一件产品并创建分层系列</dd><dt>验证方法</dt><dd>后台可选择产品系列，公开产品支持文章编辑器</dd><dt>回滚方法</dt><dd>先导出产品和分类关系，再停用并刷新固定链接</dd><dt>验证记录</dt><dd>2026-12-29 · WordPress 6.8.3 / PHP 8.3.38 · 产品与系列注册。</dd></dl></details>
+<div class="bar"><span class="kind">B1-01 · PHP</span><button data-op="source">源码</button><button data-op="link">复制链接</button><button data-op="wrap" aria-pressed="false">换行</button><button data-op="lines" aria-pressed="false">行号</button><button data-op="fold" aria-expanded="true">收起</button><button data-op="copy">复制代码</button></div><pre class="code" tabindex="0"><code>&lt;?php
+/**
+ * B1-01 · products.
+ *
+ * @package WPLBusiness
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+add_action(
+	'init',
+	static function () {
+		register_post_type(
+			'wpl_product',
+			array(
+				'label'        =&gt; 'B2B 产品',
+				'public'       =&gt; true,
+				'has_archive'  =&gt; true,
+				'rewrite'      =&gt; array( 'slug' =&gt; 'b2b-products' ),
+				'show_in_rest' =&gt; true,
+				'menu_icon'    =&gt; 'dashicons-products',
+				'supports'     =&gt; array( 'title', 'editor', 'excerpt', 'thumbnail', 'revisions' ),
+			)
+		);
+		register_taxonomy(
+			'wpl_series',
+			'wpl_product',
+			array(
+				'label'        =&gt; '产品系列',
+				'public'       =&gt; true,
+				'hierarchical' =&gt; true,
+				'show_in_rest' =&gt; true,
+				'rewrite'      =&gt; array( 'slug' =&gt; 'b2b-series' ),
+			)
+		);
+	}
+);</code></pre>
+<div class="code-note">启用插件，确认 b2b-products 和 b2b-series 未被占用<small>源文件 · snippets/B1-products/b1-01.php</small></div>
+<div class="related">相关案例 <a href="04-cpt-taxonomy.html#case-04-01">04-01 注册 Projects 自定义文章类型</a><a href="B1-products.html#case-B1-02">B1-02 型号、表面、结构与技术资料</a></div></article>
+<article class="code-card" id="case-B1-02">
+<div class="code-title"><h3>2. 型号、表面、结构与技术资料</h3><span class="risk r中">中风险</span><span class="badge">业务示例</span></div>
+<details class="manual"><summary><strong>使用与验证</strong><span>配套使用</span><span>WP 已抽测</span></summary><dl><dt>放置位置</dt><dd>示例插件 wpl-business/b1-02.php</dd><dt>使用关系</dt><dd>配套使用 · <a href="B1-products.html#case-B1-01">B1-01</a></dd><dt>使用步骤</dt><dd>保存规格后刷新产品编辑页</dd><dt>验证方法</dt><dd>型号字段保留，快速编辑未提交规格时不清空数据</dd><dt>回滚方法</dt><dd>还原四个 _wpl_ 元数据值，撤销编辑框</dd><dt>验证记录</dt><dd>2026-12-29 · WordPress 6.8.3 / PHP 8.3.38 · 规格保存。</dd></dl></details>
+<div class="bar"><span class="kind">B1-02 · PHP</span><button data-op="source">源码</button><button data-op="link">复制链接</button><button data-op="wrap" aria-pressed="false">换行</button><button data-op="lines" aria-pressed="false">行号</button><button data-op="fold" aria-expanded="true">收起</button><button data-op="copy">复制代码</button></div><pre class="code" tabindex="0"><code>&lt;?php
+/**
+ * B1-02 · products.
+ *
+ * @package WPLBusiness
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+add_action(
+	'add_meta_boxes_wpl_product',
+	static function () {
+		add_meta_box(
+			'wpl_specs',
+			'产品规格',
+			static function ( $post ) {
+				wp_nonce_field( 'wpl_specs_' . $post-&gt;ID, 'wpl_specs_token' );
+				foreach ( array(
+					'sku'     =&gt; '型号',
+					'finish'  =&gt; '表面',
+					'section' =&gt; '结构',
+					'pdf'     =&gt; '资料 PDF 地址',
+				) as $key =&gt; $label ) {
+					printf(
+						'&lt;p&gt;&lt;label&gt;%s &lt;input class="widefat" name="wpl_spec[%s]" value="%s"&gt;&lt;/label&gt;&lt;/p&gt;',
+						esc_html( $label ),
+						esc_attr( $key ),
+						esc_attr( get_post_meta( $post-&gt;ID, '_wpl_' . $key, true ) )
+					);
+				}
+			},
+			'wpl_product'
+		);
+	}
+);
+add_action(
+	'save_post_wpl_product',
+	static function ( $id ) {
+		if ( ! current_user_can( 'edit_post', $id ) || wp_is_post_autosave( $id )
+		|| ! isset( $_POST['wpl_specs_token'] ) || ! is_string( $_POST['wpl_specs_token'] )
+		|| ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['wpl_specs_token'] ) ), 'wpl_specs_' . $id ) ) {
+			return;
+		}
+		foreach ( array( 'sku', 'finish', 'section', 'pdf' ) as $key ) {
+			if ( isset( $_POST['wpl_spec'][ $key ] ) &amp;&amp; is_string( $_POST['wpl_spec'][ $key ] ) ) {
+				$value = sanitize_text_field( wp_unslash( $_POST['wpl_spec'][ $key ] ) );
+				if ( 'pdf' === $key ) {
+					$value = esc_url_raw( $value, array( 'https' ) );
+				}
+				update_post_meta( $id, '_wpl_' . $key, wp_slash( $value ) );
+			}
+		}
+	}
+);</code></pre>
+<div class="code-note">使用受信任的 HTTPS 资料地址，示例不上传文件<small>源文件 · snippets/B1-products/b1-02.php</small></div>
+<div class="related">相关案例 <a href="14-security-permissions.html#case-14-02">14-02 创建和验证 nonce</a><a href="B1-products.html#case-B1-01">B1-01 产品类型与系列分类</a><a href="B1-products.html#case-B1-03">B1-03 按系列和市场筛选目录</a></div></article>
+<article class="code-card" id="case-B1-03">
+<div class="code-title"><h3>3. 按系列和市场筛选目录</h3><span class="risk r低">低风险</span><span class="badge">业务示例</span></div>
+<details class="manual"><summary><strong>使用与验证</strong><span>配套使用</span><span>WP 已抽测</span></summary><dl><dt>放置位置</dt><dd>示例插件 wpl-business/b1-03.php</dd><dt>使用关系</dt><dd>配套使用 · <a href="B1-products.html#case-B1-01">B1-01</a></dd><dt>使用步骤</dt><dd>用 [wpl_catalog series=&quot;decking&quot; market=&quot;en-AU&quot;] 调用，先按 B5-01 绑定市场</dd><dt>验证方法</dt><dd>只列出该系列下澳洲市场的公开非加密产品</dd><dt>回滚方法</dt><dd>移除列表短代码，清理页面缓存</dd><dt>验证记录</dt><dd>2026-12-29 · WordPress 6.8.3 / PHP 8.3.38 · 区域目录筛选。</dd></dl></details>
+<div class="bar"><span class="kind">B1-03 · PHP</span><button data-op="source">源码</button><button data-op="link">复制链接</button><button data-op="wrap" aria-pressed="false">换行</button><button data-op="lines" aria-pressed="false">行号</button><button data-op="fold" aria-expanded="true">收起</button><button data-op="copy">复制代码</button></div><pre class="code" tabindex="0"><code>&lt;?php
+/**
+ * B1-03 · products.
+ *
+ * @package WPLBusiness
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+/**
+ * Shared query for the public list and the diagnostic tool.
+ *
+ * @param array|string $atts Shortcode attributes.
+ */
+function wpl_catalog_query( $atts ) {
+	$args       = shortcode_atts(
+		array(
+			'series' =&gt; '',
+			'market' =&gt; '',
+			'limit'  =&gt; 12,
+		),
+		$atts
+	);
+		$series = sanitize_title( $args['series'] );
+		$market = sanitize_text_field( $args['market'] );
+	if ( '' !== $args['market'] &amp;&amp; ( ! function_exists( 'wpl_markets' ) || ! isset( wpl_markets()[ $market ] ) ) ) {
+		return array();
+	}
+		$query = array(
+			'post_type'        =&gt; 'wpl_product',
+			'post_status'      =&gt; 'publish',
+			'has_password'     =&gt; false,
+			'posts_per_page'   =&gt; min( 48, max( 1, absint( $args['limit'] ) ) ),
+			'fields'           =&gt; 'ids',
+			'orderby'          =&gt; 'ID',
+			'order'            =&gt; 'DESC',
+			'suppress_filters' =&gt; false,
+		);
+		if ( $series ) {
+			$query['tax_query'] = array(
+				array(
+					'taxonomy' =&gt; 'wpl_series',
+					'field'    =&gt; 'slug',
+					'terms'    =&gt; $series,
+				),
+			);
+		}
+		if ( $market ) {
+			$query['meta_key']   = '_wpl_market';
+			$query['meta_value'] = $market;
+		}
+
+		return $query;
+}
+add_shortcode(
+	'wpl_catalog',
+	static function ( $atts ) {
+		$query = wpl_catalog_query( $atts );
+		if ( ! $query ) {
+			return '&lt;p&gt;No matching products.&lt;/p&gt;';
+		}
+		$ids  = apply_filters( 'wpl_catalog_ids', null, $query );
+		$html = '';
+		foreach ( is_array( $ids ) ? $ids : get_posts( $query ) as $id ) {
+			if ( 'publish' !== get_post_status( $id ) || get_post_field( 'post_password', $id ) ) {
+				continue;
+			}
+			$html .= '&lt;li&gt;&lt;a href="' . esc_url( get_permalink( $id ) ) . '"&gt;' .
+			get_the_post_thumbnail( $id, 'thumbnail' ) . esc_html( get_the_title( $id ) ) .
+			'&lt;/a&gt; ' . esc_html( get_post_meta( $id, '_wpl_sku', true ) ) . '&lt;/li&gt;';
+		}
+		return $html ? '&lt;ul class="wpl-products"&gt;' . $html . '&lt;/ul&gt;' : '&lt;p&gt;No matching products.&lt;/p&gt;';
+	}
+);</code></pre>
+<div class="code-note">默认 12 条，最多 48 条。指定市场时需要 B5-01，未知市场返回空结果。<small>源文件 · snippets/B1-products/b1-03.php</small></div>
+<div class="related">相关案例 <a href="B6-operations.html#case-B6-01">B6-01 按条件隔离访客目录缓存</a><a href="B1-products.html#case-B1-01">B1-01 产品类型与系列分类</a><a href="B1-products.html#case-B1-04">B1-04 规格表与 PDF 下载入口</a><a href="B5-regions.html#case-B5-01">B5-01 市场代码与翻译组编辑</a></div></article>
+<article class="code-card" id="case-B1-04">
+<div class="code-title"><h3>4. 规格表与 PDF 下载入口</h3><span class="risk r低">低风险</span><span class="badge">业务示例</span></div>
+<details class="manual"><summary><strong>使用与验证</strong><span>配套使用</span><span>WP 已抽测</span></summary><dl><dt>放置位置</dt><dd>示例插件 wpl-business/b1-04.php</dd><dt>使用关系</dt><dd>配套使用 · <a href="B1-products.html#case-B1-02">B1-02</a>、<a href="B5-regions.html#case-B5-05">B5-05</a></dd><dt>使用步骤</dt><dd>在产品正文加入 [wpl_specs]，清空一项再刷新</dd><dt>验证方法</dt><dd>仅有值的参数生成行，空链接不显示下载按钮</dd><dt>回滚方法</dt><dd>移除模板或正文中的短代码</dd><dt>验证记录</dt><dd>2026-12-29 · WordPress 6.8.3 / PHP 8.3.38 · 型号输出。</dd></dl></details>
+<div class="bar"><span class="kind">B1-04 · PHP</span><button data-op="source">源码</button><button data-op="link">复制链接</button><button data-op="wrap" aria-pressed="false">换行</button><button data-op="lines" aria-pressed="false">行号</button><button data-op="fold" aria-expanded="true">收起</button><button data-op="copy">复制代码</button></div><pre class="code" tabindex="0"><code>&lt;?php
+/**
+ * B1-04 · products.
+ *
+ * @package WPLBusiness
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+add_shortcode(
+	'wpl_specs',
+	static function () {
+		$id = get_the_ID();
+		if ( 'wpl_product' !== get_post_type( $id ) || post_password_required( $id ) ) {
+			return '';
+		}
+		$html = '';
+		foreach ( array(
+			'sku'     =&gt; 'Model',
+			'finish'  =&gt; 'Finish',
+			'section' =&gt; 'Profile',
+		) as $key =&gt; $label ) {
+			$value = get_post_meta( $id, '_wpl_' . $key, true );
+			if ( '' !== $value ) {
+				$html .= '&lt;dt&gt;' . esc_html( wpl_label( $label, $id ) ) . '&lt;/dt&gt;&lt;dd&gt;' . esc_html( $value ) . '&lt;/dd&gt;';
+			}
+		}
+		$url = esc_url( get_post_meta( $id, '_wpl_pdf', true ), array( 'https' ) );
+		return ( $html ? '&lt;dl&gt;' . $html . '&lt;/dl&gt;' : '' ) .
+		( $url ? '&lt;a href="' . $url . '"&gt;' . esc_html( wpl_label( 'Technical sheet (PDF)', $id ) ) . '&lt;/a&gt;' : '' );
+	}
+);</code></pre>
+<div class="code-note">请将下载地址指向实际可访问的文件<small>源文件 · snippets/B1-products/b1-04.php</small></div>
+<div class="related">相关案例 <a href="05-media-images.html#case-05-03">05-03 用 wp_get_attachment_image 输出图片</a><a href="B1-products.html#case-B1-02">B1-02 型号、表面、结构与技术资料</a><a href="B1-products.html#case-B1-01">B1-01 产品类型与系列分类</a></div></article></section><footer><span>← <a href="index.html">首页</a></span><span><a href="B2-enquiries.html">B2 B2B 询盘管理</a> →</span></footer></div><a class="up" href="#top" aria-label="返回顶部">↑</a>
+ <dialog id="source"><form method="dialog"><strong></strong><textarea readonly aria-label="源文件内容" spellcheck="false"></textarea><button>关闭源码</button></form></dialog>
+ <dialog id="desk" aria-labelledby="deskTitle"><div class="deskHead"><h2 id="deskTitle"></h2><button id="dismiss" aria-label="关闭窗口">关闭</button></div><div id="deskBody"></div><div id="notice" role="status"></div></dialog>
+ <div id="toast" role="status" hidden></div>
+ <dialog id="manual"><form method="dialog"><strong>浏览器未允许自动复制</strong><p>请手动复制下方已选中的内容。</p><textarea readonly aria-label="手动复制"></textarea><button>关闭</button></form></dialog></main>
+</body>
+</html>

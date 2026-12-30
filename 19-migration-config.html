@@ -5,40 +5,40 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>19 迁移、配置与环境</title>
   <link rel="stylesheet" href="css/common.css">
+<script defer src="js/catalog.js"></script>
+  <script defer data-manual src="js/prism.min.js"></script>
+  <script defer src="js/views.js"></script>
+  <script defer src="js/personal.js"></script>
+  <script defer src="js/library.js"></script>
 </head>
 <body>
-  <main class="page">
-    <section class="hero">
+  <main class="page"><header id="top"><a class="brand" href="index.html"><b>WP</b> 实用代码知识库 <small>V2.3</small></a>
+ <div class="switch"><button id="learn" aria-pressed="true">学习</button><button id="quick" aria-pressed="false">速查</button></div></header>
+ <section class="finder" aria-label="全库搜索">
+ <div class="fields"><label class="search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg>
+ <input type="search" id="q" aria-label="搜索全库" placeholder="搜索业务、函数或案例编号" autocomplete="off"><kbd>/</kbd></label>
+ <select aria-label="专题分类" id="cat"><option value="">全部分类与业务</option><optgroup label="技术分类"><option value="01">01 Hooks 与 functions.php</option><option value="02">02 主题初始化与资源加载</option><option value="03">03 模板、Loop 与条件判断</option><option value="04">04 自定义文章类型与分类法</option><option value="05">05 媒体、图片与文件</option><option value="06">06 菜单、小工具与侧边栏</option><option value="07">07 后台 UI 与设置页</option><option value="08">08 插件结构与模块化</option><option value="09">09 短代码与内容组件</option><option value="10">10 Gutenberg 与区块支持</option><option value="11">11 Elementor 代码集成</option><option value="12">12 Customizer 与 Settings API</option><option value="13">13 表单、邮件与 AJAX</option><option value="14">14 安全、权限与数据处理</option><option value="15">15 用户、角色与权限</option><option value="16">16 REST API 与 AJAX</option><option value="17">17 SEO、Schema 与 wp_head</option><option value="18">18 性能、缓存与查询优化</option><option value="19">19 迁移、配置与环境</option><option value="20">20 调试、测试与维护</option></optgroup><optgroup label="业务专题"><option value="B1">B1 B2B 产品管理</option><option value="B2">B2 B2B 询盘管理</option><option value="B3">B3 SEO 与结构化数据</option><option value="B4">B4 广告追踪与转化分析</option><option value="B5">B5 多语言与海外站点</option><option value="B6">B6 网站性能与故障维护</option></optgroup></select>
+ <select aria-label="语言类型" id="lang"><option value="">全部类型</option><option>PHP</option><option>JavaScript</option><option>Shell</option><option>JSON</option><option>TXT</option><option>Markdown</option></select>
+ <select aria-label="风险等级" id="risk"><option value="">全部风险</option><option>低风险</option><option>中风险</option><option>高风险</option></select>
+ <button id="reset">重置</button></div>
+ <div class="facets">
+ <select id="place" aria-label="安装位置"><option value="">全部安装位置</option></select>
+ <select id="proof" aria-label="验证状态"><option value="">全部验证状态</option></select>
+ <select id="issue" aria-label="按故障现象查找"><option value="">按故障现象查找</option></select>
+ <button id="mine">☆ 我的资料</button><button id="coverage">兼容性与覆盖率</button>
+ </div>
+ <div id="storageHint" hidden role="status"></div><div id="diagnosis" hidden></div>
+ <div class="hot">常用搜索 <button>询盘</button><button>自定义文章类型</button><button>缓存</button><button>SEO</button><button>权限</button></div>
+ <div id="results" hidden><div class="count" role="status"></div><div class="hits"></div></div></section>
+ <div class="chapter"><details><summary>技术分类 · 20</summary><nav><a href="01-hooks-functions.html">01 Hooks 与 functions.php</a><a href="02-theme-setup-assets.html">02 主题初始化与资源加载</a><a href="03-template-loop-conditions.html">03 模板、Loop 与条件判断</a><a href="04-cpt-taxonomy.html">04 自定义文章类型与分类法</a><a href="05-media-images.html">05 媒体、图片与文件</a><a href="06-menus-widgets-sidebars.html">06 菜单、小工具与侧边栏</a><a href="07-admin-ui-settings.html">07 后台 UI 与设置页</a><a href="08-plugin-architecture.html">08 插件结构与模块化</a><a href="09-shortcodes-content.html">09 短代码与内容组件</a><a href="10-gutenberg-blocks.html">10 Gutenberg 与区块支持</a><a href="11-elementor-integration.html">11 Elementor 代码集成</a><a href="12-customizer-settings-api.html">12 Customizer 与 Settings API</a><a href="13-forms-email-ajax.html">13 表单、邮件与 AJAX</a><a href="14-security-permissions.html">14 安全、权限与数据处理</a><a href="15-users-roles-capabilities.html">15 用户、角色与权限</a><a href="16-rest-api-ajax.html">16 REST API 与 AJAX</a><a href="17-seo-schema-head.html">17 SEO、Schema 与 wp_head</a><a href="18-performance-cache.html">18 性能、缓存与查询优化</a><a href="19-migration-config.html" aria-current="page">19 迁移、配置与环境</a><a href="20-debug-testing-maintenance.html">20 调试、测试与维护</a></nav></details><details><summary>业务专题 · 6</summary><nav><a href="B1-products.html">B1 B2B 产品管理</a><a href="B2-enquiries.html">B2 B2B 询盘管理</a><a href="B3-seo.html">B3 SEO 与结构化数据</a><a href="B4-attribution.html">B4 广告追踪与转化分析</a><a href="B5-regions.html">B5 多语言与海外站点</a><a href="B6-operations.html">B6 网站性能与故障维护</a></nav></details><a href="#directory">本页目录</a><a href="#cases">直接看代码 ↓</a><a href="examples/lab.html" class="lab">询盘与转化演练 →</a><a href="examples/audit.html" class="audit">产品页离线诊断 →</a></div><div id="reading"><section class="hero">
       <div class="hero-card">
-        <h1>19 迁移、配置与环境</h1>
+        <h1 id="heading">19 迁移、配置与环境</h1>
         <p>整理 wp-config、环境判断、URL 设置、上传路径、search-replace 和维护模式。</p>
       </div>
       <img src="assets/19-migration-config.svg" alt="19 迁移、配置与环境">
     </section>
 
-    <nav class="nav">
-      <a href="index.html">首页</a>
-      <a href="01-hooks-functions.html">01</a>
-      <a href="02-theme-setup-assets.html">02</a>
-      <a href="03-template-loop-conditions.html">03</a>
-      <a href="04-cpt-taxonomy.html">04</a>
-      <a href="05-media-images.html">05</a>
-      <a href="06-menus-widgets-sidebars.html">06</a>
-      <a href="07-admin-ui-settings.html">07</a>
-      <a href="08-plugin-architecture.html">08</a>
-      <a href="09-shortcodes-content.html">09</a>
-      <a href="10-gutenberg-blocks.html">10</a>
-      <a href="11-elementor-integration.html">11</a>
-      <a href="12-customizer-settings-api.html">12</a>
-      <a href="13-forms-email-ajax.html">13</a>
-      <a href="14-security-permissions.html">14</a>
-      <a href="15-users-roles-capabilities.html">15</a>
-      <a href="16-rest-api-ajax.html">16</a>
-      <a href="17-seo-schema-head.html">17</a>
-      <a href="18-performance-cache.html">18</a>
-      <a href="19-migration-config.html">19</a>
-      <a href="20-debug-testing-maintenance.html">20</a>
-    </nav>
+    
 
     <section class="card">
       <h2>本页关键词</h2>
@@ -65,107 +65,118 @@
       <h2>代码使用提醒</h2>
       <p>本页代码适合用于学习和研究。复制到正式网站前，请先备份，并优先在测试环境验证。</p>
       <p>涉及用户输入、后台保存、接口请求、删除操作和邮件发送时，要同时考虑权限、nonce、sanitize、validate 和 escape。</p>
-    </section>
+    </section><section id="directory" class="card"><h2>本页目录</h2><div class="toc"><a href="#case-19-01"><b>19-01</b> 数据库配置</a><a href="#case-19-02"><b>19-02</b> 固定站点 URL</a><a href="#case-19-03"><b>19-03</b> 环境类型</a><a href="#case-19-04"><b>19-04</b> 提高内存限制</a><a href="#case-19-05"><b>19-05</b> 禁用文件编辑器</a><a href="#case-19-06"><b>19-06</b> 迁移后 WP-CLI 替换域名示例</a><a href="#case-19-07"><b>19-07</b> 维护模式文件</a></div></section><section id="cases" class="code-grid"><article class="code-card" id="case-19-01">
+<div class="code-title"><h3>1. 数据库配置</h3><span class="risk r高">高风险</span><span class="badge">配置</span></div><p class="caution">请先备份并确认操作权限，核对影响范围和回滚方法。</p>
+<details class="manual"><summary><strong>使用与验证</strong><span>局部示例</span><span>语法通过</span></summary><dl><dt>放置位置</dt><dd>wp-config.php · 加载 wp-settings.php 之前</dd><dt>使用关系</dt><dd>局部示例</dd><dt>使用步骤</dt><dd>备份配置，使用测试库凭据替换占位符，保持已有字符集</dd><dt>验证方法</dt><dd>连接到预期测试库，原文章和中文内容正常</dd><dt>回滚方法</dt><dd>从站外安全副本恢复连接参数</dd><dt>验证记录</dt><dd>2026-12-29 · PHP 语法通过，尚未在目标站点验证功能。</dd></dl></details>
+<div class="bar"><span class="kind">19-01 · PHP</span><button data-op="source">源码</button><button data-op="link">复制链接</button><button data-op="wrap" aria-pressed="false">换行</button><button data-op="lines" aria-pressed="false">行号</button><button data-op="copy">复制代码</button></div><pre class="code" tabindex="0"><code>&lt;?php
+/**
+ * 19-01 · 数据库配置.
+ *
+ * @package PracticalCodeLibrary
+ */
 
-    <section class="code-grid">
-      
-    <article class="code-card">
-      <div class="code-title">
-        <h3>1. 数据库配置</h3>
-        <span class="badge">配置</span>
-      </div>
-      <div class="code">&lt;?php
 define( 'DB_NAME', 'database_name_here' );
 define( 'DB_USER', 'username_here' );
 define( 'DB_PASSWORD', 'password_here' );
 define( 'DB_HOST', 'localhost' );
 define( 'DB_CHARSET', 'utf8' );
-define( 'DB_COLLATE', '' );</div>
-      <div class="code-note">不要把真实数据库密码提交到公开仓库。</div>
-    </article>
+define( 'DB_COLLATE', '' );</code></pre>
+<div class="code-note">不要把真实数据库密码提交到公开仓库。<small>源文件 · snippets/19-migration-config/19-01.php</small></div>
+<div class="related">相关案例 <a href="19-migration-config.html#case-19-02">19-02 固定站点 URL</a><a href="19-migration-config.html#case-19-06">19-06 迁移后 WP-CLI 替换域名示例</a></div></article>
+<article class="code-card" id="case-19-02">
+<div class="code-title"><h3>2. 固定站点 URL</h3><span class="risk r高">高风险</span><span class="badge">迁移</span></div><p class="caution">请先备份并确认操作权限，核对影响范围和回滚方法。</p>
+<details class="manual"><summary><strong>使用与验证</strong><span>局部示例</span><span>语法通过</span></summary><dl><dt>放置位置</dt><dd>wp-config.php · 加载 wp-settings.php 之前</dd><dt>使用关系</dt><dd>局部示例</dd><dt>使用步骤</dt><dd>分别核对站点首页和核心目录，保留协议及必要子目录</dd><dt>验证方法</dt><dd>前后台地址正确，无重定向循环</dd><dt>回滚方法</dt><dd>恢复原常量及数据库中的站点地址</dd><dt>验证记录</dt><dd>2026-12-29 · PHP 语法通过，尚未在目标站点验证功能。</dd></dl></details>
+<div class="bar"><span class="kind">19-02 · PHP</span><button data-op="source">源码</button><button data-op="link">复制链接</button><button data-op="wrap" aria-pressed="false">换行</button><button data-op="lines" aria-pressed="false">行号</button><button data-op="copy">复制代码</button></div><pre class="code" tabindex="0"><code>&lt;?php
+/**
+ * 19-02 · 固定站点 URL.
+ *
+ * @package PracticalCodeLibrary
+ */
 
-
-    <article class="code-card">
-      <div class="code-title">
-        <h3>2. 固定站点 URL</h3>
-        <span class="badge">迁移</span>
-      </div>
-      <div class="code">&lt;?php
 define( 'WP_HOME', 'https://example.com' );
-define( 'WP_SITEURL', 'https://example.com' );</div>
-      <div class="code-note">迁移后后台进不去时，可临时在 wp-config.php 中指定 URL。</div>
-    </article>
+define( 'WP_SITEURL', 'https://example.com' );</code></pre>
+<div class="code-note">迁移后后台进不去时，可临时在 wp-config.php 中指定 URL。<small>源文件 · snippets/19-migration-config/19-02.php</small></div>
+<div class="related">相关案例 <a href="19-migration-config.html#case-19-01">19-01 数据库配置</a><a href="19-migration-config.html#case-19-06">19-06 迁移后 WP-CLI 替换域名示例</a></div></article>
+<article class="code-card" id="case-19-03">
+<div class="code-title"><h3>3. 环境类型</h3><span class="risk r高">高风险</span><span class="badge">配置</span></div><p class="caution">请先备份并确认操作权限，核对影响范围和回滚方法。</p>
+<details class="manual"><summary><strong>使用与验证</strong><span>局部示例</span><span>语法通过</span></summary><dl><dt>放置位置</dt><dd>wp-config.php · 加载 wp-settings.php 之前</dd><dt>使用关系</dt><dd>局部示例</dd><dt>使用步骤</dt><dd>明确设置环境值，删除冲突的调试定义，不与 20-01 重复</dd><dt>验证方法</dt><dd>开发站写日志且页面不显示错误，生产分支不启用调试</dd><dt>回滚方法</dt><dd>恢复原环境和调试常量，清理日志</dd><dt>验证记录</dt><dd>2026-12-29 · PHP 语法通过，尚未在目标站点验证功能。</dd></dl></details>
+<div class="bar"><span class="kind">19-03 · PHP</span><button data-op="source">源码</button><button data-op="link">复制链接</button><button data-op="wrap" aria-pressed="false">换行</button><button data-op="lines" aria-pressed="false">行号</button><button data-op="copy">复制代码</button></div><pre class="code" tabindex="0"><code>&lt;?php
+/**
+ * 19-03 · 环境类型.
+ *
+ * @package PracticalCodeLibrary
+ */
 
+define( 'WP_ENVIRONMENT_TYPE', 'development' ); // local, development, staging, production.
 
-    <article class="code-card">
-      <div class="code-title">
-        <h3>3. 环境类型</h3>
-        <span class="badge">配置</span>
-      </div>
-      <div class="code">&lt;?php
-define( 'WP_ENVIRONMENT_TYPE', 'development' ); // local, development, staging, production
+if ( in_array( WP_ENVIRONMENT_TYPE, array( 'local', 'development', 'staging' ), true ) ) {
+	define( 'WP_DEBUG', true );
+	define( 'WP_DEBUG_LOG', true );
+	define( 'WP_DEBUG_DISPLAY', false );
+}</code></pre>
+<div class="code-note">不同环境使用不同调试策略。<small>源文件 · snippets/19-migration-config/19-03.php</small></div>
+<div class="related">相关案例 <a href="19-migration-config.html#case-19-04">19-04 提高内存限制</a><a href="19-migration-config.html#case-19-05">19-05 禁用文件编辑器</a><a href="20-debug-testing-maintenance.html#case-20-01">20-01 wp-config 调试配置</a></div></article>
+<article class="code-card" id="case-19-04">
+<div class="code-title"><h3>4. 提高内存限制</h3><span class="risk r中">中风险</span><span class="badge">配置</span></div>
+<details class="manual"><summary><strong>使用与验证</strong><span>局部示例</span><span>语法通过</span></summary><dl><dt>放置位置</dt><dd>wp-config.php · 加载 wp-settings.php 之前</dd><dt>使用关系</dt><dd>局部示例</dd><dt>使用步骤</dt><dd>记录主机上限及旧值，分别设置前后台内存目标</dd><dt>验证方法</dt><dd>在站点健康中核对有效上限，注意主机限制</dd><dt>回滚方法</dt><dd>恢复两项内存定义</dd><dt>验证记录</dt><dd>2026-12-29 · PHP 语法通过，尚未在目标站点验证功能。</dd></dl></details>
+<div class="bar"><span class="kind">19-04 · PHP</span><button data-op="source">源码</button><button data-op="link">复制链接</button><button data-op="wrap" aria-pressed="false">换行</button><button data-op="lines" aria-pressed="false">行号</button><button data-op="copy">复制代码</button></div><pre class="code" tabindex="0"><code>&lt;?php
+/**
+ * 19-04 · 提高内存限制.
+ *
+ * @package PracticalCodeLibrary
+ */
 
-if ( 'production' !== wp_get_environment_type() ) {
-    define( 'WP_DEBUG', true );
-    define( 'WP_DEBUG_LOG', true );
-    define( 'WP_DEBUG_DISPLAY', false );
-}</div>
-      <div class="code-note">不同环境使用不同调试策略。</div>
-    </article>
-
-
-    <article class="code-card">
-      <div class="code-title">
-        <h3>4. 提高内存限制</h3>
-        <span class="badge">配置</span>
-      </div>
-      <div class="code">&lt;?php
 define( 'WP_MEMORY_LIMIT', '256M' );
-define( 'WP_MAX_MEMORY_LIMIT', '512M' );</div>
-      <div class="code-note">是否生效还取决于主机和 PHP 配置。</div>
-    </article>
+define( 'WP_MAX_MEMORY_LIMIT', '512M' );</code></pre>
+<div class="code-note">是否生效还取决于主机和 PHP 配置。<small>源文件 · snippets/19-migration-config/19-04.php</small></div>
+<div class="related">相关案例 <a href="19-migration-config.html#case-19-03">19-03 环境类型</a><a href="19-migration-config.html#case-19-05">19-05 禁用文件编辑器</a><a href="20-debug-testing-maintenance.html#case-20-01">20-01 wp-config 调试配置</a></div></article>
+<article class="code-card" id="case-19-05">
+<div class="code-title"><h3>5. 禁用文件编辑器</h3><span class="risk r中">中风险</span><span class="badge">安全</span></div>
+<details class="manual"><summary><strong>使用与验证</strong><span>局部示例</span><span>语法通过</span></summary><dl><dt>放置位置</dt><dd>wp-config.php · 加载 wp-settings.php 之前</dd><dt>使用关系</dt><dd>局部示例</dd><dt>使用步骤</dt><dd>检查已有定义和应急部署方式后设置常量</dd><dt>验证方法</dt><dd>后台无法直接编辑主题或插件文件</dd><dt>回滚方法</dt><dd>按原配置恢复常量并重新登录</dd><dt>验证记录</dt><dd>2026-12-29 · PHP 语法通过，尚未在目标站点验证功能。</dd></dl></details>
+<div class="bar"><span class="kind">19-05 · PHP</span><button data-op="source">源码</button><button data-op="link">复制链接</button><button data-op="wrap" aria-pressed="false">换行</button><button data-op="lines" aria-pressed="false">行号</button><button data-op="copy">复制代码</button></div><pre class="code" tabindex="0"><code>&lt;?php
+/**
+ * 19-05 · 禁用文件编辑器.
+ *
+ * @package PracticalCodeLibrary
+ */
 
+define( 'DISALLOW_FILE_EDIT', true );</code></pre>
+<div class="code-note">生产站建议禁用后台主题/插件编辑器。<small>源文件 · snippets/19-migration-config/19-05.php</small></div>
+<div class="related">相关案例 <a href="19-migration-config.html#case-19-03">19-03 环境类型</a><a href="19-migration-config.html#case-19-04">19-04 提高内存限制</a><a href="20-debug-testing-maintenance.html#case-20-01">20-01 wp-config 调试配置</a></div></article>
+<article class="code-card" id="case-19-06">
+<div class="code-title"><h3>6. 迁移后 WP-CLI 替换域名示例</h3><span class="risk r高">高风险</span><span class="badge">运维</span></div><p class="caution">请先备份并确认操作权限，核对影响范围和回滚方法。</p>
+<details class="manual"><summary><strong>使用与验证</strong><span>参考资料</span><span>语法通过</span></summary><dl><dt>放置位置</dt><dd>站点根目录终端</dd><dt>使用关系</dt><dd>参考资料</dd><dt>使用步骤</dt><dd>完整备份后以 sh 调用脚本，依次传入旧、新 URL</dd><dt>验证方法</dt><dd>输出预演统计，guid 被跳过，数据库保持原状</dd><dt>回滚方法</dt><dd>预演无需恢复，若另行正式写入则按备份回滚</dd><dt>验证记录</dt><dd>2026-12-29 · Shell 语法通过，尚未在目标站点验证功能。</dd></dl></details>
+<div class="bar"><span class="kind">19-06 · Shell</span><button data-op="source">源码</button><button data-op="link">复制链接</button><button data-op="wrap" aria-pressed="false">换行</button><button data-op="lines" aria-pressed="false">行号</button><button data-op="copy">复制代码</button></div><pre class="code" tabindex="0"><code>#!/bin/sh
+set -eu
+# 仅预演。传入旧站和新站的完整 URL。
+old=${1:?请提供旧站地址}
+new=${2:?请提供新站地址}
+wp search-replace "$old" "$new" --skip-columns=guid --dry-run
+# 正式替换前先备份并核对预演结果。
+# wp search-replace "$old" "$new" --skip-columns=guid</code></pre>
+<div class="code-note">在已备份的测试站根目录运行。只执行预演，核对结果后再单独决定是否去掉 --dry-run。<small>源文件 · snippets/19-migration-config/19-06.sh</small></div>
+<div class="related">相关案例 <a href="19-migration-config.html#case-19-01">19-01 数据库配置</a><a href="19-migration-config.html#case-19-02">19-02 固定站点 URL</a></div></article>
+<article class="code-card" id="case-19-07">
+<div class="code-title"><h3>7. 维护模式文件</h3><span class="risk r高">高风险</span><span class="badge">运维</span></div><p class="caution">请先备份并确认操作权限，核对影响范围和回滚方法。</p>
+<details class="manual"><summary><strong>使用与验证</strong><span>参考资料</span><span>语法通过</span></summary><dl><dt>放置位置</dt><dd>站点根目录 .maintenance</dd><dt>使用关系</dt><dd>参考资料</dd><dt>使用步骤</dt><dd>仅在副本站点观察，动态时间会使维护持续生效，预留文件管理入口</dd><dt>验证方法</dt><dd>维护提示出现，移除测试文件后恢复</dd><dt>回滚方法</dt><dd>确认没有更新进行，再删除本次创建的文件</dd><dt>验证记录</dt><dd>2026-12-29 · PHP 语法通过，尚未在目标站点验证功能。</dd></dl></details>
+<div class="bar"><span class="kind">19-07 · PHP</span><button data-op="source">源码</button><button data-op="link">复制链接</button><button data-op="wrap" aria-pressed="false">换行</button><button data-op="lines" aria-pressed="false">行号</button><button data-op="copy">复制代码</button></div><pre class="code" tabindex="0"><code>&lt;?php
+/**
+ * 19-07 · 维护模式文件.
+ *
+ * @package PracticalCodeLibrary
+ */
 
-    <article class="code-card">
-      <div class="code-title">
-        <h3>5. 禁用文件编辑器</h3>
-        <span class="badge">安全</span>
-      </div>
-      <div class="code">&lt;?php
-define( 'DISALLOW_FILE_EDIT', true );</div>
-      <div class="code-note">生产站建议禁用后台主题/插件编辑器。</div>
-    </article>
-
-
-    <article class="code-card">
-      <div class="code-title">
-        <h3>6. 迁移后 WP-CLI 替换域名示例</h3>
-        <span class="badge">运维</span>
-      </div>
-      <div class="code">wp search-replace 'https://old-domain.com' 'https://new-domain.com' --skip-columns=guid --dry-run
-
-wp search-replace 'https://old-domain.com' 'https://new-domain.com' --skip-columns=guid</div>
-      <div class="code-note">先 dry-run 检查。WP-CLI 能正确处理序列化数据。</div>
-    </article>
-
-
-    <article class="code-card">
-      <div class="code-title">
-        <h3>7. 维护模式文件</h3>
-        <span class="badge">运维</span>
-      </div>
-      <div class="code">&lt;?php
-// .maintenance 文件示例
-$upgrading = time();</div>
-      <div class="code-note">根目录存在 .maintenance 时，WordPress 会进入维护模式。更新失败时可检查是否残留该文件。</div>
-    </article>
-
-    </section>
-
-    <section class="summary-box">
+// .maintenance 文件示例.
+// phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- WordPress reads this variable from .maintenance.
+$upgrading = time();</code></pre>
+<div class="code-note">仅用于理解根目录 .maintenance 文件。动态 time() 会持续刷新时间，仅在确认更新结束后移除残留文件。<small>源文件 · snippets/19-migration-config/19-07.php</small></div>
+<div class="related">相关案例 <a href="20-debug-testing-maintenance.html#case-20-06">20-06 维护模式短路输出</a><a href="20-debug-testing-maintenance.html#case-20-07">20-07 基础维护检查清单代码注释</a></div></article></section><section class="summary-box">
       <h2>本页总结</h2>
       <p>迁移和环境配置重点是 wp-config、URL、数据库和调试策略。真实密码和 API Key 不要进入公开代码仓库。</p>
-    </section>
-  </main>
+    </section><footer><span>← <a href="18-performance-cache.html">18 性能、缓存与查询优化</a></span><span><a href="20-debug-testing-maintenance.html">20 调试、测试与维护</a> →</span></footer></div><a class="up" href="#top" aria-label="返回顶部">↑</a>
+ <dialog id="source"><form method="dialog"><strong></strong><textarea readonly aria-label="源文件内容" spellcheck="false"></textarea><button>关闭源码</button></form></dialog>
+ <dialog id="desk" aria-labelledby="deskTitle"><div class="deskHead"><h2 id="deskTitle"></h2><button id="dismiss" aria-label="关闭窗口">关闭</button></div><div id="deskBody"></div><div id="notice" role="status"></div></dialog>
+ <div id="toast" role="status" hidden></div>
+ <dialog id="manual"><form method="dialog"><strong>浏览器未允许自动复制</strong><p>请手动复制下方已选中的内容。</p><textarea readonly aria-label="手动复制"></textarea><button>关闭</button></form></dialog></main>
 </body>
 </html>

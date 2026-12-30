@@ -5,40 +5,40 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>14 安全、权限与数据处理</title>
   <link rel="stylesheet" href="css/common.css">
+<script defer src="js/catalog.js"></script>
+  <script defer data-manual src="js/prism.min.js"></script>
+  <script defer src="js/views.js"></script>
+  <script defer src="js/personal.js"></script>
+  <script defer src="js/library.js"></script>
 </head>
 <body>
-  <main class="page">
-    <section class="hero">
+  <main class="page"><header id="top"><a class="brand" href="index.html"><b>WP</b> 实用代码知识库 <small>V2.3</small></a>
+ <div class="switch"><button id="learn" aria-pressed="true">学习</button><button id="quick" aria-pressed="false">速查</button></div></header>
+ <section class="finder" aria-label="全库搜索">
+ <div class="fields"><label class="search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg>
+ <input type="search" id="q" aria-label="搜索全库" placeholder="搜索业务、函数或案例编号" autocomplete="off"><kbd>/</kbd></label>
+ <select aria-label="专题分类" id="cat"><option value="">全部分类与业务</option><optgroup label="技术分类"><option value="01">01 Hooks 与 functions.php</option><option value="02">02 主题初始化与资源加载</option><option value="03">03 模板、Loop 与条件判断</option><option value="04">04 自定义文章类型与分类法</option><option value="05">05 媒体、图片与文件</option><option value="06">06 菜单、小工具与侧边栏</option><option value="07">07 后台 UI 与设置页</option><option value="08">08 插件结构与模块化</option><option value="09">09 短代码与内容组件</option><option value="10">10 Gutenberg 与区块支持</option><option value="11">11 Elementor 代码集成</option><option value="12">12 Customizer 与 Settings API</option><option value="13">13 表单、邮件与 AJAX</option><option value="14">14 安全、权限与数据处理</option><option value="15">15 用户、角色与权限</option><option value="16">16 REST API 与 AJAX</option><option value="17">17 SEO、Schema 与 wp_head</option><option value="18">18 性能、缓存与查询优化</option><option value="19">19 迁移、配置与环境</option><option value="20">20 调试、测试与维护</option></optgroup><optgroup label="业务专题"><option value="B1">B1 B2B 产品管理</option><option value="B2">B2 B2B 询盘管理</option><option value="B3">B3 SEO 与结构化数据</option><option value="B4">B4 广告追踪与转化分析</option><option value="B5">B5 多语言与海外站点</option><option value="B6">B6 网站性能与故障维护</option></optgroup></select>
+ <select aria-label="语言类型" id="lang"><option value="">全部类型</option><option>PHP</option><option>JavaScript</option><option>Shell</option><option>JSON</option><option>TXT</option><option>Markdown</option></select>
+ <select aria-label="风险等级" id="risk"><option value="">全部风险</option><option>低风险</option><option>中风险</option><option>高风险</option></select>
+ <button id="reset">重置</button></div>
+ <div class="facets">
+ <select id="place" aria-label="安装位置"><option value="">全部安装位置</option></select>
+ <select id="proof" aria-label="验证状态"><option value="">全部验证状态</option></select>
+ <select id="issue" aria-label="按故障现象查找"><option value="">按故障现象查找</option></select>
+ <button id="mine">☆ 我的资料</button><button id="coverage">兼容性与覆盖率</button>
+ </div>
+ <div id="storageHint" hidden role="status"></div><div id="diagnosis" hidden></div>
+ <div class="hot">常用搜索 <button>询盘</button><button>自定义文章类型</button><button>缓存</button><button>SEO</button><button>权限</button></div>
+ <div id="results" hidden><div class="count" role="status"></div><div class="hits"></div></div></section>
+ <div class="chapter"><details><summary>技术分类 · 20</summary><nav><a href="01-hooks-functions.html">01 Hooks 与 functions.php</a><a href="02-theme-setup-assets.html">02 主题初始化与资源加载</a><a href="03-template-loop-conditions.html">03 模板、Loop 与条件判断</a><a href="04-cpt-taxonomy.html">04 自定义文章类型与分类法</a><a href="05-media-images.html">05 媒体、图片与文件</a><a href="06-menus-widgets-sidebars.html">06 菜单、小工具与侧边栏</a><a href="07-admin-ui-settings.html">07 后台 UI 与设置页</a><a href="08-plugin-architecture.html">08 插件结构与模块化</a><a href="09-shortcodes-content.html">09 短代码与内容组件</a><a href="10-gutenberg-blocks.html">10 Gutenberg 与区块支持</a><a href="11-elementor-integration.html">11 Elementor 代码集成</a><a href="12-customizer-settings-api.html">12 Customizer 与 Settings API</a><a href="13-forms-email-ajax.html">13 表单、邮件与 AJAX</a><a href="14-security-permissions.html" aria-current="page">14 安全、权限与数据处理</a><a href="15-users-roles-capabilities.html">15 用户、角色与权限</a><a href="16-rest-api-ajax.html">16 REST API 与 AJAX</a><a href="17-seo-schema-head.html">17 SEO、Schema 与 wp_head</a><a href="18-performance-cache.html">18 性能、缓存与查询优化</a><a href="19-migration-config.html">19 迁移、配置与环境</a><a href="20-debug-testing-maintenance.html">20 调试、测试与维护</a></nav></details><details><summary>业务专题 · 6</summary><nav><a href="B1-products.html">B1 B2B 产品管理</a><a href="B2-enquiries.html">B2 B2B 询盘管理</a><a href="B3-seo.html">B3 SEO 与结构化数据</a><a href="B4-attribution.html">B4 广告追踪与转化分析</a><a href="B5-regions.html">B5 多语言与海外站点</a><a href="B6-operations.html">B6 网站性能与故障维护</a></nav></details><a href="#directory">本页目录</a><a href="#cases">直接看代码 ↓</a><a href="examples/lab.html" class="lab">询盘与转化演练 →</a><a href="examples/audit.html" class="audit">产品页离线诊断 →</a></div><div id="reading"><section class="hero">
       <div class="hero-card">
-        <h1>14 安全、权限与数据处理</h1>
+        <h1 id="heading">14 安全、权限与数据处理</h1>
         <p>整理 capability、nonce、sanitize、validate、escape、$wpdb prepare 和安全删除。</p>
       </div>
       <img src="assets/14-security-permissions.svg" alt="14 安全、权限与数据处理">
     </section>
 
-    <nav class="nav">
-      <a href="index.html">首页</a>
-      <a href="01-hooks-functions.html">01</a>
-      <a href="02-theme-setup-assets.html">02</a>
-      <a href="03-template-loop-conditions.html">03</a>
-      <a href="04-cpt-taxonomy.html">04</a>
-      <a href="05-media-images.html">05</a>
-      <a href="06-menus-widgets-sidebars.html">06</a>
-      <a href="07-admin-ui-settings.html">07</a>
-      <a href="08-plugin-architecture.html">08</a>
-      <a href="09-shortcodes-content.html">09</a>
-      <a href="10-gutenberg-blocks.html">10</a>
-      <a href="11-elementor-integration.html">11</a>
-      <a href="12-customizer-settings-api.html">12</a>
-      <a href="13-forms-email-ajax.html">13</a>
-      <a href="14-security-permissions.html">14</a>
-      <a href="15-users-roles-capabilities.html">15</a>
-      <a href="16-rest-api-ajax.html">16</a>
-      <a href="17-seo-schema-head.html">17</a>
-      <a href="18-performance-cache.html">18</a>
-      <a href="19-migration-config.html">19</a>
-      <a href="20-debug-testing-maintenance.html">20</a>
-    </nav>
+    
 
     <section class="card">
       <h2>本页关键词</h2>
@@ -66,135 +66,165 @@
       <h2>代码使用提醒</h2>
       <p>本页代码适合用于学习和研究。复制到正式网站前，请先备份，并优先在测试环境验证。</p>
       <p>涉及用户输入、后台保存、接口请求、删除操作和邮件发送时，要同时考虑权限、nonce、sanitize、validate 和 escape。</p>
-    </section>
+    </section><section id="directory" class="card"><h2>本页目录</h2><div class="toc"><a href="#case-14-01"><b>14-01</b> 权限检查</a><a href="#case-14-02"><b>14-02</b> 创建和验证 nonce</a><a href="#case-14-03"><b>14-03</b> sanitize 输入</a><a href="#case-14-04"><b>14-04</b> escape 输出</a><a href="#case-14-05"><b>14-05</b> 验证白名单参数</a><a href="#case-14-06"><b>14-06</b> 按邮箱查用户与 prepare 占位符</a><a href="#case-14-07"><b>14-07</b> 将文章移至回收站</a></div></section><section id="cases" class="code-grid"><article class="code-card" id="case-14-01">
+<div class="code-title"><h3>1. 权限检查</h3><span class="risk r中">中风险</span><span class="badge">基础</span></div>
+<details class="manual"><summary><strong>使用与验证</strong><span>局部示例</span><span>语法通过</span></summary><dl><dt>放置位置</dt><dd>后台敏感操作回调</dd><dt>使用关系</dt><dd>局部示例</dd><dt>使用步骤</dt><dd>在读写操作前检查 manage_options</dd><dt>验证方法</dt><dd>非管理员被拒绝，授权用户继续</dd><dt>回滚方法</dt><dd>还原原授权逻辑，未替换前先关闭入口</dd><dt>验证记录</dt><dd>2026-12-29 · PHP 语法通过，尚未在目标站点验证功能。</dd></dl></details>
+<div class="bar"><span class="kind">14-01 · PHP</span><button data-op="source">源码</button><button data-op="link">复制链接</button><button data-op="wrap" aria-pressed="false">换行</button><button data-op="lines" aria-pressed="false">行号</button><button data-op="copy">复制代码</button></div><pre class="code" tabindex="0"><code>&lt;?php
+/**
+ * 14-01 · 权限检查.
+ *
+ * @package PracticalCodeLibrary
+ */
 
-    <section class="code-grid">
-      
-    <article class="code-card">
-      <div class="code-title">
-        <h3>1. 权限检查</h3>
-        <span class="badge">基础</span>
-      </div>
-      <div class="code">&lt;?php
 if ( ! current_user_can( 'manage_options' ) ) {
-    wp_die( 'You do not have permission.' );
-}</div>
-      <div class="code-note">后台敏感操作必须检查 capability。</div>
-    </article>
+	wp_die( 'You do not have permission.' );
+}</code></pre>
+<div class="code-note">仅放在需要管理员权限的操作回调内。不要在全局作用域拦截所有请求。<small>源文件 · snippets/14-security-permissions/14-01.php</small></div>
+<div class="related">相关案例 <a href="05-media-images.html#case-05-05">05-05 限制上传文件大小提示</a><a href="05-media-images.html#case-05-06">05-06 允许上传 SVG 示例</a><a href="14-security-permissions.html#case-14-02">14-02 创建和验证 nonce</a><a href="14-security-permissions.html#case-14-07">14-07 将文章移至回收站</a></div></article>
+<article class="code-card" id="case-14-02">
+<div class="code-title"><h3>2. 创建和验证 nonce</h3><span class="risk r中">中风险</span><span class="badge">基础</span></div>
+<details class="manual"><summary><strong>使用与验证</strong><span>局部示例</span><span>语法通过</span></summary><dl><dt>放置位置</dt><dd>自定义功能插件</dd><dt>使用关系</dt><dd>局部示例</dd><dt>使用步骤</dt><dd>渲染时输出 nonce 字段，处理时在写入前调用校验函数</dd><dt>验证方法</dt><dd>合法管理员提交通过，缺少字段时拒绝</dd><dt>回滚方法</dt><dd>同时恢复表单字段和原校验逻辑</dd><dt>验证记录</dt><dd>2026-12-29 · PHP 语法通过，尚未在目标站点验证功能。</dd></dl></details>
+<div class="bar"><span class="kind">14-02 · PHP</span><button data-op="source">源码</button><button data-op="link">复制链接</button><button data-op="wrap" aria-pressed="false">换行</button><button data-op="lines" aria-pressed="false">行号</button><button data-op="fold" aria-expanded="true">收起</button><button data-op="copy">复制代码</button></div><pre class="code" tabindex="0"><code>&lt;?php
+/**
+ * 14-02 · 创建和验证 nonce.
+ *
+ * @package PracticalCodeLibrary
+ */
 
+/**
+ * 创建和验证 nonce.
+ */
+function mysite_action_nonce_field() {
+	wp_nonce_field( 'mysite_save', 'mysite_nonce' );
+}
 
-    <article class="code-card">
-      <div class="code-title">
-        <h3>2. 创建和验证 nonce</h3>
-        <span class="badge">基础</span>
-      </div>
-      <div class="code">&lt;?php
-// 输出
-wp_nonce_field( 'delete_item_action', 'delete_item_nonce' );
+/**
+ * 校验管理员权限和请求来源.
+ */
+function mysite_check_action_request() {
+	if ( ! current_user_can( 'manage_options' ) ) {
+		wp_die( '无权操作。', '', array( 'response' =&gt; 403 ) );
+	}
+	check_admin_referer( 'mysite_save', 'mysite_nonce' );
+}</code></pre>
+<div class="code-note">表单渲染时调用第一个函数，提交处理时调用第二个函数。Nonce 不能替代权限判断。<small>源文件 · snippets/14-security-permissions/14-02.php</small></div>
+<div class="related">相关案例 <a href="13-forms-email-ajax.html#case-13-03">13-03 AJAX 表单校验与回显</a><a href="13-forms-email-ajax.html#case-13-01">13-01 表单 HTML：nonce 和 action</a><a href="14-security-permissions.html#case-14-01">14-01 权限检查</a><a href="14-security-permissions.html#case-14-07">14-07 将文章移至回收站</a><a href="B1-products.html#case-B1-02">B1-02 型号、表面、结构与技术资料</a></div></article>
+<article class="code-card" id="case-14-03">
+<div class="code-title"><h3>3. sanitize 输入</h3><span class="risk r中">中风险</span><span class="badge">基础</span></div>
+<details class="manual"><summary><strong>使用与验证</strong><span>配套使用</span><span>语法通过</span></summary><dl><dt>放置位置</dt><dd>后台提交处理函数</dd><dt>使用关系</dt><dd>配套使用 · <a href="14-security-permissions.html#case-14-02">14-02</a></dd><dt>使用步骤</dt><dd>渲染时调用 mysite_action_nonce_field()，处理时先验证权限和请求，再为四类字段传入测试数据</dd><dt>验证方法</dt><dd>姓名去除标签，留言保留换行，空字段不警告</dd><dt>回滚方法</dt><dd>还原原字段处理，撤销测试数据</dd><dt>验证记录</dt><dd>2026-12-29 · PHP 语法通过，尚未在目标站点验证功能。</dd></dl></details>
+<div class="bar"><span class="kind">14-03 · PHP</span><button data-op="source">源码</button><button data-op="link">复制链接</button><button data-op="wrap" aria-pressed="false">换行</button><button data-op="lines" aria-pressed="false">行号</button><button data-op="copy">复制代码</button></div><pre class="code" tabindex="0"><code>&lt;?php
+/**
+ * 14-03 · sanitize 输入.
+ *
+ * @package PracticalCodeLibrary
+ */
 
-// 验证
-if ( ! isset( $_POST['delete_item_nonce'] ) || ! wp_verify_nonce( $_POST['delete_item_nonce'], 'delete_item_action' ) ) {
-    wp_die( 'Invalid nonce.' );
-}</div>
-      <div class="code-note">nonce 防止跨站请求伪造，不替代权限检查。</div>
-    </article>
+// 仅在后台表单处理回调中使用，渲染时配套 14-02 的 nonce 字段.
+if ( ! current_user_can( 'manage_options' ) ) {
+	wp_die( '无权操作。' );
+}
+check_admin_referer( 'mysite_save', 'mysite_nonce' );
+$name  = isset( $_POST['name'] ) &amp;&amp; is_string( $_POST['name'] ) ? sanitize_text_field( wp_unslash( $_POST['name'] ) ) : '';
+$email = isset( $_POST['email'] ) &amp;&amp; is_string( $_POST['email'] ) ? sanitize_email( wp_unslash( $_POST['email'] ) ) : '';
+$url   = isset( $_POST['url'] ) &amp;&amp; is_string( $_POST['url'] ) ? esc_url_raw( wp_unslash( $_POST['url'] ) ) : '';
+$text  = isset( $_POST['message'] ) &amp;&amp; is_string( $_POST['message'] ) ? sanitize_textarea_field( wp_unslash( $_POST['message'] ) ) : '';</code></pre>
+<div class="code-note">此例自带后台权限及请求校验，配合 14-02 的表单字段使用。清理后还要验证字段是否满足业务要求。<small>源文件 · snippets/14-security-permissions/14-03.php</small></div>
+<div class="related">相关案例 <a href="14-security-permissions.html#case-14-04">14-04 escape 输出</a><a href="14-security-permissions.html#case-14-05">14-05 验证白名单参数</a><a href="14-security-permissions.html#case-14-06">14-06 按邮箱查用户与 prepare 占位符</a><a href="B2-enquiries.html#case-B2-02">B2-02 请求验证与一分钟重复检查</a></div></article>
+<article class="code-card" id="case-14-04">
+<div class="code-title"><h3>4. escape 输出</h3><span class="risk r低">低风险</span><span class="badge">基础</span></div>
+<details class="manual"><summary><strong>使用与验证</strong><span>配套使用</span><span>语法通过</span></summary><dl><dt>放置位置</dt><dd>模板输出点</dd><dt>使用关系</dt><dd>配套使用 · <a href="14-security-permissions.html#case-14-03">14-03</a></dd><dt>使用步骤</dt><dd>准备已清理变量和 $allowed_html_content，按输出上下文选用</dd><dt>验证方法</dt><dd>文本与属性中的引号显示正常，允许的 HTML 保留</dd><dt>回滚方法</dt><dd>恢复原安全输出，保留转义</dd><dt>验证记录</dt><dd>2026-12-29 · PHP 语法通过，尚未在目标站点验证功能。</dd></dl></details>
+<div class="bar"><span class="kind">14-04 · PHP</span><button data-op="source">源码</button><button data-op="link">复制链接</button><button data-op="wrap" aria-pressed="false">换行</button><button data-op="lines" aria-pressed="false">行号</button><button data-op="copy">复制代码</button></div><pre class="code" tabindex="0"><code>&lt;?php
+/**
+ * 14-04 · escape 输出.
+ *
+ * @package PracticalCodeLibrary
+ */
 
-
-    <article class="code-card">
-      <div class="code-title">
-        <h3>3. sanitize 输入</h3>
-        <span class="badge">基础</span>
-      </div>
-      <div class="code">&lt;?php
-$name  = isset( $_POST['name'] ) ? sanitize_text_field( $_POST['name'] ) : '';
-$email = isset( $_POST['email'] ) ? sanitize_email( $_POST['email'] ) : '';
-$url   = isset( $_POST['url'] ) ? esc_url_raw( $_POST['url'] ) : '';
-$text  = isset( $_POST['message'] ) ? sanitize_textarea_field( $_POST['message'] ) : '';</div>
-      <div class="code-note">不同类型数据使用不同清理函数。</div>
-    </article>
-
-
-    <article class="code-card">
-      <div class="code-title">
-        <h3>4. escape 输出</h3>
-        <span class="badge">基础</span>
-      </div>
-      <div class="code">&lt;?php
 echo '&lt;p&gt;' . esc_html( $name ) . '&lt;/p&gt;';
 echo '&lt;input value="' . esc_attr( $name ) . '"&gt;';
 echo '&lt;a href="' . esc_url( $url ) . '"&gt;Visit&lt;/a&gt;';
-echo wp_kses_post( $allowed_html_content );</div>
-      <div class="code-note">输出到不同位置，用不同 escape 函数。</div>
-    </article>
+echo wp_kses_post( $allowed_html_content );</code></pre>
+<div class="code-note">放在模板输出位置，先准备 14-03 的变量与允许显示的 HTML 内容。<small>源文件 · snippets/14-security-permissions/14-04.php</small></div>
+<div class="related">相关案例 <a href="14-security-permissions.html#case-14-03">14-03 sanitize 输入</a><a href="14-security-permissions.html#case-14-05">14-05 验证白名单参数</a><a href="14-security-permissions.html#case-14-06">14-06 按邮箱查用户与 prepare 占位符</a></div></article>
+<article class="code-card" id="case-14-05">
+<div class="code-title"><h3>5. 验证白名单参数</h3><span class="risk r低">低风险</span><span class="badge">实用</span></div>
+<details class="manual"><summary><strong>使用与验证</strong><span>局部示例</span><span>语法通过</span></summary><dl><dt>放置位置</dt><dd>查询参数回调</dd><dt>使用关系</dt><dd>局部示例</dd><dt>使用步骤</dt><dd>传入 title 和不在列表内的排序名，使用校验结果构造查询</dd><dt>验证方法</dt><dd>合法值保留，未知值回退到 date</dd><dt>回滚方法</dt><dd>恢复固定排序并移除外部参数入口</dd><dt>验证记录</dt><dd>2026-12-29 · PHP 语法通过，尚未在目标站点验证功能。</dd></dl></details>
+<div class="bar"><span class="kind">14-05 · PHP</span><button data-op="source">源码</button><button data-op="link">复制链接</button><button data-op="wrap" aria-pressed="false">换行</button><button data-op="lines" aria-pressed="false">行号</button><button data-op="copy">复制代码</button></div><pre class="code" tabindex="0"><code>&lt;?php
+/**
+ * 14-05 · 验证白名单参数.
+ *
+ * @package PracticalCodeLibrary
+ */
 
-
-    <article class="code-card">
-      <div class="code-title">
-        <h3>5. 验证白名单参数</h3>
-        <span class="badge">实用</span>
-      </div>
-      <div class="code">&lt;?php
 $allowed_orderby = array( 'date', 'title', 'menu_order' );
-$orderby = isset( $_GET['orderby'] ) ? sanitize_key( $_GET['orderby'] ) : 'date';
+// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Public read-only sort selector, strict allowlist below.
+$mysite_orderby = isset( $_GET['orderby'] ) &amp;&amp; is_string( $_GET['orderby'] ) ? sanitize_key( wp_unslash( $_GET['orderby'] ) ) : 'date';
 
-if ( ! in_array( $orderby, $allowed_orderby, true ) ) {
-    $orderby = 'date';
-}</div>
-      <div class="code-note">验证比清理更具体。白名单是很常用的安全方式。</div>
-    </article>
+if ( ! in_array( $mysite_orderby, $allowed_orderby, true ) ) {
+	$mysite_orderby = 'date';
+}</code></pre>
+<div class="code-note">验证比清理更具体。白名单是很常用的安全方式。<small>源文件 · snippets/14-security-permissions/14-05.php</small></div>
+<div class="related">相关案例 <a href="14-security-permissions.html#case-14-03">14-03 sanitize 输入</a><a href="14-security-permissions.html#case-14-04">14-04 escape 输出</a><a href="14-security-permissions.html#case-14-06">14-06 按邮箱查用户与 prepare 占位符</a><a href="B4-attribution.html#case-B4-02">B4-02 UTM 首末触点与会话撤回</a></div></article>
+<article class="code-card" id="case-14-06">
+<div class="code-title"><h3>6. 按邮箱查用户与 prepare 占位符</h3><span class="risk r中">中风险</span><span class="badge">进阶</span></div>
+<details class="manual"><summary><strong>使用与验证</strong><span>局部示例</span><span>语法通过</span></summary><dl><dt>放置位置</dt><dd>授权后台查询回调</dd><dt>使用关系</dt><dd>局部示例</dd><dt>使用步骤</dt><dd>替换为测试账户邮箱，限定读取所需字段</dd><dt>验证方法</dt><dd>匹配时取得用户 ID，未找到返回 0，不输出查询或用户数据</dd><dt>回滚方法</dt><dd>移除查询和临时调试输出</dd><dt>验证记录</dt><dd>2026-12-29 · PHP 语法通过，尚未在目标站点验证功能。</dd></dl></details>
+<div class="bar"><span class="kind">14-06 · PHP</span><button data-op="source">源码</button><button data-op="link">复制链接</button><button data-op="wrap" aria-pressed="false">换行</button><button data-op="lines" aria-pressed="false">行号</button><button data-op="fold" aria-expanded="true">收起</button><button data-op="copy">复制代码</button></div><pre class="code" tabindex="0"><code>&lt;?php
+/**
+ * 14-06 · $wpdb prepare 查询.
+ *
+ * @package PracticalCodeLibrary
+ */
 
-
-    <article class="code-card">
-      <div class="code-title">
-        <h3>6. $wpdb prepare 查询</h3>
-        <span class="badge">进阶</span>
-      </div>
-      <div class="code">&lt;?php
 global $wpdb;
 
 $email = 'customer@example.com';
 
-$row = $wpdb-&gt;get_row(
-    $wpdb-&gt;prepare(
-        "SELECT * FROM {$wpdb-&gt;users} WHERE user_email = %s",
-        $email
-    )
-);</div>
-      <div class="code-note">拼 SQL 时必须 prepare，不要直接拼接用户输入。</div>
-    </article>
+$user    = get_user_by( 'email', $email );
+$user_id = $user ? $user-&gt;ID : 0;
 
+// 仅演示占位符，查询字符串不执行、不输出.
+$example_sql = $wpdb-&gt;prepare(
+	"SELECT ID FROM {$wpdb-&gt;users} WHERE user_email = %s",
+	$email
+);</code></pre>
+<div class="code-note">业务读取使用 get_user_by。下方 prepare 只构建教学 SQL，不执行。<small>源文件 · snippets/14-security-permissions/14-06.php</small></div>
+<div class="related">相关案例 <a href="14-security-permissions.html#case-14-03">14-03 sanitize 输入</a><a href="14-security-permissions.html#case-14-04">14-04 escape 输出</a><a href="14-security-permissions.html#case-14-05">14-05 验证白名单参数</a></div></article>
+<article class="code-card" id="case-14-07">
+<div class="code-title"><h3>7. 将文章移至回收站</h3><span class="risk r高">高风险</span><span class="badge">实用</span></div><p class="caution">请先备份并确认操作权限，核对影响范围和回滚方法。</p>
+<details class="manual"><summary><strong>使用与验证</strong><span>局部示例</span><span>语法通过</span></summary><dl><dt>放置位置</dt><dd>自定义功能插件</dd><dt>使用关系</dt><dd>局部示例</dd><dt>使用步骤</dt><dd>使用测试文章，在后台构建携带对应 nonce 和 item_id 的 POST 表单</dd><dt>验证方法</dt><dd>授权提交后文章进入回收站，无权限时保持原状</dd><dt>回滚方法</dt><dd>从回收站恢复文章并移除操作入口</dd><dt>验证记录</dt><dd>2026-12-29 · PHP 语法通过，尚未在目标站点验证功能。</dd></dl></details>
+<div class="bar"><span class="kind">14-07 · PHP</span><button data-op="source">源码</button><button data-op="link">复制链接</button><button data-op="wrap" aria-pressed="false">换行</button><button data-op="lines" aria-pressed="false">行号</button><button data-op="fold" aria-expanded="true">收起</button><button data-op="copy">复制代码</button></div><pre class="code" tabindex="0"><code>&lt;?php
+/**
+ * 14-07 · 将文章移至回收站.
+ *
+ * @package PracticalCodeLibrary
+ */
 
-    <article class="code-card">
-      <div class="code-title">
-        <h3>7. 安全删除操作流程</h3>
-        <span class="badge">实用</span>
-      </div>
-      <div class="code">&lt;?php
-function mysite_delete_item() {
-    if ( ! current_user_can( 'manage_options' ) ) {
-        wp_die( 'No permission.' );
-    }
-
-    check_admin_referer( 'mysite_delete_item' );
-
-    $item_id = isset( $_GET['item_id'] ) ? absint( $_GET['item_id'] ) : 0;
-
-    if ( $item_id ) {
-        wp_delete_post( $item_id, true );
-    }
-
-    wp_safe_redirect( admin_url( 'admin.php?page=mysite-items' ) );
-    exit;
-}</div>
-      <div class="code-note">删除操作至少要有权限、nonce、ID 类型处理和安全跳转。</div>
-    </article>
-
-    </section>
-
-    <section class="summary-box">
+/**
+ * 将文章移至回收站.
+ */
+function mysite_trash_item() {
+	$id = isset( $_POST['item_id'] ) &amp;&amp; is_string( $_POST['item_id'] )
+		? filter_var( wp_unslash( $_POST['item_id'] ), FILTER_VALIDATE_INT ) : 0;
+	if ( 'POST' !== sanitize_text_field( wp_unslash( $_SERVER['REQUEST_METHOD'] ?? '' ) ) || $id &lt; 1
+		|| 'post' !== get_post_type( $id ) || ! current_user_can( 'delete_post', $id ) ) {
+		wp_die( '无权操作。', '', array( 'response' =&gt; 403 ) );
+	}
+	check_admin_referer( 'mysite_trash_' . $id );
+	if ( ! EMPTY_TRASH_DAYS || 'trash' === get_post_status( $id ) || ! wp_trash_post( $id ) ) {
+		wp_die( '未移至回收站，请检查站点设置。' );
+	}
+	wp_safe_redirect( admin_url( 'edit.php' ) );
+	exit;
+}
+add_action( 'admin_post_mysite_trash', 'mysite_trash_item' );</code></pre>
+<div class="code-note">从后台表单 POST 至 admin-post.php。字段为 action=mysite_trash 和 item_id，渲染时调用 wp_nonce_field( 'mysite_trash_' . $id )。仅适用于普通文章，关闭回收站时拒绝操作。<small>源文件 · snippets/14-security-permissions/14-07.php</small></div>
+<div class="related">相关案例 <a href="14-security-permissions.html#case-14-01">14-01 权限检查</a><a href="14-security-permissions.html#case-14-02">14-02 创建和验证 nonce</a></div></article></section><section class="summary-box">
       <h2>本页总结</h2>
       <p>安全代码的核心顺序是：权限检查 → nonce 验证 → 输入清理/验证 → 安全处理 → 输出转义。</p>
-    </section>
-  </main>
+    </section><footer><span>← <a href="13-forms-email-ajax.html">13 表单、邮件与 AJAX</a></span><span><a href="15-users-roles-capabilities.html">15 用户、角色与权限</a> →</span></footer></div><a class="up" href="#top" aria-label="返回顶部">↑</a>
+ <dialog id="source"><form method="dialog"><strong></strong><textarea readonly aria-label="源文件内容" spellcheck="false"></textarea><button>关闭源码</button></form></dialog>
+ <dialog id="desk" aria-labelledby="deskTitle"><div class="deskHead"><h2 id="deskTitle"></h2><button id="dismiss" aria-label="关闭窗口">关闭</button></div><div id="deskBody"></div><div id="notice" role="status"></div></dialog>
+ <div id="toast" role="status" hidden></div>
+ <dialog id="manual"><form method="dialog"><strong>浏览器未允许自动复制</strong><p>请手动复制下方已选中的内容。</p><textarea readonly aria-label="手动复制"></textarea><button>关闭</button></form></dialog></main>
 </body>
 </html>

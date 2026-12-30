@@ -5,40 +5,40 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>09 短代码与内容组件</title>
   <link rel="stylesheet" href="css/common.css">
+<script defer src="js/catalog.js"></script>
+  <script defer data-manual src="js/prism.min.js"></script>
+  <script defer src="js/views.js"></script>
+  <script defer src="js/personal.js"></script>
+  <script defer src="js/library.js"></script>
 </head>
 <body>
-  <main class="page">
-    <section class="hero">
+  <main class="page"><header id="top"><a class="brand" href="index.html"><b>WP</b> 实用代码知识库 <small>V2.3</small></a>
+ <div class="switch"><button id="learn" aria-pressed="true">学习</button><button id="quick" aria-pressed="false">速查</button></div></header>
+ <section class="finder" aria-label="全库搜索">
+ <div class="fields"><label class="search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg>
+ <input type="search" id="q" aria-label="搜索全库" placeholder="搜索业务、函数或案例编号" autocomplete="off"><kbd>/</kbd></label>
+ <select aria-label="专题分类" id="cat"><option value="">全部分类与业务</option><optgroup label="技术分类"><option value="01">01 Hooks 与 functions.php</option><option value="02">02 主题初始化与资源加载</option><option value="03">03 模板、Loop 与条件判断</option><option value="04">04 自定义文章类型与分类法</option><option value="05">05 媒体、图片与文件</option><option value="06">06 菜单、小工具与侧边栏</option><option value="07">07 后台 UI 与设置页</option><option value="08">08 插件结构与模块化</option><option value="09">09 短代码与内容组件</option><option value="10">10 Gutenberg 与区块支持</option><option value="11">11 Elementor 代码集成</option><option value="12">12 Customizer 与 Settings API</option><option value="13">13 表单、邮件与 AJAX</option><option value="14">14 安全、权限与数据处理</option><option value="15">15 用户、角色与权限</option><option value="16">16 REST API 与 AJAX</option><option value="17">17 SEO、Schema 与 wp_head</option><option value="18">18 性能、缓存与查询优化</option><option value="19">19 迁移、配置与环境</option><option value="20">20 调试、测试与维护</option></optgroup><optgroup label="业务专题"><option value="B1">B1 B2B 产品管理</option><option value="B2">B2 B2B 询盘管理</option><option value="B3">B3 SEO 与结构化数据</option><option value="B4">B4 广告追踪与转化分析</option><option value="B5">B5 多语言与海外站点</option><option value="B6">B6 网站性能与故障维护</option></optgroup></select>
+ <select aria-label="语言类型" id="lang"><option value="">全部类型</option><option>PHP</option><option>JavaScript</option><option>Shell</option><option>JSON</option><option>TXT</option><option>Markdown</option></select>
+ <select aria-label="风险等级" id="risk"><option value="">全部风险</option><option>低风险</option><option>中风险</option><option>高风险</option></select>
+ <button id="reset">重置</button></div>
+ <div class="facets">
+ <select id="place" aria-label="安装位置"><option value="">全部安装位置</option></select>
+ <select id="proof" aria-label="验证状态"><option value="">全部验证状态</option></select>
+ <select id="issue" aria-label="按故障现象查找"><option value="">按故障现象查找</option></select>
+ <button id="mine">☆ 我的资料</button><button id="coverage">兼容性与覆盖率</button>
+ </div>
+ <div id="storageHint" hidden role="status"></div><div id="diagnosis" hidden></div>
+ <div class="hot">常用搜索 <button>询盘</button><button>自定义文章类型</button><button>缓存</button><button>SEO</button><button>权限</button></div>
+ <div id="results" hidden><div class="count" role="status"></div><div class="hits"></div></div></section>
+ <div class="chapter"><details><summary>技术分类 · 20</summary><nav><a href="01-hooks-functions.html">01 Hooks 与 functions.php</a><a href="02-theme-setup-assets.html">02 主题初始化与资源加载</a><a href="03-template-loop-conditions.html">03 模板、Loop 与条件判断</a><a href="04-cpt-taxonomy.html">04 自定义文章类型与分类法</a><a href="05-media-images.html">05 媒体、图片与文件</a><a href="06-menus-widgets-sidebars.html">06 菜单、小工具与侧边栏</a><a href="07-admin-ui-settings.html">07 后台 UI 与设置页</a><a href="08-plugin-architecture.html">08 插件结构与模块化</a><a href="09-shortcodes-content.html" aria-current="page">09 短代码与内容组件</a><a href="10-gutenberg-blocks.html">10 Gutenberg 与区块支持</a><a href="11-elementor-integration.html">11 Elementor 代码集成</a><a href="12-customizer-settings-api.html">12 Customizer 与 Settings API</a><a href="13-forms-email-ajax.html">13 表单、邮件与 AJAX</a><a href="14-security-permissions.html">14 安全、权限与数据处理</a><a href="15-users-roles-capabilities.html">15 用户、角色与权限</a><a href="16-rest-api-ajax.html">16 REST API 与 AJAX</a><a href="17-seo-schema-head.html">17 SEO、Schema 与 wp_head</a><a href="18-performance-cache.html">18 性能、缓存与查询优化</a><a href="19-migration-config.html">19 迁移、配置与环境</a><a href="20-debug-testing-maintenance.html">20 调试、测试与维护</a></nav></details><details><summary>业务专题 · 6</summary><nav><a href="B1-products.html">B1 B2B 产品管理</a><a href="B2-enquiries.html">B2 B2B 询盘管理</a><a href="B3-seo.html">B3 SEO 与结构化数据</a><a href="B4-attribution.html">B4 广告追踪与转化分析</a><a href="B5-regions.html">B5 多语言与海外站点</a><a href="B6-operations.html">B6 网站性能与故障维护</a></nav></details><a href="#directory">本页目录</a><a href="#cases">直接看代码 ↓</a><a href="examples/lab.html" class="lab">询盘与转化演练 →</a><a href="examples/audit.html" class="audit">产品页离线诊断 →</a></div><div id="reading"><section class="hero">
       <div class="hero-card">
-        <h1>09 短代码与内容组件</h1>
+        <h1 id="heading">09 短代码与内容组件</h1>
         <p>整理短代码属性、包裹内容、输出缓冲、嵌套短代码和资源按需加载。</p>
       </div>
       <img src="assets/09-shortcodes-content.svg" alt="09 短代码与内容组件">
     </section>
 
-    <nav class="nav">
-      <a href="index.html">首页</a>
-      <a href="01-hooks-functions.html">01</a>
-      <a href="02-theme-setup-assets.html">02</a>
-      <a href="03-template-loop-conditions.html">03</a>
-      <a href="04-cpt-taxonomy.html">04</a>
-      <a href="05-media-images.html">05</a>
-      <a href="06-menus-widgets-sidebars.html">06</a>
-      <a href="07-admin-ui-settings.html">07</a>
-      <a href="08-plugin-architecture.html">08</a>
-      <a href="09-shortcodes-content.html">09</a>
-      <a href="10-gutenberg-blocks.html">10</a>
-      <a href="11-elementor-integration.html">11</a>
-      <a href="12-customizer-settings-api.html">12</a>
-      <a href="13-forms-email-ajax.html">13</a>
-      <a href="14-security-permissions.html">14</a>
-      <a href="15-users-roles-capabilities.html">15</a>
-      <a href="16-rest-api-ajax.html">16</a>
-      <a href="17-seo-schema-head.html">17</a>
-      <a href="18-performance-cache.html">18</a>
-      <a href="19-migration-config.html">19</a>
-      <a href="20-debug-testing-maintenance.html">20</a>
-    </nav>
+    
 
     <section class="card">
       <h2>本页关键词</h2>
@@ -65,147 +65,190 @@
       <h2>代码使用提醒</h2>
       <p>本页代码适合用于学习和研究。复制到正式网站前，请先备份，并优先在测试环境验证。</p>
       <p>涉及用户输入、后台保存、接口请求、删除操作和邮件发送时，要同时考虑权限、nonce、sanitize、validate 和 escape。</p>
-    </section>
+    </section><section id="directory" class="card"><h2>本页目录</h2><div class="toc"><a href="#case-09-01"><b>09-01</b> 基础短代码</a><a href="#case-09-02"><b>09-02</b> 包裹内容短代码</a><a href="#case-09-03"><b>09-03</b> 用 ob_start 写复杂 HTML</a><a href="#case-09-04"><b>09-04</b> 只在有短代码的页面加载 CSS</a><a href="#case-09-05"><b>09-05</b> 短代码输出查询结果</a><a href="#case-09-06"><b>09-06</b> 判断短代码是否已存在</a></div></section><section id="cases" class="code-grid"><article class="code-card" id="case-09-01">
+<div class="code-title"><h3>1. 基础短代码</h3><span class="risk r低">低风险</span><span class="badge">基础</span></div>
+<details class="manual"><summary><strong>使用与验证</strong><span>独立使用</span><span>WP 已抽测</span></summary><dl><dt>放置位置</dt><dd>自定义功能插件</dd><dt>使用关系</dt><dd>独立使用</dd><dt>使用步骤</dt><dd>插入 [mysite_button text=&quot;询价&quot; url=&quot;/contact/&quot;]</dd><dt>验证方法</dt><dd>前台显示指向联系页的询价按钮</dd><dt>回滚方法</dt><dd>删除正文短代码再取消注册</dd><dt>验证记录</dt><dd>2026-12-29 · WordPress 6.8.3 / PHP 8.3.38 · 已抽测按钮文案。</dd></dl></details>
+<div class="bar"><span class="kind">09-01 · PHP</span><button data-op="source">源码</button><button data-op="link">复制链接</button><button data-op="wrap" aria-pressed="false">换行</button><button data-op="lines" aria-pressed="false">行号</button><button data-op="fold" aria-expanded="true">收起</button><button data-op="copy">复制代码</button></div><pre class="code" tabindex="0"><code>&lt;?php
+/**
+ * 09-01 · 基础短代码.
+ *
+ * @package PracticalCodeLibrary
+ */
 
-    <section class="code-grid">
-      
-    <article class="code-card">
-      <div class="code-title">
-        <h3>1. 基础短代码</h3>
-        <span class="badge">基础</span>
-      </div>
-      <div class="code">&lt;?php
+/**
+ * 基础短代码.
+ *
+ * @param array|string $atts 短代码属性.
+ */
 function mysite_button_shortcode( $atts ) {
-    $atts = shortcode_atts( array(
-        'text' =&gt; 'Learn More',
-        'url'  =&gt; '#',
-    ), $atts, 'mysite_button' );
+	$atts = shortcode_atts(
+		array(
+			'text' =&gt; 'Learn More',
+			'url'  =&gt; '#',
+		),
+		$atts,
+		'mysite_button'
+	);
 
-    return '&lt;a class="btn" href="' . esc_url( $atts['url'] ) . '"&gt;' . esc_html( $atts['text'] ) . '&lt;/a&gt;';
+	return '&lt;a class="btn" href="' . esc_url( $atts['url'] ) . '"&gt;' . esc_html( $atts['text'] ) . '&lt;/a&gt;';
 }
-add_shortcode( 'mysite_button', 'mysite_button_shortcode' );</div>
-      <div class="code-note">短代码回调必须 return，不建议直接 echo。</div>
-    </article>
+add_shortcode( 'mysite_button', 'mysite_button_shortcode' );</code></pre>
+<div class="code-note">短代码回调必须 return，不建议直接 echo。<small>源文件 · snippets/09-shortcodes-content/09-01.php</small></div>
+<div class="related">相关案例 <a href="09-shortcodes-content.html#case-09-02">09-02 包裹内容短代码</a><a href="09-shortcodes-content.html#case-09-03">09-03 用 ob_start 写复杂 HTML</a><a href="09-shortcodes-content.html#case-09-06">09-06 判断短代码是否已存在</a><a href="09-shortcodes-content.html#case-09-04">09-04 只在有短代码的页面加载 CSS</a></div></article>
+<article class="code-card" id="case-09-02">
+<div class="code-title"><h3>2. 包裹内容短代码</h3><span class="risk r中">中风险</span><span class="badge">基础</span></div>
+<details class="manual"><summary><strong>使用与验证</strong><span>独立使用</span><span>WP 已抽测</span></summary><dl><dt>放置位置</dt><dd>自定义功能插件</dd><dt>使用关系</dt><dd>独立使用</dd><dt>使用步骤</dt><dd>插入 [mysite_notice type=&quot;warning&quot;]提示[/mysite_notice]</dd><dt>验证方法</dt><dd>提示位于 notice-warning 容器</dd><dt>回滚方法</dt><dd>替换为普通段落后移除注册</dd><dt>验证记录</dt><dd>2026-12-29 · WordPress 6.8.3 / PHP 8.3.38 · 已抽测通知容器类名。</dd></dl></details>
+<div class="bar"><span class="kind">09-02 · PHP</span><button data-op="source">源码</button><button data-op="link">复制链接</button><button data-op="wrap" aria-pressed="false">换行</button><button data-op="lines" aria-pressed="false">行号</button><button data-op="fold" aria-expanded="true">收起</button><button data-op="copy">复制代码</button></div><pre class="code" tabindex="0"><code>&lt;?php
+/**
+ * 09-02 · 包裹内容短代码.
+ *
+ * @package PracticalCodeLibrary
+ */
 
-
-    <article class="code-card">
-      <div class="code-title">
-        <h3>2. 包裹内容短代码</h3>
-        <span class="badge">基础</span>
-      </div>
-      <div class="code">&lt;?php
+/**
+ * 包裹内容短代码.
+ *
+ * @param array|string $atts 短代码属性.
+ * @param string|null  $content 包裹的内容.
+ */
 function mysite_notice_shortcode( $atts, $content = '' ) {
-    $atts = shortcode_atts( array(
-        'type' =&gt; 'info',
-    ), $atts, 'mysite_notice' );
+	$atts = shortcode_atts(
+		array(
+			'type' =&gt; 'info',
+		),
+		$atts,
+		'mysite_notice'
+	);
 
-    return '&lt;div class="notice notice-' . esc_attr( $atts['type'] ) . '"&gt;' . wp_kses_post( do_shortcode( $content ) ) . '&lt;/div&gt;';
+	return '&lt;div class="notice notice-' . esc_attr( $atts['type'] ) . '"&gt;' . wp_kses_post( do_shortcode( $content ) ) . '&lt;/div&gt;';
 }
-add_shortcode( 'mysite_notice', 'mysite_notice_shortcode' );
+add_shortcode( 'mysite_notice', 'mysite_notice_shortcode' );</code></pre>
+<div class="code-note">包裹内容要处理 do_shortcode，允许内部短代码继续执行。<small>源文件 · snippets/09-shortcodes-content/09-02.php</small></div>
+<div class="related">相关案例 <a href="09-shortcodes-content.html#case-09-01">09-01 基础短代码</a><a href="09-shortcodes-content.html#case-09-03">09-03 用 ob_start 写复杂 HTML</a><a href="09-shortcodes-content.html#case-09-06">09-06 判断短代码是否已存在</a></div></article>
+<article class="code-card" id="case-09-03">
+<div class="code-title"><h3>3. 用 ob_start 写复杂 HTML</h3><span class="risk r低">低风险</span><span class="badge">实用</span></div>
+<details class="manual"><summary><strong>使用与验证</strong><span>独立使用</span><span>WP 已抽测</span></summary><dl><dt>放置位置</dt><dd>自定义功能插件</dd><dt>使用关系</dt><dd>独立使用</dd><dt>使用步骤</dt><dd>插入 [mysite_contact_card] 并设置 title 和 email</dd><dt>验证方法</dt><dd>标题和邮箱在指定插入位置输出一次</dd><dt>回滚方法</dt><dd>先移除正文标签再删除回调</dd><dt>验证记录</dt><dd>2026-12-29 · WordPress 6.8.3 / PHP 8.3.38 · 已抽测联系卡默认邮箱。</dd></dl></details>
+<div class="bar"><span class="kind">09-03 · PHP</span><button data-op="source">源码</button><button data-op="link">复制链接</button><button data-op="wrap" aria-pressed="false">换行</button><button data-op="lines" aria-pressed="false">行号</button><button data-op="fold" aria-expanded="true">收起</button><button data-op="copy">复制代码</button></div><pre class="code" tabindex="0"><code>&lt;?php
+/**
+ * 09-03 · 用 ob_start 写复杂 HTML.
+ *
+ * @package PracticalCodeLibrary
+ */
 
-// 用法：[mysite_notice type="warning"]内容[/mysite_notice]</div>
-      <div class="code-note">包裹内容要处理 do_shortcode，允许内部短代码继续执行。</div>
-    </article>
-
-
-    <article class="code-card">
-      <div class="code-title">
-        <h3>3. 用 ob_start 写复杂 HTML</h3>
-        <span class="badge">实用</span>
-      </div>
-      <div class="code">&lt;?php
+/**
+ * 用 ob_start 写复杂 HTML.
+ *
+ * @param array|string $atts 短代码属性.
+ */
 function mysite_contact_card_shortcode( $atts ) {
-    $atts = shortcode_atts( array(
-        'title' =&gt; 'Contact Us',
-        'email' =&gt; 'info@example.com',
-    ), $atts, 'mysite_contact_card' );
+	$atts = shortcode_atts(
+		array(
+			'title' =&gt; 'Contact Us',
+			'email' =&gt; 'info@example.com',
+		),
+		$atts,
+		'mysite_contact_card'
+	);
 
-    ob_start();
-    ?&gt;
-    &lt;div class="contact-card"&gt;
-        &lt;h3&gt;&lt;?php echo esc_html( $atts['title'] ); ?&gt;&lt;/h3&gt;
-        &lt;p&gt;&lt;?php echo esc_html( $atts['email'] ); ?&gt;&lt;/p&gt;
-    &lt;/div&gt;
-    &lt;?php
-    return ob_get_clean();
+	ob_start();
+	?&gt;
+	&lt;div class="contact-card"&gt;
+		&lt;h3&gt;&lt;?php echo esc_html( $atts['title'] ); ?&gt;&lt;/h3&gt;
+		&lt;p&gt;&lt;?php echo esc_html( $atts['email'] ); ?&gt;&lt;/p&gt;
+	&lt;/div&gt;
+	&lt;?php
+	return ob_get_clean();
 }
-add_shortcode( 'mysite_contact_card', 'mysite_contact_card_shortcode' );</div>
-      <div class="code-note">复杂 HTML 用输出缓冲更容易维护。</div>
-    </article>
+add_shortcode( 'mysite_contact_card', 'mysite_contact_card_shortcode' );</code></pre>
+<div class="code-note">复杂 HTML 用输出缓冲更容易维护。<small>源文件 · snippets/09-shortcodes-content/09-03.php</small></div>
+<div class="related">相关案例 <a href="09-shortcodes-content.html#case-09-01">09-01 基础短代码</a><a href="09-shortcodes-content.html#case-09-02">09-02 包裹内容短代码</a><a href="09-shortcodes-content.html#case-09-06">09-06 判断短代码是否已存在</a></div></article>
+<article class="code-card" id="case-09-04">
+<div class="code-title"><h3>4. 只在有短代码的页面加载 CSS</h3><span class="risk r中">中风险</span><span class="badge">性能</span></div>
+<details class="manual"><summary><strong>使用与验证</strong><span>配套使用</span><span>语法通过</span></summary><dl><dt>放置位置</dt><dd>插件主文件</dd><dt>使用关系</dt><dd>配套使用 · <a href="09-shortcodes-content.html#case-09-03">09-03</a></dd><dt>使用步骤</dt><dd>创建 assets/contact-card.css，直接在正文使用联系卡</dd><dt>验证方法</dt><dd>含短代码的页面加载样式，对照页不加载</dd><dt>回滚方法</dt><dd>撤销按需加载逻辑并清缓存</dd><dt>验证记录</dt><dd>2026-12-29 · PHP 语法通过，尚未在目标站点验证功能。</dd></dl></details>
+<div class="bar"><span class="kind">09-04 · PHP</span><button data-op="source">源码</button><button data-op="link">复制链接</button><button data-op="wrap" aria-pressed="false">换行</button><button data-op="lines" aria-pressed="false">行号</button><button data-op="fold" aria-expanded="true">收起</button><button data-op="copy">复制代码</button></div><pre class="code" tabindex="0"><code>&lt;?php
+/**
+ * 09-04 · 只在有短代码的页面加载 CSS.
+ *
+ * @package PracticalCodeLibrary
+ */
 
-
-    <article class="code-card">
-      <div class="code-title">
-        <h3>4. 只在有短代码的页面加载 CSS</h3>
-        <span class="badge">性能</span>
-      </div>
-      <div class="code">&lt;?php
+/**
+ * 只在有短代码的页面加载 CSS.
+ */
 function mysite_shortcode_assets() {
-    global $post;
+	global $post;
 
-    if ( is_a( $post, 'WP_Post' ) &amp;&amp; has_shortcode( $post-&gt;post_content, 'mysite_contact_card' ) ) {
-        wp_enqueue_style(
-            'mysite-contact-card',
-            plugin_dir_url( __FILE__ ) . 'assets/contact-card.css',
-            array(),
-            '1.0.0'
-        );
-    }
+	if ( is_a( $post, 'WP_Post' ) &amp;&amp; has_shortcode( $post-&gt;post_content, 'mysite_contact_card' ) ) {
+		wp_enqueue_style(
+			'mysite-contact-card',
+			plugin_dir_url( __FILE__ ) . 'assets/contact-card.css',
+			array(),
+			'1.0.0'
+		);
+	}
 }
-add_action( 'wp_enqueue_scripts', 'mysite_shortcode_assets' );</div>
-      <div class="code-note">短代码资源最好按需加载。</div>
-    </article>
+add_action( 'wp_enqueue_scripts', 'mysite_shortcode_assets' );</code></pre>
+<div class="code-note">短代码资源最好按需加载。<small>源文件 · snippets/09-shortcodes-content/09-04.php</small></div>
+<div class="related">相关案例 <a href="09-shortcodes-content.html#case-09-05">09-05 短代码输出查询结果</a><a href="09-shortcodes-content.html#case-09-01">09-01 基础短代码</a></div></article>
+<article class="code-card" id="case-09-05">
+<div class="code-title"><h3>5. 短代码输出查询结果</h3><span class="risk r低">低风险</span><span class="badge">进阶</span></div>
+<details class="manual"><summary><strong>使用与验证</strong><span>独立使用</span><span>WP 已抽测</span></summary><dl><dt>放置位置</dt><dd>自定义功能插件</dd><dt>使用关系</dt><dd>独立使用</dd><dt>使用步骤</dt><dd>在页面加入 [mysite_latest_posts]，准备已发布文章</dd><dt>验证方法</dt><dd>列表最多三篇，后续模板上下文未改变</dd><dt>回滚方法</dt><dd>删除页面标签及注册函数</dd><dt>验证记录</dt><dd>2026-12-29 · WordPress 6.8.3 / PHP 8.3.38 · 已抽测文章列表容器。</dd></dl></details>
+<div class="bar"><span class="kind">09-05 · PHP</span><button data-op="source">源码</button><button data-op="link">复制链接</button><button data-op="wrap" aria-pressed="false">换行</button><button data-op="lines" aria-pressed="false">行号</button><button data-op="fold" aria-expanded="true">收起</button><button data-op="copy">复制代码</button></div><pre class="code" tabindex="0"><code>&lt;?php
+/**
+ * 09-05 · 短代码输出查询结果.
+ *
+ * @package PracticalCodeLibrary
+ */
 
-
-    <article class="code-card">
-      <div class="code-title">
-        <h3>5. 短代码输出查询结果</h3>
-        <span class="badge">进阶</span>
-      </div>
-      <div class="code">&lt;?php
+/**
+ * 短代码输出查询结果.
+ */
 function mysite_latest_posts_shortcode() {
-    $q = new WP_Query( array(
-        'posts_per_page' =&gt; 3,
-        'post_status'    =&gt; 'publish',
-    ) );
+	$q = new WP_Query(
+		array(
+			'posts_per_page' =&gt; 3,
+			'post_status'    =&gt; 'publish',
+		)
+	);
 
-    ob_start();
+	ob_start();
 
-    if ( $q-&gt;have_posts() ) {
-        echo '&lt;ul class="latest-posts"&gt;';
-        while ( $q-&gt;have_posts() ) {
-            $q-&gt;the_post();
-            echo '&lt;li&gt;&lt;a href="' . esc_url( get_permalink() ) . '"&gt;' . esc_html( get_the_title() ) . '&lt;/a&gt;&lt;/li&gt;';
-        }
-        echo '&lt;/ul&gt;';
-        wp_reset_postdata();
-    }
+	if ( $q-&gt;have_posts() ) {
+		echo '&lt;ul class="latest-posts"&gt;';
+		while ( $q-&gt;have_posts() ) {
+			$q-&gt;the_post();
+			echo '&lt;li&gt;&lt;a href="' . esc_url( get_permalink() ) . '"&gt;' . esc_html( get_the_title() ) . '&lt;/a&gt;&lt;/li&gt;';
+		}
+		echo '&lt;/ul&gt;';
+		wp_reset_postdata();
+	}
 
-    return ob_get_clean();
+	return ob_get_clean();
 }
-add_shortcode( 'mysite_latest_posts', 'mysite_latest_posts_shortcode' );</div>
-      <div class="code-note">短代码中写 WP_Query 后也要 reset。</div>
-    </article>
+add_shortcode( 'mysite_latest_posts', 'mysite_latest_posts_shortcode' );</code></pre>
+<div class="code-note">短代码中写 WP_Query 后也要 reset。<small>源文件 · snippets/09-shortcodes-content/09-05.php</small></div>
+<div class="related">相关案例 <a href="09-shortcodes-content.html#case-09-04">09-04 只在有短代码的页面加载 CSS</a><a href="09-shortcodes-content.html#case-09-01">09-01 基础短代码</a></div></article>
+<article class="code-card" id="case-09-06">
+<div class="code-title"><h3>6. 判断短代码是否已存在</h3><span class="risk r低">低风险</span><span class="badge">兼容</span></div>
+<details class="manual"><summary><strong>使用与验证</strong><span>替换前例</span><span>语法通过</span></summary><dl><dt>放置位置</dt><dd>自定义功能插件</dd><dt>使用关系</dt><dd>替换前例 · <a href="09-shortcodes-content.html#case-09-01">09-01</a></dd><dt>使用步骤</dt><dd>保留原回调函数，仅用本例替换最后的注册语句</dd><dt>验证方法</dt><dd>已有同名短代码时不会被本例覆盖</dd><dt>回滚方法</dt><dd>移除条件分支，确认无冲突后还原原注册</dd><dt>验证记录</dt><dd>2026-12-29 · PHP 语法通过，尚未在目标站点验证功能。</dd></dl></details>
+<div class="bar"><span class="kind">09-06 · PHP</span><button data-op="source">源码</button><button data-op="link">复制链接</button><button data-op="wrap" aria-pressed="false">换行</button><button data-op="lines" aria-pressed="false">行号</button><button data-op="copy">复制代码</button></div><pre class="code" tabindex="0"><code>&lt;?php
+/**
+ * 09-06 · 判断短代码是否已存在.
+ *
+ * @package PracticalCodeLibrary
+ */
 
-
-    <article class="code-card">
-      <div class="code-title">
-        <h3>6. 判断短代码是否已存在</h3>
-        <span class="badge">兼容</span>
-      </div>
-      <div class="code">&lt;?php
 if ( ! shortcode_exists( 'mysite_button' ) ) {
-    add_shortcode( 'mysite_button', 'mysite_button_shortcode' );
-}</div>
-      <div class="code-note">避免和其他插件短代码同名覆盖。</div>
-    </article>
-
-    </section>
-
-    <section class="summary-box">
+	add_shortcode( 'mysite_button', 'mysite_button_shortcode' );
+}</code></pre>
+<div class="code-note">避免和其他插件短代码同名覆盖。<small>源文件 · snippets/09-shortcodes-content/09-06.php</small></div>
+<div class="related">相关案例 <a href="09-shortcodes-content.html#case-09-01">09-01 基础短代码</a><a href="09-shortcodes-content.html#case-09-02">09-02 包裹内容短代码</a><a href="09-shortcodes-content.html#case-09-03">09-03 用 ob_start 写复杂 HTML</a></div></article></section><section class="summary-box">
       <h2>本页总结</h2>
       <p>短代码适合把可复用组件放进页面、文章或 Elementor。重点是 return、安全输出和资源按需加载。</p>
-    </section>
-  </main>
+    </section><footer><span>← <a href="08-plugin-architecture.html">08 插件结构与模块化</a></span><span><a href="10-gutenberg-blocks.html">10 Gutenberg 与区块支持</a> →</span></footer></div><a class="up" href="#top" aria-label="返回顶部">↑</a>
+ <dialog id="source"><form method="dialog"><strong></strong><textarea readonly aria-label="源文件内容" spellcheck="false"></textarea><button>关闭源码</button></form></dialog>
+ <dialog id="desk" aria-labelledby="deskTitle"><div class="deskHead"><h2 id="deskTitle"></h2><button id="dismiss" aria-label="关闭窗口">关闭</button></div><div id="deskBody"></div><div id="notice" role="status"></div></dialog>
+ <div id="toast" role="status" hidden></div>
+ <dialog id="manual"><form method="dialog"><strong>浏览器未允许自动复制</strong><p>请手动复制下方已选中的内容。</p><textarea readonly aria-label="手动复制"></textarea><button>关闭</button></form></dialog></main>
 </body>
 </html>

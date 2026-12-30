@@ -1,0 +1,17 @@
+{
+  "examples/audit.html": "2b97b7e990de9491bbb0260971e62d10ddad857e2e0304deb4130b1c7ee295f6",
+  "examples/audit.js": "5c046763c0f270eeb29cb700185e5869f57cb8ea0ffb434f9ee913de36c68f24",
+  "examples/lab.html": "8d470a75f5d2005cce60304e619bc6a66632c0d299eeb73a9963dbf9a22ac8f2",
+  "examples/lab.js": "d5edb8eb6f8718f99700c9648c6fd794c78bf381761dd6c551595580e85e2a4d",
+  "quality/audit.py": "3e73e5fdde76b33234310ccb230df751fba74c5aaf096c9bbe663689b2fb29c4",
+  "quality/blueprint.py": "1d66de29c484752e5d88ad69deeb8e7363aed3fa0545f82eb6be241aeca9b98e",
+  "quality/business.py": "e89a1559394fa86b4df5157c55174e8ccebab2d05804cf1df74fcb72e6a2a486",
+  "quality/events.py": "6b9994b279ec5f32d4da1927d61d021833d45339cd7bb33aaad3bdee56599ec1",
+  "quality/marketing.py": "84708addeb85232778175b52e680506be30fe67875501b9be1ad98760ba49fa1",
+  "snippets/B2-enquiries/b2-04.js": "5bc24cc7f78b6df6d1f97abd3aa99dacd408c8da379d8b2b5af57167919b5034",
+  "snippets/B4-attribution/b4-02.js": "bb157dec78844c0cdc0ff318d465bc93c7be79e3514465d34b4251e376eeb080",
+  "snippets/B4-attribution/b4-03.js": "3718ab782215b6ea1ef1a8c3ee9a780a8ef9a8299bad6336aef7544bcd1fbe44",
+  "snippets/B4-attribution/b4-04.js": "0d8ed8c0e195f35296fe2f121e71e90e9303467e287e09a0fbf74d7003716f4e",
+  "snippets/B4-attribution/b4-05.js": "ca52d913720d483a7d3211a021a130b3087bb96a7dd07dccb05ac221ea96ba28",
+  "templates/wpl-business.php": "028d13156d09d23b89bd55d58734190ac63772f9906ad3e1ae6f01d48a87afd8"
+}

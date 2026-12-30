@@ -5,40 +5,40 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>04 自定义文章类型与分类法</title>
   <link rel="stylesheet" href="css/common.css">
+<script defer src="js/catalog.js"></script>
+  <script defer data-manual src="js/prism.min.js"></script>
+  <script defer src="js/views.js"></script>
+  <script defer src="js/personal.js"></script>
+  <script defer src="js/library.js"></script>
 </head>
 <body>
-  <main class="page">
-    <section class="hero">
+  <main class="page"><header id="top"><a class="brand" href="index.html"><b>WP</b> 实用代码知识库 <small>V2.3</small></a>
+ <div class="switch"><button id="learn" aria-pressed="true">学习</button><button id="quick" aria-pressed="false">速查</button></div></header>
+ <section class="finder" aria-label="全库搜索">
+ <div class="fields"><label class="search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg>
+ <input type="search" id="q" aria-label="搜索全库" placeholder="搜索业务、函数或案例编号" autocomplete="off"><kbd>/</kbd></label>
+ <select aria-label="专题分类" id="cat"><option value="">全部分类与业务</option><optgroup label="技术分类"><option value="01">01 Hooks 与 functions.php</option><option value="02">02 主题初始化与资源加载</option><option value="03">03 模板、Loop 与条件判断</option><option value="04">04 自定义文章类型与分类法</option><option value="05">05 媒体、图片与文件</option><option value="06">06 菜单、小工具与侧边栏</option><option value="07">07 后台 UI 与设置页</option><option value="08">08 插件结构与模块化</option><option value="09">09 短代码与内容组件</option><option value="10">10 Gutenberg 与区块支持</option><option value="11">11 Elementor 代码集成</option><option value="12">12 Customizer 与 Settings API</option><option value="13">13 表单、邮件与 AJAX</option><option value="14">14 安全、权限与数据处理</option><option value="15">15 用户、角色与权限</option><option value="16">16 REST API 与 AJAX</option><option value="17">17 SEO、Schema 与 wp_head</option><option value="18">18 性能、缓存与查询优化</option><option value="19">19 迁移、配置与环境</option><option value="20">20 调试、测试与维护</option></optgroup><optgroup label="业务专题"><option value="B1">B1 B2B 产品管理</option><option value="B2">B2 B2B 询盘管理</option><option value="B3">B3 SEO 与结构化数据</option><option value="B4">B4 广告追踪与转化分析</option><option value="B5">B5 多语言与海外站点</option><option value="B6">B6 网站性能与故障维护</option></optgroup></select>
+ <select aria-label="语言类型" id="lang"><option value="">全部类型</option><option>PHP</option><option>JavaScript</option><option>Shell</option><option>JSON</option><option>TXT</option><option>Markdown</option></select>
+ <select aria-label="风险等级" id="risk"><option value="">全部风险</option><option>低风险</option><option>中风险</option><option>高风险</option></select>
+ <button id="reset">重置</button></div>
+ <div class="facets">
+ <select id="place" aria-label="安装位置"><option value="">全部安装位置</option></select>
+ <select id="proof" aria-label="验证状态"><option value="">全部验证状态</option></select>
+ <select id="issue" aria-label="按故障现象查找"><option value="">按故障现象查找</option></select>
+ <button id="mine">☆ 我的资料</button><button id="coverage">兼容性与覆盖率</button>
+ </div>
+ <div id="storageHint" hidden role="status"></div><div id="diagnosis" hidden></div>
+ <div class="hot">常用搜索 <button>询盘</button><button>自定义文章类型</button><button>缓存</button><button>SEO</button><button>权限</button></div>
+ <div id="results" hidden><div class="count" role="status"></div><div class="hits"></div></div></section>
+ <div class="chapter"><details><summary>技术分类 · 20</summary><nav><a href="01-hooks-functions.html">01 Hooks 与 functions.php</a><a href="02-theme-setup-assets.html">02 主题初始化与资源加载</a><a href="03-template-loop-conditions.html">03 模板、Loop 与条件判断</a><a href="04-cpt-taxonomy.html" aria-current="page">04 自定义文章类型与分类法</a><a href="05-media-images.html">05 媒体、图片与文件</a><a href="06-menus-widgets-sidebars.html">06 菜单、小工具与侧边栏</a><a href="07-admin-ui-settings.html">07 后台 UI 与设置页</a><a href="08-plugin-architecture.html">08 插件结构与模块化</a><a href="09-shortcodes-content.html">09 短代码与内容组件</a><a href="10-gutenberg-blocks.html">10 Gutenberg 与区块支持</a><a href="11-elementor-integration.html">11 Elementor 代码集成</a><a href="12-customizer-settings-api.html">12 Customizer 与 Settings API</a><a href="13-forms-email-ajax.html">13 表单、邮件与 AJAX</a><a href="14-security-permissions.html">14 安全、权限与数据处理</a><a href="15-users-roles-capabilities.html">15 用户、角色与权限</a><a href="16-rest-api-ajax.html">16 REST API 与 AJAX</a><a href="17-seo-schema-head.html">17 SEO、Schema 与 wp_head</a><a href="18-performance-cache.html">18 性能、缓存与查询优化</a><a href="19-migration-config.html">19 迁移、配置与环境</a><a href="20-debug-testing-maintenance.html">20 调试、测试与维护</a></nav></details><details><summary>业务专题 · 6</summary><nav><a href="B1-products.html">B1 B2B 产品管理</a><a href="B2-enquiries.html">B2 B2B 询盘管理</a><a href="B3-seo.html">B3 SEO 与结构化数据</a><a href="B4-attribution.html">B4 广告追踪与转化分析</a><a href="B5-regions.html">B5 多语言与海外站点</a><a href="B6-operations.html">B6 网站性能与故障维护</a></nav></details><a href="#directory">本页目录</a><a href="#cases">直接看代码 ↓</a><a href="examples/lab.html" class="lab">询盘与转化演练 →</a><a href="examples/audit.html" class="audit">产品页离线诊断 →</a></div><div id="reading"><section class="hero">
       <div class="hero-card">
-        <h1>04 自定义文章类型与分类法</h1>
+        <h1 id="heading">04 自定义文章类型与分类法</h1>
         <p>整理 CPT、taxonomy、rewrite、归档页和后台菜单场景。</p>
       </div>
       <img src="assets/04-cpt-taxonomy.svg" alt="04 自定义文章类型与分类法">
     </section>
 
-    <nav class="nav">
-      <a href="index.html">首页</a>
-      <a href="01-hooks-functions.html">01</a>
-      <a href="02-theme-setup-assets.html">02</a>
-      <a href="03-template-loop-conditions.html">03</a>
-      <a href="04-cpt-taxonomy.html">04</a>
-      <a href="05-media-images.html">05</a>
-      <a href="06-menus-widgets-sidebars.html">06</a>
-      <a href="07-admin-ui-settings.html">07</a>
-      <a href="08-plugin-architecture.html">08</a>
-      <a href="09-shortcodes-content.html">09</a>
-      <a href="10-gutenberg-blocks.html">10</a>
-      <a href="11-elementor-integration.html">11</a>
-      <a href="12-customizer-settings-api.html">12</a>
-      <a href="13-forms-email-ajax.html">13</a>
-      <a href="14-security-permissions.html">14</a>
-      <a href="15-users-roles-capabilities.html">15</a>
-      <a href="16-rest-api-ajax.html">16</a>
-      <a href="17-seo-schema-head.html">17</a>
-      <a href="18-performance-cache.html">18</a>
-      <a href="19-migration-config.html">19</a>
-      <a href="20-debug-testing-maintenance.html">20</a>
-    </nav>
+    
 
     <section class="card">
       <h2>本页关键词</h2>
@@ -65,147 +65,194 @@
       <h2>代码使用提醒</h2>
       <p>本页代码适合用于学习和研究。复制到正式网站前，请先备份，并优先在测试环境验证。</p>
       <p>涉及用户输入、后台保存、接口请求、删除操作和邮件发送时，要同时考虑权限、nonce、sanitize、validate 和 escape。</p>
-    </section>
+    </section><section id="directory" class="card"><h2>本页目录</h2><div class="toc"><a href="#case-04-01"><b>04-01</b> 注册 Projects 自定义文章类型</a><a href="#case-04-02"><b>04-02</b> 给 CPT 注册分类法</a><a href="#case-04-03"><b>04-03</b> 查询 CPT 列表</a><a href="#case-04-04"><b>04-04</b> 按自定义分类法查询 CPT</a><a href="#case-04-05"><b>04-05</b> 启用/停用插件时刷新 rewrite</a><a href="#case-04-06"><b>04-06</b> 给 CPT 后台列表增加缩略图列</a></div></section><section id="cases" class="code-grid"><article class="code-card" id="case-04-01">
+<div class="code-title"><h3>1. 注册 Projects 自定义文章类型</h3><span class="risk r中">中风险</span><span class="badge">基础</span></div>
+<details class="manual"><summary><strong>使用与验证</strong><span>独立使用</span><span>WP 已抽测</span></summary><dl><dt>放置位置</dt><dd>自定义功能插件</dd><dt>使用关系</dt><dd>独立使用</dd><dt>使用步骤</dt><dd>检查 projects 路径冲突，注册后保存一次固定链接</dd><dt>验证方法</dt><dd>后台出现 Projects，发布项目后归档可访问</dd><dt>回滚方法</dt><dd>先导出项目，再撤销注册并刷新固定链接</dd><dt>验证记录</dt><dd>2026-12-29 · WordPress 6.8.3 / PHP 8.3.38 · 已抽测项目类型注册。</dd></dl></details>
+<div class="bar"><span class="kind">04-01 · PHP</span><button data-op="source">源码</button><button data-op="link">复制链接</button><button data-op="wrap" aria-pressed="false">换行</button><button data-op="lines" aria-pressed="false">行号</button><button data-op="fold" aria-expanded="true">收起</button><button data-op="copy">复制代码</button></div><pre class="code" tabindex="0"><code>&lt;?php
+/**
+ * 04-01 · 注册 Projects 自定义文章类型.
+ *
+ * @package PracticalCodeLibrary
+ */
 
-    <section class="code-grid">
-      
-    <article class="code-card">
-      <div class="code-title">
-        <h3>1. 注册 Projects 自定义文章类型</h3>
-        <span class="badge">基础</span>
-      </div>
-      <div class="code">&lt;?php
+/**
+ * 注册 Projects 自定义文章类型.
+ */
 function mysite_register_project_cpt() {
-    register_post_type( 'project', array(
-        'labels' =&gt; array(
-            'name'          =&gt; 'Projects',
-            'singular_name' =&gt; 'Project',
-        ),
-        'public'       =&gt; true,
-        'has_archive'  =&gt; true,
-        'menu_icon'    =&gt; 'dashicons-portfolio',
-        'show_in_rest' =&gt; true,
-        'rewrite'      =&gt; array( 'slug' =&gt; 'projects' ),
-        'supports'     =&gt; array( 'title', 'editor', 'thumbnail', 'excerpt' ),
-    ) );
+	register_post_type(
+		'project',
+		array(
+			'labels'       =&gt; array(
+				'name'          =&gt; 'Projects',
+				'singular_name' =&gt; 'Project',
+			),
+			'public'       =&gt; true,
+			'has_archive'  =&gt; true,
+			'menu_icon'    =&gt; 'dashicons-portfolio',
+			'show_in_rest' =&gt; true,
+			'rewrite'      =&gt; array( 'slug' =&gt; 'projects' ),
+			'supports'     =&gt; array( 'title', 'editor', 'thumbnail', 'excerpt' ),
+		)
+	);
 }
-add_action( 'init', 'mysite_register_project_cpt' );</div>
-      <div class="code-note">CPT 适合管理案例、项目、产品资料、团队成员等独立内容。</div>
-    </article>
+add_action( 'init', 'mysite_register_project_cpt' );</code></pre>
+<div class="code-note">CPT 适合管理案例、项目、产品资料、团队成员等独立内容。<small>源文件 · snippets/04-cpt-taxonomy/04-01.php</small></div>
+<div class="related">相关案例 <a href="04-cpt-taxonomy.html#case-04-02">04-02 给 CPT 注册分类法</a><a href="04-cpt-taxonomy.html#case-04-05">04-05 启用/停用插件时刷新 rewrite</a><a href="04-cpt-taxonomy.html#case-04-06">04-06 给 CPT 后台列表增加缩略图列</a><a href="04-cpt-taxonomy.html#case-04-03">04-03 查询 CPT 列表</a><a href="B1-products.html#case-B1-01">B1-01 产品类型与系列分类</a></div></article>
+<article class="code-card" id="case-04-02">
+<div class="code-title"><h3>2. 给 CPT 注册分类法</h3><span class="risk r中">中风险</span><span class="badge">基础</span></div>
+<details class="manual"><summary><strong>使用与验证</strong><span>配套使用</span><span>WP 已抽测</span></summary><dl><dt>放置位置</dt><dd>自定义功能插件</dd><dt>使用关系</dt><dd>配套使用 · <a href="04-cpt-taxonomy.html#case-04-01">04-01</a></dd><dt>使用步骤</dt><dd>创建 project_type 分类及子分类并分配给项目</dd><dt>验证方法</dt><dd>项目编辑页可选择层级分类</dd><dt>回滚方法</dt><dd>备份分类关联后移除注册并刷新固定链接</dd><dt>验证记录</dt><dd>2026-12-29 · WordPress 6.8.3 / PHP 8.3.38 · 已抽测项目与分类关联。</dd></dl></details>
+<div class="bar"><span class="kind">04-02 · PHP</span><button data-op="source">源码</button><button data-op="link">复制链接</button><button data-op="wrap" aria-pressed="false">换行</button><button data-op="lines" aria-pressed="false">行号</button><button data-op="fold" aria-expanded="true">收起</button><button data-op="copy">复制代码</button></div><pre class="code" tabindex="0"><code>&lt;?php
+/**
+ * 04-02 · 给 CPT 注册分类法.
+ *
+ * @package PracticalCodeLibrary
+ */
 
-
-    <article class="code-card">
-      <div class="code-title">
-        <h3>2. 给 CPT 注册分类法</h3>
-        <span class="badge">基础</span>
-      </div>
-      <div class="code">&lt;?php
+/**
+ * 给 CPT 注册分类法.
+ */
 function mysite_register_project_taxonomy() {
-    register_taxonomy( 'project_type', array( 'project' ), array(
-        'labels' =&gt; array(
-            'name' =&gt; 'Project Types',
-        ),
-        'public'       =&gt; true,
-        'hierarchical' =&gt; true,
-        'show_in_rest' =&gt; true,
-        'rewrite'      =&gt; array( 'slug' =&gt; 'project-type' ),
-    ) );
+	register_taxonomy(
+		'project_type',
+		array( 'project' ),
+		array(
+			'labels'       =&gt; array(
+				'name' =&gt; 'Project Types',
+			),
+			'public'       =&gt; true,
+			'hierarchical' =&gt; true,
+			'show_in_rest' =&gt; true,
+			'rewrite'      =&gt; array( 'slug' =&gt; 'project-type' ),
+		)
+	);
 }
-add_action( 'init', 'mysite_register_project_taxonomy' );</div>
-      <div class="code-note">hierarchical=true 更像分类；false 更像标签。</div>
-    </article>
+add_action( 'init', 'mysite_register_project_taxonomy' );</code></pre>
+<div class="code-note">hierarchical=true 更像分类；false 更像标签。<small>源文件 · snippets/04-cpt-taxonomy/04-02.php</small></div>
+<div class="related">相关案例 <a href="04-cpt-taxonomy.html#case-04-01">04-01 注册 Projects 自定义文章类型</a><a href="04-cpt-taxonomy.html#case-04-05">04-05 启用/停用插件时刷新 rewrite</a><a href="04-cpt-taxonomy.html#case-04-06">04-06 给 CPT 后台列表增加缩略图列</a><a href="04-cpt-taxonomy.html#case-04-03">04-03 查询 CPT 列表</a></div></article>
+<article class="code-card" id="case-04-03">
+<div class="code-title"><h3>3. 查询 CPT 列表</h3><span class="risk r低">低风险</span><span class="badge">实用</span></div>
+<details class="manual"><summary><strong>使用与验证</strong><span>配套使用</span><span>语法通过</span></summary><dl><dt>放置位置</dt><dd>列表模板</dd><dt>使用关系</dt><dd>配套使用 · <a href="04-cpt-taxonomy.html#case-04-01">04-01</a></dd><dt>使用步骤</dt><dd>发布测试项目后放入列表区域</dd><dt>验证方法</dt><dd>最多六条项目标题，列表后的文章上下文正常</dd><dt>回滚方法</dt><dd>移除项目循环</dd><dt>验证记录</dt><dd>2026-12-29 · PHP 语法通过，尚未在目标站点验证功能。</dd></dl></details>
+<div class="bar"><span class="kind">04-03 · PHP</span><button data-op="source">源码</button><button data-op="link">复制链接</button><button data-op="wrap" aria-pressed="false">换行</button><button data-op="lines" aria-pressed="false">行号</button><button data-op="fold" aria-expanded="true">收起</button><button data-op="copy">复制代码</button></div><pre class="code" tabindex="0"><code>&lt;?php
+/**
+ * 04-03 · 查询 CPT 列表.
+ *
+ * @package PracticalCodeLibrary
+ */
 
-
-    <article class="code-card">
-      <div class="code-title">
-        <h3>3. 查询 CPT 列表</h3>
-        <span class="badge">实用</span>
-      </div>
-      <div class="code">&lt;?php
-$projects = new WP_Query( array(
-    'post_type'      =&gt; 'project',
-    'posts_per_page' =&gt; 6,
-) );
+$projects = new WP_Query(
+	array(
+		'post_type'      =&gt; 'project',
+		'posts_per_page' =&gt; 6,
+	)
+);
 
 if ( $projects-&gt;have_posts() ) {
-    while ( $projects-&gt;have_posts() ) {
-        $projects-&gt;the_post();
-        the_title( '&lt;h3&gt;', '&lt;/h3&gt;' );
-    }
-    wp_reset_postdata();
-}</div>
-      <div class="code-note">CPT 查询和普通文章查询类似，关键是 post_type。</div>
-    </article>
+	while ( $projects-&gt;have_posts() ) {
+		$projects-&gt;the_post();
+		the_title( '&lt;h3&gt;', '&lt;/h3&gt;' );
+	}
+	wp_reset_postdata();
+}</code></pre>
+<div class="code-note">CPT 查询和普通文章查询类似，关键是 post_type。<small>源文件 · snippets/04-cpt-taxonomy/04-03.php</small></div>
+<div class="related">相关案例 <a href="04-cpt-taxonomy.html#case-04-04">04-04 按自定义分类法查询 CPT</a><a href="04-cpt-taxonomy.html#case-04-01">04-01 注册 Projects 自定义文章类型</a><a href="04-cpt-taxonomy.html#case-04-02">04-02 给 CPT 注册分类法</a></div></article>
+<article class="code-card" id="case-04-04">
+<div class="code-title"><h3>4. 按自定义分类法查询 CPT</h3><span class="risk r低">低风险</span><span class="badge">实用</span></div>
+<details class="manual"><summary><strong>使用与验证</strong><span>配套使用</span><span>语法通过</span></summary><dl><dt>放置位置</dt><dd>列表模板</dd><dt>使用关系</dt><dd>配套使用 · <a href="04-cpt-taxonomy.html#case-04-01">04-01</a>、<a href="04-cpt-taxonomy.html#case-04-02">04-02</a></dd><dt>使用步骤</dt><dd>建立 decking 分类并读取 $decking_projects-&gt;posts</dd><dt>验证方法</dt><dd>只有分配到 decking 或其子分类的项目</dd><dt>回滚方法</dt><dd>移除查询和对应输出</dd><dt>验证记录</dt><dd>2026-12-29 · PHP 语法通过，尚未在目标站点验证功能。</dd></dl></details>
+<div class="bar"><span class="kind">04-04 · PHP</span><button data-op="source">源码</button><button data-op="link">复制链接</button><button data-op="wrap" aria-pressed="false">换行</button><button data-op="lines" aria-pressed="false">行号</button><button data-op="fold" aria-expanded="true">收起</button><button data-op="copy">复制代码</button></div><pre class="code" tabindex="0"><code>&lt;?php
+/**
+ * 04-04 · 按自定义分类法查询 CPT.
+ *
+ * @package PracticalCodeLibrary
+ */
 
+$decking_projects = new WP_Query(
+	array(
+		'post_type'      =&gt; 'project',
+		'posts_per_page' =&gt; 12,
+		'no_found_rows'  =&gt; true,
+		'tax_query'      =&gt; array(
+			array(
+				'taxonomy' =&gt; 'project_type',
+				'field'    =&gt; 'slug',
+				'terms'    =&gt; 'decking',
+			),
+		),
+	)
+);</code></pre>
+<div class="code-note">tax_query 是项目筛选、案例分类、产品属性筛选的基础。<small>源文件 · snippets/04-cpt-taxonomy/04-04.php</small></div>
+<div class="related">相关案例 <a href="04-cpt-taxonomy.html#case-04-03">04-03 查询 CPT 列表</a><a href="04-cpt-taxonomy.html#case-04-01">04-01 注册 Projects 自定义文章类型</a><a href="04-cpt-taxonomy.html#case-04-02">04-02 给 CPT 注册分类法</a><a href="B5-regions.html#case-B5-02">B5-02 查找已发布的唯一译本</a></div></article>
+<article class="code-card" id="case-04-05">
+<div class="code-title"><h3>5. 启用/停用插件时刷新 rewrite</h3><span class="risk r中">中风险</span><span class="badge">维护</span></div>
+<details class="manual"><summary><strong>使用与验证</strong><span>配套使用</span><span>语法通过</span></summary><dl><dt>放置位置</dt><dd>插件主文件</dd><dt>使用关系</dt><dd>配套使用 · <a href="04-cpt-taxonomy.html#case-04-01">04-01</a>、<a href="04-cpt-taxonomy.html#case-04-02">04-02</a></dd><dt>使用步骤</dt><dd>先载入两个注册函数，再停用并重新启用测试插件</dd><dt>验证方法</dt><dd>项目及分类归档可访问，普通请求不重复刷新规则</dd><dt>回滚方法</dt><dd>移除生命周期钩子，停用后重新保存固定链接</dd><dt>验证记录</dt><dd>2026-12-29 · PHP 语法通过，尚未在目标站点验证功能。</dd></dl></details>
+<div class="bar"><span class="kind">04-05 · PHP</span><button data-op="source">源码</button><button data-op="link">复制链接</button><button data-op="wrap" aria-pressed="false">换行</button><button data-op="lines" aria-pressed="false">行号</button><button data-op="fold" aria-expanded="true">收起</button><button data-op="copy">复制代码</button></div><pre class="code" tabindex="0"><code>&lt;?php
+/**
+ * 04-05 · 启用/停用插件时刷新 rewrite.
+ *
+ * @package PracticalCodeLibrary
+ */
 
-    <article class="code-card">
-      <div class="code-title">
-        <h3>4. 按自定义分类法查询 CPT</h3>
-        <span class="badge">实用</span>
-      </div>
-      <div class="code">&lt;?php
-$decking_projects = new WP_Query( array(
-    'post_type' =&gt; 'project',
-    'tax_query' =&gt; array(
-        array(
-            'taxonomy' =&gt; 'project_type',
-            'field'    =&gt; 'slug',
-            'terms'    =&gt; 'decking',
-        ),
-    ),
-) );</div>
-      <div class="code-note">tax_query 是项目筛选、案例分类、产品属性筛选的基础。</div>
-    </article>
-
-
-    <article class="code-card">
-      <div class="code-title">
-        <h3>5. 启用/停用插件时刷新 rewrite</h3>
-        <span class="badge">维护</span>
-      </div>
-      <div class="code">&lt;?php
+/**
+ * 启用/停用插件时刷新 rewrite.
+ */
 function mysite_project_plugin_activate() {
-    mysite_register_project_cpt();
-    mysite_register_project_taxonomy();
-    flush_rewrite_rules();
+	mysite_register_project_cpt();
+	mysite_register_project_taxonomy();
+	flush_rewrite_rules();
 }
 register_activation_hook( __FILE__, 'mysite_project_plugin_activate' );
 
+/**
+ * 停用插件时释放资源.
+ */
 function mysite_project_plugin_deactivate() {
-    flush_rewrite_rules();
+	unregister_taxonomy( 'project_type' );
+	unregister_post_type( 'project' );
+	flush_rewrite_rules();
 }
-register_deactivation_hook( __FILE__, 'mysite_project_plugin_deactivate' );</div>
-      <div class="code-note">不要每次 init 都 flush_rewrite_rules，会影响性能。</div>
-    </article>
+register_deactivation_hook( __FILE__, 'mysite_project_plugin_deactivate' );</code></pre>
+<div class="code-note">不要每次 init 都 flush_rewrite_rules，会影响性能。<small>源文件 · snippets/04-cpt-taxonomy/04-05.php</small></div>
+<div class="related">相关案例 <a href="04-cpt-taxonomy.html#case-04-01">04-01 注册 Projects 自定义文章类型</a><a href="04-cpt-taxonomy.html#case-04-02">04-02 给 CPT 注册分类法</a><a href="04-cpt-taxonomy.html#case-04-06">04-06 给 CPT 后台列表增加缩略图列</a></div></article>
+<article class="code-card" id="case-04-06">
+<div class="code-title"><h3>6. 给 CPT 后台列表增加缩略图列</h3><span class="risk r中">中风险</span><span class="badge">后台</span></div>
+<details class="manual"><summary><strong>使用与验证</strong><span>配套使用</span><span>语法通过</span></summary><dl><dt>放置位置</dt><dd>自定义功能插件</dd><dt>使用关系</dt><dd>配套使用 · <a href="04-cpt-taxonomy.html#case-04-01">04-01</a></dd><dt>使用步骤</dt><dd>给一个项目设置特色图，另一个留空</dd><dt>验证方法</dt><dd>项目列表新增缩略图列，仅有图的行显示图片</dd><dt>回滚方法</dt><dd>撤销两处列表列钩子</dd><dt>验证记录</dt><dd>2026-12-29 · PHP 语法通过，尚未在目标站点验证功能。</dd></dl></details>
+<div class="bar"><span class="kind">04-06 · PHP</span><button data-op="source">源码</button><button data-op="link">复制链接</button><button data-op="wrap" aria-pressed="false">换行</button><button data-op="lines" aria-pressed="false">行号</button><button data-op="fold" aria-expanded="true">收起</button><button data-op="copy">复制代码</button></div><pre class="code" tabindex="0"><code>&lt;?php
+/**
+ * 04-06 · 给 CPT 后台列表增加缩略图列.
+ *
+ * @package PracticalCodeLibrary
+ */
 
-
-    <article class="code-card">
-      <div class="code-title">
-        <h3>6. 给 CPT 后台列表增加缩略图列</h3>
-        <span class="badge">后台</span>
-      </div>
-      <div class="code">&lt;?php
+/**
+ * 给 CPT 后台列表增加缩略图列.
+ *
+ * @param array $columns 列定义.
+ */
 function mysite_project_columns( $columns ) {
-    $columns['thumbnail'] = '缩略图';
-    return $columns;
+	$columns['thumbnail'] = '缩略图';
+	return $columns;
 }
 add_filter( 'manage_project_posts_columns', 'mysite_project_columns' );
 
+/**
+ * 输出项目缩略图单元格.
+ *
+ * @param string $column 列名.
+ * @param int    $post_id 文章编号.
+ */
 function mysite_project_column_content( $column, $post_id ) {
-    if ( 'thumbnail' === $column ) {
-        echo get_the_post_thumbnail( $post_id, array( 80, 80 ) );
-    }
+	if ( 'thumbnail' === $column ) {
+		echo get_the_post_thumbnail( $post_id, array( 80, 80 ) );
+	}
 }
-add_action( 'manage_project_posts_custom_column', 'mysite_project_column_content', 10, 2 );</div>
-      <div class="code-note">后台列表列可以提升内容维护效率。</div>
-    </article>
-
-    </section>
-
-    <section class="summary-box">
+add_action( 'manage_project_posts_custom_column', 'mysite_project_column_content', 10, 2 );</code></pre>
+<div class="code-note">后台列表列可以提升内容维护效率。<small>源文件 · snippets/04-cpt-taxonomy/04-06.php</small></div>
+<div class="related">相关案例 <a href="04-cpt-taxonomy.html#case-04-01">04-01 注册 Projects 自定义文章类型</a><a href="04-cpt-taxonomy.html#case-04-02">04-02 给 CPT 注册分类法</a><a href="04-cpt-taxonomy.html#case-04-05">04-05 启用/停用插件时刷新 rewrite</a></div></article></section><section class="summary-box">
       <h2>本页总结</h2>
       <p>CPT + taxonomy 是 WordPress 内容建模的核心能力。案例、项目、团队、资料库等都可以用这套思路管理。</p>
-    </section>
-  </main>
+    </section><footer><span>← <a href="03-template-loop-conditions.html">03 模板、Loop 与条件判断</a></span><span><a href="05-media-images.html">05 媒体、图片与文件</a> →</span></footer></div><a class="up" href="#top" aria-label="返回顶部">↑</a>
+ <dialog id="source"><form method="dialog"><strong></strong><textarea readonly aria-label="源文件内容" spellcheck="false"></textarea><button>关闭源码</button></form></dialog>
+ <dialog id="desk" aria-labelledby="deskTitle"><div class="deskHead"><h2 id="deskTitle"></h2><button id="dismiss" aria-label="关闭窗口">关闭</button></div><div id="deskBody"></div><div id="notice" role="status"></div></dialog>
+ <div id="toast" role="status" hidden></div>
+ <dialog id="manual"><form method="dialog"><strong>浏览器未允许自动复制</strong><p>请手动复制下方已选中的内容。</p><textarea readonly aria-label="手动复制"></textarea><button>关闭</button></form></dialog></main>
 </body>
 </html>
